@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! Calculus and sign of the relative entropy for the normalized ODE, p > 1.
+/-! Calculus and sign of the relative entropy for the normalized ODE, p ≥ 1.
 The convergence argument and change of coordinates are in the accompanying note. -/
 namespace Above
 open Real MeasureTheory Set
@@ -19,39 +19,39 @@ def I (p k t : ℝ) := t * g p k t - J p k t
 
 variable {a b β p k t r z P : ℝ}
 
-lemma vpos (hp : 1 < p) {w : ℝ} (hw : 0 < w) : 0 < V p w := by
+lemma vpos (hp : 1 ≤ p) {w : ℝ} (hw : 0 < w) : 0 < V p w := by
   have : 0 < p := by linarith
-  have := sub_pos.mpr hp
+  have := sub_nonneg.mpr hp
   unfold V
   positivity
 
-lemma gcont (hp : 1 < p) (ht : 0 < t) : ContinuousAt (g p k) t := by
+lemma gcont (hp : 1 ≤ p) (ht : 0 < t) : ContinuousAt (g p k) t := by
   have h := vpos hp (rpow_pos_of_pos ht k)
   exact ContinuousAt.log (((continuousAt_const.add
     (continuousAt_const.mul (continuousAt_id.rpow_const (Or.inl ht.ne')))).div_const _)) h.ne'
 
-lemma gint (hp : 1 < p) (ht : 0 < t) : IntervalIntegrable (g p k) volume 1 t := by
+lemma gint (hp : 1 ≤ p) (ht : 0 < t) : IntervalIntegrable (g p k) volume 1 t := by
   apply ContinuousOn.intervalIntegrable
   intro x hx
   exact (gcont hp (lt_of_lt_of_le (lt_min one_pos ht) hx.1)).continuousWithinAt
 
-lemma derivJ (hp : 1 < p) (ht : 0 < t) : HasDerivAt (J p k) (g p k t) t := by
+lemma derivJ (hp : 1 ≤ p) (ht : 0 < t) : HasDerivAt (J p k) (g p k t) t := by
   apply intervalIntegral.integral_hasDerivAt_right (gint hp ht) _ (gcont hp ht)
   exact ContinuousAt.stronglyMeasurableAtFilter isOpen_Ioi
     (fun _ hx => gcont hp hx) t ht
 
-lemma gmono (hp : 1 < p) (hk : 0 < k) {u v : ℝ} (hu : 0 < u) (huv : u ≤ v) :
+lemma gmono (hp : 1 ≤ p) (hk : 0 < k) {u v : ℝ} (hu : 0 < u) (huv : u ≤ v) :
     g p k u ≤ g p k v := by
   have hp' : 0 < p := by linarith
   exact log_le_log (vpos hp (rpow_pos_of_pos hu k)) (div_le_div_of_nonneg_right
     (add_le_add_right (mul_le_mul_of_nonneg_left
-      (rpow_le_rpow hu.le huv hk.le) (sub_nonneg.mpr hp.le)) _) hp'.le)
+      (rpow_le_rpow hu.le huv hk.le) (sub_nonneg.mpr hp)) _) hp'.le)
 
-lemma gone (hp : 1 < p) : g p k 1 = 0 := by
+lemma gone (hp : 1 ≤ p) : g p k 1 = 0 := by
   have hp' : p ≠ 0 := by linarith
   simp [g, V, show 1 + (p - 1) = p by ring, hp']
 
-lemma Isign (hp : 1 < p) (hk : 0 < k) (ht : 0 < t) :
+lemma Isign (hp : 1 ≤ p) (hk : 0 < k) (ht : 0 < t) :
     0 ≤ (t ^ k - 1) * I p k t := by
   have hi : IntervalIntegrable (g p k) volume 1 t := gint hp ht
   rcases le_total 1 t with h|h
@@ -95,11 +95,11 @@ def loss (a b β p k P r z : ℝ) :=
     a * β * (p - 1) / p * ((r - z) * (w - 1)) +
     β * z * ((w - 1) * I p k (r / z))
 
-theorem loss_nonneg (ha : 0 < a) (hb : 0 < b) (hβ : 0 < β) (hp : 1 < p)
+theorem loss_nonneg (ha : 0 < a) (hb : 0 < b) (hβ : 0 ≤ β) (hp : 1 ≤ p)
     (hk : 0 < k) (hP : 0 < P) (hr : 0 < r) (hz : 0 < z) :
     0 ≤ loss a b β p k P r z := by
   have hp' : 0 < p := by linarith
-  have hq := sub_pos.mpr hp
+  have hq := sub_nonneg.mpr hp
   have h₁ := log_sign hP (vpos hp (rpow_pos_of_pos (div_pos hr hz) k))
   have h₂ := same_sign hr hz hk
   have h₃ := Isign hp hk (div_pos hr hz)
@@ -126,7 +126,7 @@ lemma perspectiveL {x d : ℝ → ℝ} {X H : ℝ} (hx : 0 < x t) (hd : 0 < d t)
   field_simp
   ring
 
-lemma perspectiveJ {r z : ℝ → ℝ} {R Z : ℝ} (hp : 1 < p)
+lemma perspectiveJ {r z : ℝ → ℝ} {R Z : ℝ} (hp : 1 ≤ p)
     (hr : 0 < r t) (hz : 0 < z t) (dr : HasDerivAt r R t) (dz : HasDerivAt z Z t) :
     HasDerivAt (fun s => z s * J p k (r s / z s))
       (R * g p k (r t / z t) - Z * I p k (r t / z t)) t := by
@@ -139,7 +139,7 @@ lemma perspectiveJ {r z : ℝ → ℝ} {R Z : ℝ} (hp : 1 < p)
 def xRate (a b β P y r : ℝ) := a + b - (a * D β r + b * y) * P
 def rRate (p k P r z : ℝ) := p * r * (P - V p ((r / z) ^ k))
 
-lemma cancellation {y : ℝ} (hp : 1 < p) (hP : 0 < P) (hy : 0 < y) (hr : 0 < r) (hz : 0 < z) :
+lemma cancellation {y : ℝ} (hp : 1 ≤ p) (hP : 0 < P) (hy : 0 < y) (hr : 0 < r) (hz : 0 < z) :
     (1 - 1/P) * xRate a b β P y r - β * rRate p k P r z * log P +
       b * ((1 - 1/y) * (y * (P - 1))) +
       a * β / p * ((1 - 1/r) * rRate p k P r z +
@@ -159,7 +159,7 @@ lemma cancellation {y : ℝ} (hp : 1 < p) (hP : 0 < P) (hy : 0 < y) (hr : 0 < r)
 /-- The normalized system written with the redundant coordinate r.
 Here k = γ / p. The hypothesis on r' is the logarithmic derivative of r = y^p z^(1-p). -/
 theorem derivative {x y r z : ℝ → ℝ}
-    (hp : 1 < p) (hx : 0 < x t) (hy : 0 < y t) (hr : 0 < r t) (hz : 0 < z t)
+    (hp : 1 ≤ p) (hx : 0 < x t) (hy : 0 < y t) (hr : 0 < r t) (hz : 0 < z t)
     (hd : 0 < D β (r t))
     (dx : HasDerivAt x (xRate a b β (x t / D β (r t)) (y t) (r t)) t)
     (dy : HasDerivAt y (y t * (x t / D β (r t) - 1)) t)
@@ -192,9 +192,9 @@ theorem loss_eq_zero_iff {a b β p k P r z : ℝ}
   have hq := sub_pos.mpr hp
   constructor
   · intro h
-    have h₁ := log_sign hP (vpos hp (rpow_pos_of_pos (div_pos hr hz) k))
+    have h₁ := log_sign hP (vpos hp.le (rpow_pos_of_pos (div_pos hr hz) k))
     have h₂ := same_sign hr hz hk
-    have h₃ := Isign hp hk (div_pos hr hz)
+    have h₃ := Isign hp.le hk (div_pos hr hz)
     constructor
     · by_contra hn
       have hs : 0 < (P-1)^2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)

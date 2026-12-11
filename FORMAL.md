@@ -1,0 +1,81 @@
+# A Lean proof for three parameter regimes
+
+[ReducedModel.stability](Stability.lean) proves both Lyapunov stability and global attraction for the positive forward solutions of the original autonomous system. Assume the parameters of [Section 1](NOTE.md), including $R_0>1$. The additional hypothesis is
+
+$$
+p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad \delta=\mu .
+$$
+
+Every other parameter can range over its full allowed set. In particular the theorem includes $p=0$ and $p=1$ where the displayed condition holds. This is a restricted result. A positive solution on the full forward half-line is an input, just as in [theopavlove's proposed statement](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). Existence from each positive initial state is addressed separately in the written note.
+
+## What Lean checks
+
+[Forward.lean](Forward.lean) defines the original field on $(V,W,Q)$ with $h=\omega M_p$. A solution is an integral curve on $[0,\infty)$ that stays in the open orthant. The derivative at the initial time is relative to this interval. For every $\varepsilon>0$ a single positive initial tolerance works for all such solutions and all $t\ge0$. In addition every such solution converges to the equilibrium. The metric is the product metric on three real coordinates.
+
+[Bridge.lean](Bridge.lean) verifies the equilibrium identities and the transformed rates in time $u=\mu t$. [Forward.lean](Forward.lean) transfers both conclusions back through the time change and the continuous normalization and recovery maps. The proof starts from the original field, so the normalized dynamics are consequences of the hypotheses.
+
+The common argument in [Attraction.lean](Attraction.lean) uses a nonnegative energy $V$ with unique zero at equilibrium, compact trapping sets for its sublevels, and continuous rate $D\le0$. A positive energy margin outside each ball gives stability. For convergence it suffices to have an auxiliary function $J$ with continuous rate $B$ strictly negative wherever $D=0$ away from equilibrium. If the path avoids a chosen ball, its compact trapping set outside the ball has a positive minimum $c$ of $-D+\max(-B,0)$ and an upper bound $M\ge0$ for $B$. Then
+
+$$
+\frac{d}{du}\left[(1+M/c)V+J\right]\le -c
+$$
+
+along the path. This contradicts boundedness below. Entry into a sufficiently small ball and the energy margin give eventual confinement. The argument needs no backward extension of a solution.
+
+## Three constructions
+
+**Below one with $p+\gamma\ge1$.** For $h>0$ and $0\le p<1$, [Below.lean](Below.lean) and [LowPower.lean](LowPower.lean) prove strict decrease and compact trapping for the energy in Section 3. To bound each coordinate from $L(q)=q-1-\log q\le C$, the proof uses $e^{-C-1}\le q\le 2(C+\log 2)$. A continuous inverse maps a closed box to a compact subset of the state domain. This proof includes $p+\gamma=1$.
+
+**At or above one.** To the energy in Section 2 add $(a+b)L(1/w)/(2\gamma)$. Here $w=W$, $P=x/D$ and $D=\alpha+\beta r$ have the meanings in Section 1. The correction supplies a bound on $w$ even at $p=1$ or $\beta=0$. Its effect on the rate is controlled by
+
+$$
+\frac{(P-1)^2}{P}-\frac{w-1}{w}(P-w)=L(P/w)+L(w)+L(1/P).
+$$
+
+At zero dissipation $P=w=1$. On this set $x=D$, $y=r=z$, $r'=0$ and the auxiliary function $J=(x-D)(y-1)$ satisfies $J'=-(a\beta+b)(z-1)^2$. Thus the only common zero is the equilibrium. At zero saturation the original field is independent of $p$, so the $p=1$ proof suffices for every exponent. See [Above.lean](Above.lean), [the definitions](HighDefs.lean), [continuity](HighContinuous.lean), [the rate estimate](HighSign.lean), [compactness](HighBounds.lean), [differentiation](HighBridge.lean) and [Global.lean](Global.lean).
+
+**Equal rates.** It remains to handle $0\le p<1$, $0<\gamma\le1$ and $0<\beta<1$ at $a=1$. Set $S=x-1+b(y-1)$, $Y=y^\gamma$, $Z=z^\gamma$, $s=(1-p)/\gamma$ and $D_1=\alpha+\beta z^{1-p}$. Then $S'=-S$ and $Z'=\gamma(Y-Z)$. A strict energy that includes the whole transient is
+
+$$
+U=\frac{L(Y)}{\gamma}+\frac{S^2}{2b\alpha}
++\frac{\beta}{\gamma}\int_1^Z\frac{t^s-1}{\alpha+\beta t^s}\,dt
++\frac b{4\gamma}L(Z).
+$$
+
+The first and last entropies and the square give compact bounds in $(S,Y,Z)$, even on the enlarged domain where $x$ may be any real number and $w,z$ must remain positive. Differentiation and the pointwise sign estimate give
+
+$$
+U'\le -\frac{S^2}{2b\alpha}
+-\frac b4\frac{(Y-1)(y-1)}D
+-\beta\frac{(z^{1-p}-1)(Z-1)}{D_1}.
+$$
+
+The mixed product is controlled using $(Y-1)^2\le(Y-1)(y-1)$ and $D\ge\alpha$. The extra boundary term uses $(Z-1)(Y-Z)/Z\le(Y-1)(y-1)/D$. When its left side is positive, either $1<z<y$ and $D\le y$, or $y<z<1$ and $D\le1$. Finally, $(r-1)/D$ increases as a function of $r$, and $r-z^{1-p}$ has the weak sign of $y-1$. These give the last term above. All three terms can vanish together only at equilibrium.
+
+See [the primitive](EqualIntegral.lean), [the energy and rate](EqualDefs.lean), [the sign](EqualSign.lean), [compactness](EqualBounds.lean), [differentiation](EqualRates.lean) and [the conclusion](Stability.lean).
+
+## Check the proposed formulation
+
+The checked [adapter generator](pr32_adapter.py) takes the exact [source of PR 32](https://github.com/theopavlove/left-to-solve-biology/blob/a96234015b014d156d15c82b1c70e53bd811cbd9/Statements/prion-general-incidence-global-stability.lean) as input. It checks the byte count and SHA-256 before extracting the definitions. It omits the proposed theorem, imports our proof, rewrites the equilibrium using associativity, and proves the following restricted implication in that namespace.
+
+```lean
+∀ P : Params, P.Legal → 1 < R0 P →
+  (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ P.delta = P.mu) →
+  GloballyAsymptoticallyStable P
+```
+
+With the raw UTF-8 source saved outside the checkout as proposal.lean, run the following from this repository after the usual Mathlib cache setup.
+
+```sh
+lake build
+python3 -I -B pr32_adapter.py ../proposal.lean > ../Comparison.lean
+lake env lean ../Comparison.lean
+```
+
+The top-level theorem and the adapter each report only `propext`, `Classical.choice` and `Quot.sound`. This comparison is specific to the pinned proposal. [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78) uses different trajectory hypotheses. Neither proposal is assumed as a theorem.
+
+## Scope and prior work
+
+The remaining formal case has $h>0$, $p+\gamma<1$ and $\delta\ne\mu$. The [main note](NOTE.md) gives written results for a larger region. At unequal rates the same sum deviation satisfies $S'=-aS+b(a-1)(y-1)$. The final term creates a mixed product of indefinite sign in the equal-rate proof. Section 6 handles $a\ge1$ analytically using a filtered coordinate and bounds on complete limit trajectories.
+
+[Gabriel](https://doi.org/10.3934/mbe.2015.12.789) gives the model and earlier results. [Sy-Zhang's PR 221](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/221) includes equal rates and other overlapping cases. [Taprooted's desk notes](https://lefttosolve.com/api/desk/board?problem=prion-general-incidence-global-stability), including 1803, 1852, 1920, 1935 and 1981, describe related analytical regions. The formal work here is a proof of the indicated restricted proposition, with no claim of priority for every underlying case. It has no implication for experiments or treatment and does not extend the result to the original nonautonomous system.

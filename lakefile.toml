@@ -1,5 +1,5 @@
 name = "reduced_prion_stability"
-defaultTargets = ["Above", "Below", "Joint"]
+defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,51 @@ name = "Below"
 
 [[lean_lib]]
 name = "Joint"
+
+[[lean_lib]]
+name = "Attraction"
+
+[[lean_lib]]
+name = "LowPower"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Forward"
+
+[[lean_lib]]
+name = "HighDefs"
+
+[[lean_lib]]
+name = "HighContinuous"
+
+[[lean_lib]]
+name = "HighSign"
+
+[[lean_lib]]
+name = "HighBounds"
+
+[[lean_lib]]
+name = "HighBridge"
+
+[[lean_lib]]
+name = "Global"
+
+[[lean_lib]]
+name = "EqualIntegral"
+
+[[lean_lib]]
+name = "EqualDefs"
+
+[[lean_lib]]
+name = "EqualBounds"
+
+[[lean_lib]]
+name = "EqualSign"
+
+[[lean_lib]]
+name = "EqualRates"
+
+[[lean_lib]]
+name = "Stability"

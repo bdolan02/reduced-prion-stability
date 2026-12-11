@@ -1,0 +1,4 @@
+Entrance and unconditional floor pass
+Both conditional floor estimates pass
+Energy constants and discriminant identity pass
+Time rescaling and endpoint margin pass

@@ -2,9 +2,17 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Main result.** For $R_0>1$, the [research note](NOTE.md) proves global asymptotic stability whenever **either** $p+\gamma\ge1$ **or** $\delta\ge\mu$. The proof covers every positive initial state. It also gives explicit regions below both boundaries.
+**Lean theorem.** [ReducedModel.stability](Stability.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
 
-In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge 2/(2+\gamma^3)$, and also at $a\ge23/25$ when $\gamma\ge1/4$. In the first bound the case $\gamma>1$ follows directly from the exponent condition. The general case with $0<a<1$, $0<\gamma<1-p$ and positive saturation remains open here.
+$$
+p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad \delta=\mu .
+$$
+
+The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The full problem remains open here.
+
+**Written results.** For $R_0>1$, the [research note](NOTE.md) proves global asymptotic stability whenever **either** $p+\gamma\ge1$ **or** $\delta\ge\mu$. The proof covers every positive initial state. It also gives explicit regions below both boundaries.
+
+In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge 2/(2+\gamma^3)$, and also at $a\ge23/25$ when $\gamma\ge1/4$. In the first bound the case $\gamma>1$ follows directly from the exponent condition. The part of parameter space with $0<a<1$, $0<\gamma<1-p$ and positive saturation is only partly covered.
 
 | Argument | Range | Supporting files |
 | --- | --- | --- |
@@ -17,10 +25,12 @@ In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge
 
 [Nondecreasing denominators](DENOMINATORS.md) extends the first argument to an abstract family with plateaus, including a constant denominator. It is a separate written result.
 
-## Further results
+## Further written results
 
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
+- [Conditional excursion estimates](EXCURSIONS.md) prove stability for every $p\ge0$ when $1/10\le a\le1$, $b\ge a$, $0<\beta\le1/2$ and $0<\gamma\le10a^2/(35a+6)$. In particular this covers the test case $a=b=0.1$, $\alpha=0.5$, $p=0$, $\gamma=0.01$.
+- [A comparison using Hölder’s inequality](HOLDER.md) extends Section 4 under its exponent condition to $1-p-\gamma\le 2a+b$. It also gives an all-exponent result for $a,b\ge1/10$, $0<\beta\le1/2$ and $\gamma\ge(3-\sqrt5)/2$.
 - [Two filters in a single energy](JOINT.md) cover all exponents at $1/10\le a\le1$, $b\ge1$, $0<\beta\le1/2$. This resolves the earlier test at $a=0.1$, $b=1$, $\alpha=0.5$, $p=0$, $\gamma=0.01$.
 - [A logarithmic bound](LOGBOUND.md) covers every $p\ge0$ when $0<\gamma\le\min(a,1/8)$, $a\le1/\sqrt{10}$, $b\ge1/4$ and $0<\beta\le1/2$. With $a=1/10$ and the same saturation range, it also covers $b\ge1/5$ for $0<\gamma\le1/40$.
 - [Slow-coordinate proof](SLOW.md) gives a positive threshold for $\gamma$ at each fixed $a,b,\alpha$, uniform in $0\le p\le1$.
@@ -37,7 +47,8 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 
 ```sh
 lake exe cache get
-lake build Above Below Joint
+lake build
+lake env lean Stability.lean
 lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
@@ -49,19 +60,21 @@ python3 -I -B joint.py
 python3 -I -B reciprocal.py
 python3 -I -B rescale.py
 python3 -I -B logbound.py
+python3 -I -B excursions.py
+python3 -I -B holder.py
 ```
 
-The Lean files print their axiom dependencies. The checked declarations use only `propext`, `Classical.choice` and `Quot.sound`.
+The build reports the axiom dependencies of the main declarations. The checked declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 
 - `Above.derivative` differentiates the energy along the normalized rates, including the integral term. `Above.loss_nonneg` proves that its negative derivative is nonnegative. The derivative can vanish away from the equilibrium. `Above.loss_eq_zero_iff` identifies this curve. `Above.zero_loss_orbit` proves that a positive solution staying on it throughout a neighborhood of a time must be at equilibrium then, assuming the auxiliary coordinate implication $r=z\implies y=z$. These last two lemmas extend the original submission's algebra.
 - `ReducedModel.derivative` gives the derivative in Section 3. `ReducedModel.dissipation` and `ReducedModel.pairing_neg` establish strict decrease away from equilibrium. The Lean expression uses $y-z-(s+t)zB_t$ for $(s+t)z(B_{s+t}-B_t)$.
 - In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. Two LogFilter lemmas prove the scalar square comparisons and the polynomial estimate for the logarithmic bound. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
-- These theorems assume the normalized coordinate relations and rates. The change of variables, compactness, passage to limit orbits and convergence are written proofs. No complete Lean proof of the registered theorem is claimed.
+- [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence in the three formal regimes above. The submitted [note](NOTE.md) describes an earlier stage of the verification. The full unequal-rate argument below $p+\gamma=1$ for positive saturation is outside this formal theorem.
 
-The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. [Logarithmic bound checks](logbound.txt) reproduce the floor and endpoint constants. Finite checks help detect errors in the formulas. They do not establish global stability.
+The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. [Logarithmic bound checks](logbound.txt) reproduce the floor and endpoint constants. [Excursion checks](excursions.txt) verify rational bounds for the exponential and the scaling constants. [Hölder checks](holder.txt) cover all seven parameter rows. Finite checks help detect errors in the formulas. They do not establish global stability.
 
 ## Scope and attribution
 
-[bdolan02](https://github.com/bdolan02) · 12 December 2026 · AI-assisted mathematical research with OpenAI Codex (GPT-6). The note records overlapping results from Gabriel, Sy-Zhang and Taprooted, the hypotheses of each argument, and the remaining gap. Independent external review is welcome.
+[bdolan02](https://github.com/bdolan02) · 12 December 2026 · AI-assisted mathematical research with OpenAI Codex (GPT-6). The note and proof guide record contributions from Gabriel, theopavlove, Sy-Zhang and Taprooted, the hypotheses of each argument, and the remaining gap. Independent external review is welcome.
 
 The claims concern the limiting autonomous ODE only. No experimental or clinical inference is made. This repository is separate from the [official verification process](https://lefttosolve.com/biology/verify).
