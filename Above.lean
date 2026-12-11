@@ -179,3 +179,83 @@ theorem derivative {x y r z : ℝ → ℝ}
 #print axioms loss_nonneg
 end
 end Above
+
+namespace Above
+open Real
+
+/-- The zero-loss locus is a curve before using invariance. -/
+theorem loss_eq_zero_iff {a b β p k P r z : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hβ : 0 < β) (hp : 1 < p)
+    (hk : 0 < k) (hP : 0 < P) (hr : 0 < r) (hz : 0 < z) :
+    loss a b β p k P r z = 0 ↔ P = 1 ∧ r = z := by
+  have hp' : 0 < p := by linarith
+  have hq := sub_pos.mpr hp
+  constructor
+  · intro h
+    have h₁ := log_sign hP (vpos hp (rpow_pos_of_pos (div_pos hr hz) k))
+    have h₂ := same_sign hr hz hk
+    have h₃ := Isign hp hk (div_pos hr hz)
+    constructor
+    · by_contra hn
+      have hs : 0 < (P-1)^2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hn)
+      have pos : 0 < loss a b β p k P r z := by
+        unfold loss
+        dsimp only
+        positivity
+      exact pos.ne' h
+    · by_contra hn
+      have hs : 0 < (r-z) * ((r/z)^k-1) := by
+        rcases lt_or_gt_of_ne hn with hlt|hlt
+        · have hw := rpow_lt_rpow (div_pos hr hz).le ((div_lt_one hz).mpr hlt) hk
+          rw [one_rpow] at hw
+          exact mul_pos_of_neg_of_neg (sub_neg.mpr hlt) (sub_neg.mpr hw)
+        · have hw := rpow_lt_rpow zero_le_one ((one_lt_div hz).mpr hlt) hk
+          rw [one_rpow] at hw
+          exact mul_pos (sub_pos.mpr hlt) (sub_pos.mpr hw)
+      have pos : 0 < loss a b β p k P r z := by
+        unfold loss
+        dsimp only
+        positivity
+      exact pos.ne' h
+  · rintro ⟨rfl,rfl⟩
+    have he : V p 1 = 1 := by
+      unfold V
+      rw [mul_one, show 1+(p-1)=p by ring, div_self hp'.ne']
+    simp [loss, div_self hr.ne', he]
+
+#print axioms loss_eq_zero_iff
+end Above
+
+namespace Above
+open Filter Topology
+
+/-- A solution cannot remain on the zero-loss curve away from equilibrium.
+The coordinate implication follows from r = y^p z^(1-p) on the positive orthant. -/
+theorem zero_loss_orbit {a b β p k t : ℝ} {x y r z : ℝ → ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hβ : 0 < β) (hp : 1 < p) (hk : 0 < k)
+    (dx : HasDerivAt x (xRate a b β (x t / D β (r t)) (y t) (r t)) t)
+    (dy : HasDerivAt y (y t * (x t / D β (r t) - 1)) t)
+    (h : ∀ᶠ u in 𝓝 t, 0 < x u ∧ 0 < D β (r u) ∧ 0 < r u ∧ 0 < z u ∧
+      (r u = z u → y u = z u) ∧ loss a b β p k (x u / D β (r u)) (r u) (z u) = 0) :
+    x t = 1 ∧ y t = 1 ∧ z t = 1 := by
+  have curve : ∀ᶠ u in 𝓝 t, x u / D β (r u) = 1 ∧ r u = z u ∧ y u = z u ∧ x u = D β (y u) := by
+    filter_upwards [h] with u hu
+    obtain ⟨hx, hd, hr, hz', he, hzero⟩ := hu
+    obtain ⟨hP, hrz⟩ := (loss_eq_zero_iff ha hb hβ hp hk (div_pos hx hd) hr hz').mp hzero
+    refine ⟨hP, hrz, he hrz, ?_⟩
+    rw [he hrz, ← hrz]
+    exact (div_eq_one_iff_eq hd.ne').mp hP
+  obtain ⟨hP, hrz, hyz, hxy⟩ := curve.self_of_nhds
+  have heq : x =ᶠ[𝓝 t] (fun u => D β (y u)) := curve.mono (fun _ hu => hu.2.2.2)
+  have dd : HasDerivAt (fun u => D β (y u)) (β * (y t * (x t / D β (r t) - 1))) t :=
+    ((dy.sub_const 1).const_mul β).const_add 1
+  have eq := dx.unique (dd.congr_of_eventuallyEq heq)
+  rw [hP, hrz, hyz] at eq
+  unfold xRate D at eq
+  have key : (a * β + b) * (z t - 1) = 0 := by linarith
+  have hne : a * β + b ≠ 0 := by positivity
+  have hz1 := sub_eq_zero.mp ((mul_eq_zero.mp key).resolve_left hne)
+  simp [hxy, hyz, hz1, D]
+
+#print axioms zero_loss_orbit
+end Above

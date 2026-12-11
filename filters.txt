@@ -1,0 +1,4 @@
+Exact characteristic polynomial checks on 144 parameter tuples.
+a b beta gamma p 2 1 1/2 1/100 0 I and II True False
+a b beta gamma p 1/10 1/1000000 1/10000 1/100 0 I and II False True
+a b beta gamma p 1/10 1 1/2 1/100 0 I and II False False

@@ -1,0 +1,4 @@
+Original weight without exponent restriction, E = -84001/1473
+Original weight without rate restriction, b*y^theta*Uprime >= 3847/42000
+Floating-point parameter grid: 6080 passing criterion B
+Gap and Q sign tests at 54720 parameter/w tuples, tolerances given in code
