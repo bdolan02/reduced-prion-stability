@@ -2,7 +2,9 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Main result.** With $R_0>1$ and $p\ge0$, the [research note](NOTE.md) proves global asymptotic stability throughout $p+\gamma\ge1$, with no restriction on the positive ratio $\delta/\mu$. A weighted argument reaches part of $p+\gamma<1$. The full question remains open in this work.
+**Main result.** For $R_0>1$, the [research note](NOTE.md) proves global asymptotic stability whenever **either** $p+\gamma\ge1$ **or** $\delta\ge\mu$. The proof covers every positive initial state. It also gives explicit regions below both boundaries.
+
+In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge 2/(2+\gamma^3)$, and also at $a\ge23/25$ when $\gamma\ge1/4$. In the first bound the case $\gamma>1$ follows directly from the exponent condition. The general case with $0<a<1$, $0<\gamma<1-p$ and positive saturation remains open here.
 
 | Argument | Range | Supporting files |
 | --- | --- | --- |
@@ -10,11 +12,19 @@ When does every positive solution of the autonomous moment equations converge to
 | Strict Lyapunov function using a power inequality | $0\le p<1$, $\gamma\ge1-p$ | [Lean](Below.lean) |
 | Weighted entropy | Additional sufficient conditions in [Section 4](NOTE.md) | [Rational checks](weighted.py) |
 | Planar entropy and a linear filter | $p=1$ or zero saturation | [Section 5](NOTE.md#5-continuation-stability-and-the-planar-boundary-cases) |
+| Energy weighted by the reciprocal denominator | Remaining exponents at $a\ge1$ | [Section 6](NOTE.md) · [Lean algebra](Joint.lean) · [rational checks](reciprocal.py) |
+| Different weights on either side of the equilibrium | A rate interval below $a=1$ for each exponent | [Section 7](NOTE.md) · [rational checks](rescale.py) |
 
 [Nondecreasing denominators](DENOMINATORS.md) extends the first argument to an abstract family with plateaus, including a constant denominator. It is a separate written result.
 
 ## Further results
 
+Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
+
+- [Two filters in a single energy](JOINT.md) cover all exponents at $1/10\le a\le1$, $b\ge1$, $0<\beta\le1/2$. This resolves the earlier test at $a=0.1$, $b=1$, $\alpha=0.5$, $p=0$, $\gamma=0.01$.
+- [Slow-coordinate proof](SLOW.md) gives a positive threshold for $\gamma$ at each fixed $a,b,\alpha$, uniform in $0\le p\le1$.
+- [Small-coupling proof](COUPLING.md) gives a positive threshold for $b$ at fixed $a,\alpha$ when $\gamma$ stays above a fixed positive lower bound. These two existence results do not assert a common threshold as $b$ and $\gamma$ tend to zero together.
+- [Two obstructions](OBSTRUCTIONS.md) explain why two simpler inequalities fail. One uses a prescribed input, and the other tests a single state. Neither is a periodic solution of the autonomous system.
 - [Global stability near the threshold](FILTERS.md) covers every fixed $a,p,\gamma$ in the remaining region when $R_0$ is sufficiently close to 1 from above. A second criterion in the same note works far from threshold for some parameters.
 - [Two further sufficient conditions](LIMITS.md) use bounds on the limit set. The note includes exact examples showing why dropping both restrictions from the original argument without changing the proof cannot work.
 
@@ -26,22 +36,27 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 
 ```sh
 lake exe cache get
-lake build Above Below
+lake build Above Below Joint
 lake env lean Above.lean
 lake env lean Below.lean
+lake env lean Joint.lean
 python3 -I -B check.py
 python3 -I -B weighted.py
 python3 -I -B filters.py
 python3 -I -B limits.py
+python3 -I -B joint.py
+python3 -I -B reciprocal.py
+python3 -I -B rescale.py
 ```
 
 The Lean files print their axiom dependencies. The checked declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 
 - `Above.derivative` differentiates the energy along the normalized rates, including the integral term. `Above.loss_nonneg` proves that its negative derivative is nonnegative. The derivative can vanish away from the equilibrium. `Above.loss_eq_zero_iff` identifies this curve. `Above.zero_loss_orbit` proves that a positive solution staying on it throughout a neighborhood of a time must be at equilibrium then, assuming the auxiliary coordinate implication $r=z\implies y=z$. These last two lemmas extend the version linked from the pull request.
 - `ReducedModel.derivative` gives the derivative in Section 3. `ReducedModel.dissipation` and `ReducedModel.pairing_neg` establish strict decrease away from equilibrium. The Lean expression uses $y-z-(s+t)zB_t$ for $(s+t)z(B_{s+t}-B_t)$.
+- In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
 - These theorems assume the normalized coordinate relations and rates. The change of variables, compactness, passage to limit orbits and convergence are written proofs. No complete Lean proof of the registered theorem is claimed.
 
-The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. Finite checks help detect errors in the formulas. They do not establish global stability.
+The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. Finite checks help detect errors in the formulas. They do not establish global stability.
 
 ## Scope and attribution
 

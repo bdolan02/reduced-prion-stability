@@ -1,0 +1,2 @@
+Exact regression bounds passed. Upper cost for gamma <= 1/3: 13/7
+Decimal tests passed: 729 scalar bounds and 2187 algebraic substitutions.

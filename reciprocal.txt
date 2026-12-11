@@ -1,0 +1,5 @@
+Exact identity and sign checks: 112732
+Adverse-term cases, other orders 37045
+Adverse-term cases, f at most 16 4257
+Adverse-term cases, y at least 4 1347
+Adverse-term cases, other f>y>1 1243

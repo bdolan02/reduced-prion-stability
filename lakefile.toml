@@ -1,5 +1,5 @@
 name = "reduced_prion_stability"
-defaultTargets = ["Above", "Below"]
+defaultTargets = ["Above", "Below", "Joint"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "Above"
 
 [[lean_lib]]
 name = "Below"
+
+[[lean_lib]]
+name = "Joint"

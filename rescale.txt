@@ -1,0 +1,6 @@
+gamma 1/4 a 23/25 c 5 margin 294239/202500
+gamma 1/2 a 19/20 c 1 margin 16777/1156
+gamma 1 a 4/5 c 1 margin 3
+192 exact scalar comparisons
+Rescaled loss, constant and slope -97680033/1000000 -2226609/10000
+Upper bound for the driven period integral is below -11/100
