@@ -1,7 +1,7 @@
 import EqualDefs
 
-/- Continuity and derivative of the energy at δ = μ.
-The sum deviation S evolves by S' = -S. -/
+/- Continuity and derivative of the energy for both equal and unequal rates.
+The sum deviation S evolves by S' = -S + (a-1)(b(y-1)-S). -/
 namespace ReducedModel.Equal
 open Real Set
 noncomputable section
@@ -73,12 +73,27 @@ lemma eq_r (γ p : ℝ) (hv : v ∈ domain) :
     show 1/γ*p=p/γ by ring, mul_right_comm, ← rpow_add hv.2,
     show p+(1-p)=1 by ring, rpow_one]
 
-lemma rates {u : ℝ} {q : ℝ → Triple}
+def rate_general (a b α γ p : ℝ) (v : Triple) :=
+  rate b α γ p v + (a-1)*S b γ v*(b*(y γ v-1)-S b γ v)/(b*α)
+
+def positiveDomain : Set Triple := {v | 0 ≤ v.1 ∧ v ∈ domain}
+
+variable {a : ℝ}
+
+lemma general_cont (a b γ p : ℝ) (hα : 0 < α) (hα' : α < 1) :
+    ContinuousOn (rate_general a b α γ p) domain := by
+  intro v hv
+  have cS := S_at b γ hv
+  have cY := y_at γ hv
+  have corr := ((cS.const_mul (a-1)).mul (((cY.sub_const 1).const_mul b).sub cS)).div_const (b*α)
+  exact (rate_cont b γ p hα hα' v hv).add corr.continuousWithinAt
+
+lemma rates_general {u : ℝ} {q : ℝ → Triple}
     (hγ : 0 < γ) (hα : 0 < α) (hα' : α < 1) (hv : q u ∈ domain)
-    (hr : bridgeRates 1 b α ((1-p)/γ) (p/γ) u
+    (hr : bridgeRates a b α ((1-p)/γ) (p/γ) u
       (fun t => (q t).1) (fun t => coord ((1-p)/γ) (p/γ) (q t))
       (fun t => (q t).2.1) (fun t => (q t).2.2)) :
-    HasDerivAt (fun t => energy b α γ p (q t)) (rate b α γ p (q u)) u := by
+    HasDerivAt (fun t => energy b α γ p (q t)) (rate_general a b α γ p (q u)) u := by
   let P := speed α (p/γ) (q u).1 (q u).2.1 (q u).2.2
   have hz : 0 < (q u).2.2 := hv.2
   have hy := y_pos γ hv
@@ -97,9 +112,10 @@ lemma rates {u : ℝ} {q : ℝ → Triple}
     change y γ (q u) * (((q u).2.1-1)+1/γ*γ*(P-(q u).2.1)) = _
     rw [div_mul_cancel₀ _ hγ.ne']
     ring
-  have dS : HasDerivAt (fun t => S b γ (q t)) (-S b γ (q u)) u := by
+  have dS : HasDerivAt (fun t => S b γ (q t))
+      (-S b γ (q u) + (a-1)*(b*(y γ (q u)-1)-S b γ (q u))) u := by
     apply ((dx.sub_const 1).add ((dy.sub_const 1).const_mul b)).congr_deriv
-    change 1*(1-(q u).1)+b*(1-(q u).1*coord ((1-p)/γ) (p/γ) (q u) /
+    change a*(1-(q u).1)+b*(1-(q u).1*coord ((1-p)/γ) (p/γ) (q u) /
       (α+(1-α)*((q u).2.2*(q u).2.1^(p/γ)))) + b*(y γ (q u)*(P-1)) = _
     rw [eq_coord γ p hv]
     unfold S P speed
@@ -118,7 +134,9 @@ lemma rates {u : ℝ} {q : ℝ → Triple}
       ((Y γ (q u)-1)*(P-1)) u := by
     apply ((Above.derivL (u := fun t => Y γ (q t)) (t := u) hY dY).div_const γ).congr_deriv
     field_simp
-  have d₂ : HasDerivAt (fun t => S b γ (q t)^2/(2*b*α)) (-(S b γ (q u))^2/(b*α)) u := by
+  have d₂ : HasDerivAt (fun t => S b γ (q t)^2/(2*b*α))
+      (-(S b γ (q u))^2/(b*α) +
+        (a-1)*S b γ (q u)*(b*(y γ (q u)-1)-S b γ (q u))/(b*α)) u := by
     apply ((dS.pow 2).div_const (2*b*α)).congr_deriv
     norm_num
     ring
@@ -146,9 +164,48 @@ lemma rates {u : ℝ} {q : ℝ → Triple}
     rw [sub_mul, div_mul_cancel₀ _ hD.ne']
     ring
   apply (((d₁.add d₂).add d₃).add d₄).congr_deriv
-  unfold rate
+  unfold rate_general rate
   dsimp only
-  rw [he,neg_div,sub_eq_add_neg (_ * (P-1))]
-#print axioms rates
+  rw [he]
+  ring
+
+variable {l δ μ τ h V₀ Q₀ : ℝ} {x : ℝ → Triple}
+theorem path_general (hx : Forward l δ μ τ h γ p x)
+    (hγ : 0 < γ) (hμ : 0 < μ) (hv : 0 < V₀) (hq : 0 < Q₀) (hh : 0 < h)
+    (he₁ : l = δ*V₀ + μ*Q₀) (he₂ : τ*V₀ = μ*(1+h*Q₀)) :
+    let α := 1/(1+h*Q₀)
+    StrictEnergy.Path positiveDomain (energy (Q₀/V₀) α γ p) (rate_general (δ/μ) (Q₀/V₀) α γ p)
+      (scaled μ V₀ Q₀ x) := by
+  have hα : 0 < 1/(1+h*Q₀) := by positivity
+  have hα' : 1/(1+h*Q₀) < 1 :=
+    (div_lt_one (by positivity)).mpr (lt_add_of_pos_right _ (mul_pos hh hq))
+  have hdom : MapsTo (scaled μ V₀ Q₀ x) (Ici 0) positiveDomain := by
+    intro t ht
+    have H := hx.2 _ (show t/μ ∈ Ici (0 : ℝ) from div_nonneg ht hμ.le)
+    exact ⟨(div_pos H.1 hv).le, H.2.1, div_pos H.2.2 hq⟩
+  have hc : ContinuousOn x (Ici 0) := fun t ht => (hx.1 t ht).continuousWithinAt
+  have hc' : ContinuousOn (fun t : ℝ => x (t/μ)) (Ici 0) :=
+    hc.comp (continuousOn_id.div_const μ) (fun _ ht => div_nonneg ht hμ.le)
+  have hy : ContinuousOn (scaled μ V₀ Q₀ x) (Ici 0) :=
+    (normalize_cont V₀ Q₀).continuousOn.comp hc' (mapsTo_univ _ _)
+  have hmem : MapsTo (scaled μ V₀ Q₀ x) (Ici 0) domain := fun _ ht => (hdom ht).2
+  refine ⟨fun _ ht => hdom ht, (energy_cont _ _ _ hα hα').comp hy hmem, ?_⟩
+  intro u hu
+  have ht := div_pos hu hμ
+  have H := hx.2 (u/μ) ht.le
+  have ext := (hx.1 (u/μ) ht.le).hasDerivAt (Ici_mem_nhds ht)
+  have e₁ : HasDerivAt (fun t => (x t).1) (originalField l δ μ τ h γ p (x (u/μ))).1 (u/μ) := by
+    simpa using ext.hasFDerivAt.fst.hasDerivAt
+  have e₂ : HasDerivAt (fun t => (x t).2.1) (originalField l δ μ τ h γ p (x (u/μ))).2.1 (u/μ) := by
+    simpa using ext.hasFDerivAt.snd.fst.hasDerivAt
+  have e₃ : HasDerivAt (fun t => (x t).2.2) (originalField l δ μ τ h γ p (x (u/μ))).2.2 (u/μ) := by
+    simpa using ext.hasFDerivAt.snd.snd.hasDerivAt
+  have hr := bridge_rates (u := u) (V := fun t => (x t).1) (W := fun t => (x t).2.1)
+    (Q := fun t => (x t).2.2) (p := p) hγ hμ hv hq hh.le H.2.1 H.2.2 he₁ he₂ e₁ e₂ e₃
+  exact rates_general (q := scaled μ V₀ Q₀ x) hγ hα hα' (hmem hu.le) hr
+
+#print axioms general_cont
+#print axioms rates_general
+#print axioms path_general
 end
 end ReducedModel.Equal

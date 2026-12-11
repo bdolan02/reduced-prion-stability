@@ -6,7 +6,7 @@ $$
 p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad \delta=\mu .
 $$
 
-Every other parameter can range over its full allowed set. In particular the theorem includes $p=0$ and $p=1$ where the displayed condition holds. This is a restricted result. A positive solution on the full forward half-line is an input, just as in [theopavlove's proposed statement](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). Existence from each positive initial state is addressed separately in the written note.
+Every other parameter can range over its full allowed set. In particular the theorem includes $p=0$ and $p=1$ where the displayed condition holds. The [unequal-rate extension](BAND.md) widens the third case to a two-sided interval. Both theorems are restricted results. A positive solution on the full forward half-line is an input, just as in [theopavlove's proposed statement](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). Existence from each positive initial state is addressed separately in the written note.
 
 ## What Lean checks
 
@@ -72,10 +72,10 @@ python3 -I -B pr32_adapter.py ../proposal.lean > ../Comparison.lean
 lake env lean ../Comparison.lean
 ```
 
-The top-level theorem and the adapter each report only `propext`, `Classical.choice` and `Quot.sound`. This comparison is specific to the pinned proposal. [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78) uses different trajectory hypotheses. Neither proposal is assumed as a theorem.
+The same script also checks the extended disjunction in `band_statement`, replacing the equality of rates by `ReducedModel.inBand`. Both top-level theorems and both comparisons report only `propext`, `Classical.choice` and `Quot.sound`. This comparison is specific to the pinned proposal. [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78) uses different trajectory hypotheses. Neither proposal is assumed as a theorem.
 
 ## Scope and prior work
 
-The remaining formal case has $h>0$, $p+\gamma<1$ and $\delta\ne\mu$. The [main note](NOTE.md) gives written results for a larger region. At unequal rates the same sum deviation satisfies $S'=-aS+b(a-1)(y-1)$. The final term creates a mixed product of indefinite sign in the equal-rate proof. Section 6 handles $a\ge1$ analytically using a filtered coordinate and bounds on complete limit trajectories.
+Outside the [extended interval](BAND.md), the remaining formal case has $h>0$, $p+\gamma<1$ and $\delta\ne\mu$. The [main note](NOTE.md) gives written results for a larger region. At unequal rates the same sum deviation satisfies $S'=-aS+b(a-1)(y-1)$. The final term creates a mixed product of indefinite sign in the equal-rate proof. The extension bounds it when the rate ratio is sufficiently close to one. Section 6 handles $a\ge1$ analytically using a filtered coordinate and bounds on complete limit trajectories.
 
 [Gabriel](https://doi.org/10.3934/mbe.2015.12.789) gives the model and earlier results. [Sy-Zhang's PR 221](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/221) includes equal rates and other overlapping cases. [Taprooted's desk notes](https://lefttosolve.com/api/desk/board?problem=prion-general-incidence-global-stability), including 1803, 1852, 1920, 1935 and 1981, describe related analytical regions. The formal work here is a proof of the indicated restricted proposition, with no claim of priority for every underlying case. It has no implication for experiments or treatment and does not extend the result to the original nonautonomous system.

@@ -34,33 +34,11 @@ theorem path (hx : Forward l μ μ τ h γ p x)
     let α := 1/(1+h*Q₀)
     StrictEnergy.Path domain (energy (Q₀/V₀) α γ p) (rate (Q₀/V₀) α γ p)
       (scaled μ V₀ Q₀ x) := by
-  have hα : 0 < 1/(1+h*Q₀) := by positivity
-  have hα' : 1/(1+h*Q₀) < 1 :=
-    (div_lt_one (by positivity)).mpr (lt_add_of_pos_right _ (mul_pos hh hq))
-  have hdom : MapsTo (scaled μ V₀ Q₀ x) (Ici 0) domain := by
-    intro t ht
-    have H := hx.2 _ (show t/μ ∈ Ici (0 : ℝ) from div_nonneg ht hμ.le)
-    exact ⟨H.2.1, div_pos H.2.2 hq⟩
-  have hc : ContinuousOn x (Ici 0) := fun t ht => (hx.1 t ht).continuousWithinAt
-  have hc' : ContinuousOn (fun t : ℝ => x (t/μ)) (Ici 0) :=
-    hc.comp (continuousOn_id.div_const μ) (fun _ ht => div_nonneg ht hμ.le)
-  have hy : ContinuousOn (scaled μ V₀ Q₀ x) (Ici 0) :=
-    (normalize_cont V₀ Q₀).continuousOn.comp hc' (mapsTo_univ _ _)
-  refine ⟨fun _ ht => hdom ht, (energy_cont _ _ _ hα hα').comp hy hdom, ?_⟩
+  have ht := path_general hx hγ hμ hv hq hh he₁ he₂
+  rw [div_self hμ.ne'] at ht
+  refine ⟨fun _ hu => (ht.domain _ hu).2, ht.cont, ?_⟩
   intro u hu
-  have ht := div_pos hu hμ
-  have H := hx.2 (u/μ) ht.le
-  have ext := (hx.1 (u/μ) ht.le).hasDerivAt (Ici_mem_nhds ht)
-  have e₁ : HasDerivAt (fun t => (x t).1) (originalField l μ μ τ h γ p (x (u/μ))).1 (u/μ) := by
-    simpa using ext.hasFDerivAt.fst.hasDerivAt
-  have e₂ : HasDerivAt (fun t => (x t).2.1) (originalField l μ μ τ h γ p (x (u/μ))).2.1 (u/μ) := by
-    simpa using ext.hasFDerivAt.snd.fst.hasDerivAt
-  have e₃ : HasDerivAt (fun t => (x t).2.2) (originalField l μ μ τ h γ p (x (u/μ))).2.2 (u/μ) := by
-    simpa using ext.hasFDerivAt.snd.snd.hasDerivAt
-  have hr := bridge_rates (u := u) (V := fun t => (x t).1) (W := fun t => (x t).2.1)
-    (Q := fun t => (x t).2.2) (p := p) hγ hμ hv hq hh.le H.2.1 H.2.2 he₁ he₂ e₁ e₂ e₃
-  rw [div_self hμ.ne'] at hr
-  exact rates (q := scaled μ V₀ Q₀ x) hγ hα hα' (hdom hu.le) hr
+  simpa only [rate_general, sub_self, zero_mul, zero_div, add_zero] using ht.change u hu
 
 end Equal
 

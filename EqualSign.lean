@@ -109,7 +109,7 @@ private lemma monotone_term {r q D₁ : ℝ}
     rw [div_le_div_iff₀ hD₁ hD]
     linarith only [he, hr, mul_le_mul_of_nonneg_right (one_le_rpow h hp) hq.le]
 
-theorem sign (hb : 0 < b) (hα : 0 < α) (hα' : α < 1) (hγ : 0 < γ) (hγ' : γ ≤ 1)
+theorem margin (hb : 0 < b) (hα : 0 < α) (hα' : α < 1) (hγ : 0 < γ) (hγ' : γ ≤ 1)
     (hp : 0 ≤ p) (hp' : p < 1) (hy : 0 < y) (hz : 0 < z)
     (hne : x ≠ 0 ∨ y ≠ 1 ∨ z ≠ 1) :
     let Y := y ^ γ
@@ -117,9 +117,12 @@ theorem sign (hb : 0 < b) (hα : 0 < α) (hα' : α < 1) (hγ : 0 < γ) (hγ' : 
     let r := y ^ p * z ^ (1-p)
     let D := α + (1-α)*r
     let D₁ := α+(1-α)*z^(1-p)
+    let A := b/4*((Y-1)*(y-1)/D)
+    let B := (1-α)*((z^(1-p)-1)*(Z-1)/D₁)
+    0 ≤ A ∧ 0 ≤ B ∧ 0 < x^2/(2*b*α)+A+B ∧
     (Y-1)*((x-b*(y-1)-(1-α)*(r-1))/D) - x^2/(b*α) +
-      (1-α)*((z^(1-p)-1)/D₁)*(Y-Z) + b/4 * ((Z-1)/Z*(Y-Z)) < 0 := by
-  intro Y Z r D D₁
+      (1-α)*((z^(1-p)-1)/D₁)*(Y-Z) + b/4 * ((Z-1)/Z*(Y-Z)) ≤ -(x^2/(2*b*α)+A+B) := by
+  intro Y Z r D D₁ A B
   have hβ := sub_pos.mpr hα'
   have hq := rpow_pos_of_pos hz (1-p)
   have hr : 0 < r := mul_pos (rpow_pos_of_pos hy p) hq
@@ -150,11 +153,29 @@ theorem sign (hb : 0 < b) (hα : 0 < α) (hα' : α < 1) (hγ : 0 < γ) (hγ' : 
     · exact add_pos_of_nonneg_of_pos (add_nonneg
         (by positivity) (mul_nonneg (by positivity) hA))
         (mul_pos hβ (div_pos (power_pair (sub_pos.mpr hp') hγ hz hn) hD₁))
+  rw [show x^2/(2*b*α) = x^2/(b*α)/2 by field_simp]
+  refine ⟨mul_nonneg (by positivity) hA, mul_nonneg hβ.le hB, hstrict, ?_⟩
+  dsimp only [A,B]
   change (Y-1)*x/D ≤ _ at h1
   change b/4 * ((Z-1)/Z*(Y-Z)) ≤ _ at h2
   dsimp only [Y,Z] at *
   simp only [div_eq_mul_inv] at h1 h2 h3 hstrict ⊢
-  linarith only [h1,h2,h3,hstrict]
+  linarith only [h1,h2,h3]
+
+theorem sign (hb : 0 < b) (hα : 0 < α) (hα' : α < 1) (hγ : 0 < γ) (hγ' : γ ≤ 1)
+    (hp : 0 ≤ p) (hp' : p < 1) (hy : 0 < y) (hz : 0 < z)
+    (hne : x ≠ 0 ∨ y ≠ 1 ∨ z ≠ 1) :
+    let Y := y ^ γ
+    let Z := z ^ γ
+    let r := y ^ p * z ^ (1-p)
+    let D := α + (1-α)*r
+    let D₁ := α+(1-α)*z^(1-p)
+    (Y-1)*((x-b*(y-1)-(1-α)*(r-1))/D) - x^2/(b*α) +
+      (1-α)*((z^(1-p)-1)/D₁)*(Y-Z) + b/4 * ((Z-1)/Z*(Y-Z)) < 0 := by
+  obtain ⟨_,_,hs,h⟩ := margin hb hα hα' hγ hγ' hp hp' hy hz hne
+  exact lt_of_le_of_lt h (neg_lt_zero.mpr hs)
+
+#print axioms margin
 
 #print axioms sign
 end ReducedModel.Equal

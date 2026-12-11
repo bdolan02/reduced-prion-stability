@@ -2,11 +2,19 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Lean theorem.** [ReducedModel.stability](Stability.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
+**Lean theorem.** [ReducedModel.stability_band](Band.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
 
 $$
-p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad \delta=\mu .
+p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad \delta/\mu\text{ lies in the interval below.}
 $$
+
+**Interval around equal rates.** With $a=\delta/\mu$, $b=Q_*/V_*$, $\alpha=(1+\omega M_p Q_*)^{-1}$ and $\beta=1-\alpha$, put $M=2+2/b$. The [unequal-rate extension](BAND.md) applies to every $p\ge0$ when
+
+$$
+|a-1|\le\min\left\{\frac18,\sqrt{\frac{\alpha\min\{b\gamma,\beta\gamma^2\}}{32bM^2}}\right\}.
+$$
+
+This includes $\delta=\mu$ and a [checked unequal-rate example](BandExample.lean) with $a=0.9999$, $b=1/10$, $\alpha=1/2$ and $\gamma=1/100$. [Two exact states](BAND.md#why-changing-a-constant-cannot-finish-the-proof) show why simply changing the quadratic weight cannot cover the whole parameter space.
 
 The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The full problem remains open here.
 
@@ -48,7 +56,7 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 ```sh
 lake exe cache get
 lake build
-lake env lean Stability.lean
+lake env lean Band.lean
 lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
@@ -69,7 +77,7 @@ The build reports the axiom dependencies of the main declarations. The checked d
 - `Above.derivative` differentiates the energy along the normalized rates, including the integral term. `Above.loss_nonneg` proves that its negative derivative is nonnegative. The derivative can vanish away from the equilibrium. `Above.loss_eq_zero_iff` identifies this curve. `Above.zero_loss_orbit` proves that a positive solution staying on it throughout a neighborhood of a time must be at equilibrium then, assuming the auxiliary coordinate implication $r=z\implies y=z$. These last two lemmas extend the original submission's algebra.
 - `ReducedModel.derivative` gives the derivative in Section 3. `ReducedModel.dissipation` and `ReducedModel.pairing_neg` establish strict decrease away from equilibrium. The Lean expression uses $y-z-(s+t)zB_t$ for $(s+t)z(B_{s+t}-B_t)$.
 - In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. Two LogFilter lemmas prove the scalar square comparisons and the polynomial estimate for the logarithmic bound. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
-- [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence in the three formal regimes above. The submitted [note](NOTE.md) describes an earlier stage of the verification. The full unequal-rate argument below $p+\gamma=1$ for positive saturation is outside this formal theorem.
+- [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence for $p+\gamma\ge1$, zero saturation or equal rates. [Band.lean](Band.lean) extends this to the interval above. The submitted [note](NOTE.md) describes an earlier stage of the verification. The general unequal-rate argument below $p+\gamma=1$ for positive saturation is outside this formal theorem.
 
 The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. [Logarithmic bound checks](logbound.txt) reproduce the floor and endpoint constants. [Excursion checks](excursions.txt) verify rational bounds for the exponential and the scaling constants. [Hölder checks](holder.txt) cover all seven parameter rows. Finite checks help detect errors in the formulas. They do not establish global stability.
 
