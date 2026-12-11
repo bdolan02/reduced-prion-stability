@@ -122,3 +122,35 @@ end Reciprocal
 #print axioms Reciprocal.pairing
 #print axioms Reciprocal.budget
 #print axioms Reciprocal.long_tail
+
+namespace LogFilter
+
+/-- Scalar comparisons after applying the logarithm bound.
+The three inputs correspond to y below z, and the two orders
+of y - 1 versus 1 - z when z < 1 < y. -/
+theorem squares (u v : ℝ) :
+    -(v^2)/3 ≤ u*(u-2*v)/3 ∧
+    -(v^2)/3 ≤ -u*v + u*(u+v)/3 ∧
+    -3*v^2/8 ≤ -u*v + 2*u^2/3 := by
+  refine ⟨?_, ?_, ?_⟩
+  · linarith only [sq_nonneg (u-v)]
+  · linarith only [sq_nonneg (u-v)]
+  · linarith only [sq_nonneg (4*u-3*v)]
+
+/-- The loss bound for the common rate interval. -/
+theorem loss {a : ℝ} (ha : 0 < a) (hu : a^2 ≤ 1/10) :
+    let r := (1+2*a)*a/(a+1/5)
+    r*(1+r)/(2*a) ≤ 16/5 := by
+  dsimp
+  have ha' : a ≤ 8/25 := by nlinarith
+  have poly : 0 ≤ 7/125 + 4*a/25 + 2*a^2/5 - 4*a^3 := by
+    have h : 0 ≤ (8/25-a)*(4*a^2+22*a/25+76/625) := by
+      exact mul_nonneg (sub_nonneg.mpr ha') (by positivity)
+    linarith only [h]
+  field_simp
+  nlinarith only [poly, ha, mul_nonneg ha.le poly]
+
+end LogFilter
+
+#print axioms LogFilter.squares
+#print axioms LogFilter.loss

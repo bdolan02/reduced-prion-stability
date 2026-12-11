@@ -1,0 +1,4 @@
+Logarithm bounds and cubic identity passed
+Second bound on log loss 222125/70304
+Equality of endpoint coefficients at b = 1/4 and gamma = 1/8
+Equality of endpoint coefficients at b = 1/5 and gamma = 1/40

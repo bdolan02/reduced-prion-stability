@@ -22,6 +22,7 @@ In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
 - [Two filters in a single energy](JOINT.md) cover all exponents at $1/10\le a\le1$, $b\ge1$, $0<\beta\le1/2$. This resolves the earlier test at $a=0.1$, $b=1$, $\alpha=0.5$, $p=0$, $\gamma=0.01$.
+- [A logarithmic bound](LOGBOUND.md) covers every $p\ge0$ when $0<\gamma\le\min(a,1/8)$, $a\le1/\sqrt{10}$, $b\ge1/4$ and $0<\beta\le1/2$. With $a=1/10$ and the same saturation range, it also covers $b\ge1/5$ for $0<\gamma\le1/40$.
 - [Slow-coordinate proof](SLOW.md) gives a positive threshold for $\gamma$ at each fixed $a,b,\alpha$, uniform in $0\le p\le1$.
 - [Small-coupling proof](COUPLING.md) gives a positive threshold for $b$ at fixed $a,\alpha$ when $\gamma$ stays above a fixed positive lower bound. These two existence results do not assert a common threshold as $b$ and $\gamma$ tend to zero together.
 - [Two obstructions](OBSTRUCTIONS.md) explain why two simpler inequalities fail. One uses a prescribed input, and the other tests a single state. Neither is a periodic solution of the autonomous system.
@@ -47,16 +48,17 @@ python3 -I -B limits.py
 python3 -I -B joint.py
 python3 -I -B reciprocal.py
 python3 -I -B rescale.py
+python3 -I -B logbound.py
 ```
 
 The Lean files print their axiom dependencies. The checked declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 
-- `Above.derivative` differentiates the energy along the normalized rates, including the integral term. `Above.loss_nonneg` proves that its negative derivative is nonnegative. The derivative can vanish away from the equilibrium. `Above.loss_eq_zero_iff` identifies this curve. `Above.zero_loss_orbit` proves that a positive solution staying on it throughout a neighborhood of a time must be at equilibrium then, assuming the auxiliary coordinate implication $r=z\implies y=z$. These last two lemmas extend the version linked from the pull request.
+- `Above.derivative` differentiates the energy along the normalized rates, including the integral term. `Above.loss_nonneg` proves that its negative derivative is nonnegative. The derivative can vanish away from the equilibrium. `Above.loss_eq_zero_iff` identifies this curve. `Above.zero_loss_orbit` proves that a positive solution staying on it throughout a neighborhood of a time must be at equilibrium then, assuming the auxiliary coordinate implication $r=z\implies y=z$. These last two lemmas extend the original submission's algebra.
 - `ReducedModel.derivative` gives the derivative in Section 3. `ReducedModel.dissipation` and `ReducedModel.pairing_neg` establish strict decrease away from equilibrium. The Lean expression uses $y-z-(s+t)zB_t$ for $(s+t)z(B_{s+t}-B_t)$.
-- In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
+- In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. Two LogFilter lemmas prove the scalar square comparisons and the polynomial estimate for the logarithmic bound. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
 - These theorems assume the normalized coordinate relations and rates. The change of variables, compactness, passage to limit orbits and convergence are written proofs. No complete Lean proof of the registered theorem is claimed.
 
-The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. Finite checks help detect errors in the formulas. They do not establish global stability.
+The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. [Logarithmic bound checks](logbound.txt) reproduce the floor and endpoint constants. Finite checks help detect errors in the formulas. They do not establish global stability.
 
 ## Scope and attribution
 
