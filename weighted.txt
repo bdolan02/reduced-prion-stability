@@ -1,0 +1,2 @@
+Exact weighted checks passed {'-1<=u<0': 20625, 'u=0': 7500, 'u>0': 18750, 'u<-1': 5625} total 52500
+At u=0 the two log(w) coefficients are checked without a sign claim.

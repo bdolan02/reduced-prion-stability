@@ -1,0 +1,5 @@
+Exact identity passed with 22 nonzero monomials per side.
+gamma = p/1: 928 numerical comparisons, 96 zero derivatives.
+Maximum absolute error / max(1, |prediction|) = 1.9185E-28
+gamma = p/2: 928 numerical comparisons, 96 zero derivatives.
+Maximum absolute error / max(1, |prediction|) = 3.0227E-37
