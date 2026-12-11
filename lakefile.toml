@@ -1,5 +1,5 @@
 name = "reduced_prion_stability"
-defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit"]
+defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit", "FilterDefs", "FilterState", "FilterBudget", "FilterCross", "FilterPositive", "FilterOrbit", "FilterEntry", "FilterTrap", "FilterFlow", "FilterContinuous", "FilterSign", "FilterDerivative", "FilterCompact", "FilterGlobal"]
 
 [[require]]
 name = "mathlib"
@@ -77,3 +77,45 @@ name = "BandExample"
 
 [[lean_lib]]
 name = "BandLimit"
+
+[[lean_lib]]
+name = "FilterDefs"
+
+[[lean_lib]]
+name = "FilterState"
+
+[[lean_lib]]
+name = "FilterBudget"
+
+[[lean_lib]]
+name = "FilterCross"
+
+[[lean_lib]]
+name = "FilterPositive"
+
+[[lean_lib]]
+name = "FilterOrbit"
+
+[[lean_lib]]
+name = "FilterEntry"
+
+[[lean_lib]]
+name = "FilterTrap"
+
+[[lean_lib]]
+name = "FilterFlow"
+
+[[lean_lib]]
+name = "FilterContinuous"
+
+[[lean_lib]]
+name = "FilterSign"
+
+[[lean_lib]]
+name = "FilterDerivative"
+
+[[lean_lib]]
+name = "FilterCompact"
+
+[[lean_lib]]
+name = "FilterGlobal"

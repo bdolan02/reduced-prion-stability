@@ -48,6 +48,22 @@ theorem band_statement : ∀ P : Params, P.Legal → 1 < R0 P →
 
 #check band_statement
 #print axioms band_statement
+
+theorem filter_statement : ∀ P : Params, P.Legal → 1 < R0 P →
+    (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ P.mu ≤ P.delta ∨
+      ReducedModel.inBand P.lambda P.delta P.mu P.tau (P.omega * P.Mp) P.gamma) → GloballyAsymptoticallyStable P := by
+  intro P hlegal hr hc
+  obtain ⟨hγ, hl, hδ, hτ, hω, hμ, hM, hp⟩ := hlegal
+  have he : endemic P =
+      ReducedModel.center P.lambda P.delta P.mu P.tau (P.omega * P.Mp) := by
+    unfold endemic Vinf Qinf R0 ReducedModel.center ReducedModel.bridgeV ReducedModel.bridgeQ
+    rw [mul_assoc P.lambda P.omega P.Mp, mul_assoc P.delta P.omega P.Mp]
+  have result := ReducedModel.stability_filter hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr hc
+  rw [← he] at result
+  exact result
+
+#check filter_statement
+#print axioms filter_statement
 end Bio.prion_general_incidence_global_stability
 """
 
@@ -66,7 +82,7 @@ def main():
     stop = source.index("/-- **The statement.**", start)
     # The pinned declaration block has only non-nested documentation comments.
     definitions = re.sub(r"/--.*?-/\n", "", source[start:stop], flags=re.DOTALL)
-    output = "import Band\n\n" + definitions + PROOF
+    output = "import FilterGlobal\n\n" + definitions + PROOF
     sys.stdout.buffer.write(output.encode("utf-8"))
 
 
