@@ -1,0 +1,6 @@
+Relaxed area substitutions including repetitions 2160
+Maximal rates in order 13, 23, 12 -1/83325 0 0
+Area endpoint 99/74 and example R, K1, K0 4/3 53/5 137/5
+Difference example 1/1000000000 1/10 with 4059/1000000 < 9/1000
+Difference example 1/100000000000000000000000000000000000 1/2 with 1287/1000000 < 1/200
+Excursion example R, K1, K0 101/50 509/100 509/100

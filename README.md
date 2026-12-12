@@ -94,6 +94,14 @@ The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers
 
 **Which bound helps?** At $\gamma=1/4$ and $b=1/10$, the [two-weight proof](UNIFORM.md) reaches $a=4/5$ while the quadratic estimate requires $a\ge61/72$. At $b=1$ the quadratic estimate gives the smaller threshold. Lean checks the union of both ranges.
 
+**Further results with written proofs.** A [bound on upward excursions](BARRIER.md) covers every $p\ge0$ in the region
+
+$$
+ a,\gamma\ge1/10,\qquad 0<b\le1/1000,\qquad 0\le\beta\le1/2 .
+$$
+
+This includes $a=\gamma=1/10$, $b=1/1000$, $\beta=1/2$, $p=0$, where both product coefficients equal $509/100$. The [exact interval calculation](barrier.py) uses 2,016 parameter boxes. A [different area estimate](AREA.md) extends the interval at $a=1/100,\ \gamma=1/4$ from $1<R_0\le100/99$ to $1<R_0\le99/74$ for every split between coupling and saturation. These two results have no Lean verification.
+
 The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1$, $h>0$ and $p+\gamma<1$.
 
 | Argument | Range | Supporting files |
@@ -119,6 +127,9 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
+- [Energy of the filter difference](DIFFERENCE.md) gives a computable small-coupling condition for every $0<a<1$, $0<\gamma\le1$, including a family with $a=\gamma\downarrow0$ and $\beta/a\to\infty$.
+- [Excursion bound](BARRIER.md) makes that estimate uniform on a region with both $a$ and $\gamma$ at least $1/10$. The [checker](barrier.py) and [recorded output](barrier.txt) cover whole closed parameter boxes.
+- [A variable area weight](AREA.md) gives two scalar conditions on $a,\gamma,R_0$ that are uniform in $p$. The [arithmetic checks](extension_checks.py) and [output](extension_checks.txt) test the rate formulas and examples in these three supplements.
 - [A weighted kinetic energy](KINETIC.md) covers $a=\gamma=1/100$, $p=0$, $2\le R_0\le11/5$, $(R_0-1)/1200\le b<(R_0-1)/100$ and $\beta=1-(1+100b)/R_0$. At $R_0=11/5$ this includes $b=1/1000$ and $\beta=1/2$, where the quadratic test fails. The [integer checker](kinetic.py) covers [18,919 rectangles](kinetic.txt). A compactness argument gives an unspecified neighborhood of each parameter point. This is a computer-assisted written proof.
 - [An estimate at the start of an excursion](SMALLER.md) gives stability and attraction for **every $a>0$, $p\ge0$ and $\gamma>0$** when $b\ge\max\{1/20,\beta\}$. In particular $b\ge1$ allows every saturation strength. The [underlying energy proof](LARGE.md) also covers every $b\ge\beta$ if $\gamma\ge1/10$, without the $1/20$ cutoff.
 - [An area estimate at one third of the rate](THIRD.md) covers **$a\ge1/3$ and $b\ge\beta/4$** for every exponent. A convex invariant region gives lower bounds on both $x/D$ and $(y/z)^\gamma$. The [scalar checks](rate_checks.py) verify [arithmetic comparisons](rate_checks.txt) in this argument and the preceding one.
@@ -163,6 +174,8 @@ lake env lean SlowExample.lean
 lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
+python3 -I -B barrier.py
+python3 -I -B extension_checks.py
 python3 -I -B kinetic.py
 python3 -I -B check.py
 python3 -I -B weighted.py

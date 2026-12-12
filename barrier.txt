@@ -1,0 +1,2 @@
+Verified 2016 parameter boxes, including 334 by the simple criterion.
+Verified 7742 covering intervals in the remaining boxes.
