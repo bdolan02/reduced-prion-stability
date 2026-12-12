@@ -1,0 +1,2 @@
+Taylor upper bound for exp(9/4) = 9104970631037/959656755200 < 19/2
+gamma=1/4 theta=3/80 rho<73/80 sufficient a>=73/93

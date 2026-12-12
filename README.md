@@ -42,6 +42,9 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
+- [A lower uniform threshold](GAIN.md) gives $a\ge\rho/(\rho+\gamma)$ for every $0<\gamma<1$, with $\rho=1-\gamma(1-\gamma)(1+\log(1/\gamma))/5$. For example, $a\ge73/93$ suffices at $\gamma=1/4$ for all coupling ratios and saturation strengths. Uniformity here concerns the sufficient condition, with no claim of a common speed of convergence.
+- [A variable filter weight](ADAPTIVE_JOINT.md) gives five explicit parameter ranges for every $b>0$ and $p\ge0$. These include $a\ge3/5$ at $\gamma=1/3$ and $\beta\le1/2$, and $a\ge4/9$ at $\gamma=1/3$ and $\beta\le1/12$.
+- [A limitation of pointwise tests](TRANSPORT_LIMIT.md) shows that a general family of nonnegative filter penalties independent of $b$ requires $a\ge(1-\gamma)/(1+\gamma)$ to work on every positive state for all $b$ and $\beta$ at $p=0$. A separate asymptotic estimate shows the best possible sufficient rate in this family is $1-\gamma+o(\gamma)$ as $\gamma$ tends to zero. This places no lower bound on rates at which the equilibrium itself is stable.
 - [A mixed energy weighted by $z$](ZWEIGHT.md) covers every $p\ge0$ at $a=1/10$, $b\ge1/20$, $\alpha=1/2$ and $\gamma=1/100$. This uses a written proof and an outward-rounded interval calculation.
 - [A conditional excursion bound with a mixed term](MIXED.md) independently covers $a=1/10$, $0.05\le b\le0.1$, $0.495\le\beta\le0.5$, $0.0095\le\gamma\le0.01$ and $0\le p\le0.02$. It uses rational Bernstein coefficients.
 - [Conditional excursion estimates](EXCURSIONS.md) prove stability for every $p\ge0$ when $1/10\le a\le1$, $b\ge a$, $0<\beta\le1/2$ and $0<\gamma\le10a^2/(35a+6)$. In particular this covers the test case $a=b=0.1$, $\alpha=0.5$, $p=0$, $\gamma=0.01$.
@@ -80,6 +83,8 @@ python3 -I -B logbound.py
 python3 -I -B excursions.py
 python3 -I -B holder.py
 python3 -I -B uniform.py
+python3 -I -B gain.py
+python3 -I -B adaptive_joint.py
 python3 -I -B mixed.py
 python3 -I -B zweight/scalar.py
 python3 -I -B zweight/interval.py
@@ -92,7 +97,7 @@ The build reports the axiom dependencies of the main declarations. The checked d
 - In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. Two LogFilter lemmas prove the scalar square comparisons and the polynomial estimate for the logarithmic bound. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
 - [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence for $p+\gamma\ge1$, zero saturation or equal rates. [Band.lean](Band.lean) extends this to the interval above. The submitted [note](NOTE.md) describes an earlier stage of the verification. [FilterGlobal.lean](FilterGlobal.lean) adds all larger rate ratios. [SlowThreshold.lean](SlowThreshold.lean) supplies $a_0$. [UniGlobal.lean](UniGlobal.lean) combines it with $1/(1+\gamma)$.
 
-The [uniform threshold checks](uniform.txt) reproduce 3,888 rational cases and one positive derivative below the bound. The [mixed-term check](mixed.txt) and the [scalar](zweight/scalar.txt) and [interval](zweight/interval.txt) checks establish inequalities used in the two computer-assisted arguments. Their orbit and convergence arguments remain written.
+The [constant checks](gain.txt) and [five endpoint checks](adaptive_joint.txt) reproduce the rational comparisons for the two written extensions. The [uniform threshold checks](uniform.txt) reproduce 3,888 rational cases and one positive derivative below the bound. The [mixed-term check](mixed.txt) and the [scalar](zweight/scalar.txt) and [interval](zweight/interval.txt) checks establish inequalities used in the two computer-assisted arguments. Their orbit and convergence arguments remain written.
 
 The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. [Logarithmic bound checks](logbound.txt) reproduce the floor and endpoint constants. [Excursion checks](excursions.txt) verify rational bounds for the exponential and the scaling constants. [Hölder checks](holder.txt) cover all seven parameter rows. Finite checks help detect errors in the formulas. They do not establish global stability.
 
