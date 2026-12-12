@@ -41,16 +41,21 @@ SQUARE = BOX.replace("boxCondition", "squareCondition").removesuffix(" P.gamma")
 WIDE = SQUARE.replace("squareCondition", "wideCondition")
 
 
-def comparison(name, theorem, restriction):
+LOG = BOX.replace("boxCondition", "logCondition") + " P.p"
+
+
+def comparison(name, theorem, restriction, *, include_basic=True, args="hc"):
+    if include_basic:
+        restriction = f"1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ {restriction}"
     return f"""theorem {name}_statement : ∀ P : Params, P.Legal → 1 < R0 P →
-    (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ {restriction}) → GloballyAsymptoticallyStable P := by
+    ({restriction}) → GloballyAsymptoticallyStable P := by
   intro P hlegal hr hc
   obtain ⟨hγ, hl, hδ, hτ, hω, hμ, hM, hp⟩ := hlegal
   have he : endemic P =
       ReducedModel.center P.lambda P.delta P.mu P.tau (P.omega * P.Mp) := by
     unfold endemic Vinf Qinf R0 ReducedModel.center ReducedModel.bridgeV ReducedModel.bridgeQ
     rw [mul_assoc P.lambda P.omega P.Mp, mul_assoc P.delta P.omega P.Mp]
-  have result := ReducedModel.{theorem} hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr hc
+  have result := ReducedModel.{theorem} hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr {args}
   rw [← he] at result
   exact result
 
@@ -87,6 +92,12 @@ PROOF = "\n".join([
     comparison("quarter", "stability_quarter", f"{UNIFORM} ∨ {BOX} ∨ {QUARTER}"),
     comparison("square", "stability_square", f"{UNIFORM} ∨ {BOX} ∨ {QUARTER} ∨ {SQUARE}"),
     comparison("wide", "stability_wide", f"{UNIFORM} ∨ {BOX} ∨ {QUARTER} ∨ {SQUARE} ∨ {WIDE}"),
+    comparison("log", "stability_log", f"{UNIFORM} ∨ {BOX} ∨ {QUARTER} ∨ {SQUARE} ∨ {WIDE} ∨ {LOG}"),
+    comparison("log_threshold", "stability_log_threshold",
+               "R0 P ≤ 1+min (P.delta/P.mu) P.gamma", include_basic=False),
+    comparison("log_weighted", "stability_log_weighted",
+               "(1-P.delta/P.mu)*(R0 P-1) ≤ P.delta/P.mu ∧ (1-P.p)*(R0 P-1) ≤ P.gamma",
+               include_basic=False, args="hc.1 hc.2"),
     "end Bio.prion_general_incidence_global_stability\n",
 ])
 
@@ -105,7 +116,7 @@ def main():
     stop = source.index("/-- **The statement.**", start)
     # The pinned declaration block has only non-nested documentation comments.
     definitions = re.sub(r"/--.*?-/\n", "", source[start:stop], flags=re.DOTALL)
-    output = "import WideGlobal\n\n" + definitions + PROOF
+    output = "import LogGlobal\n\n" + definitions + PROOF
     sys.stdout.buffer.write(output.encode("utf-8"))
 
 
