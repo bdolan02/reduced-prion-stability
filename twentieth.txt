@@ -1,0 +1,10 @@
+Entrance bound exceeds 0.42
+Upper bound on total log decrease 340927/100000
+Both tenth roots exceed 3/5
+low-low-1 (7, 0, 6)
+low-low-2 (1, 0, 0)
+low-high (3, 0, 2)
+high-low (15, 0, 10)
+high-high-1 (14, 13, 9)
+high-high-2 (42, 35, 13)
+Discriminant leaves, face leaves, maximum depth (82, 48, 13)

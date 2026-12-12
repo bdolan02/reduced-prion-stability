@@ -1,0 +1,6 @@
+First scalar estimate and the small-u bounds passed
+Tangent at 7 with coefficient 961/2080 has discriminant -43513694223/22391824000000
+Tangent at 5 with coefficient 81/128 has discriminant -14623373271/1638400000000
+Tangent at 5 with coefficient 3/4 has discriminant -4784799/1600000000
+Splitting constants, small ratio and cross term bounds passed
+Exact sample states by case {'small': 537, 'base': 1143, 'scaled': 270}
