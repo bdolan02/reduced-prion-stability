@@ -1,0 +1,19 @@
+upper_slope zero coefficients
+lower_slope zero coefficients
+affine_anti zero coefficients
+upper_margin zero coefficients
+lower_margin zero coefficients
+corrected_sign zero coefficients
+linear_upper zero coefficients
+sum zero coefficients
+factorization zero coefficients
+gain zero coefficients
+gain gap zero coefficients
+upper face zero coefficients
+lower face zero coefficients
+family c zero coefficients
+family old bound zero coefficients
+a 1/100 b 1/10000 beta 1/19900 new 1 old 3960199/3960100
+a 1/10 b 1/100 beta 1/190 new 1 old 3619/3610
+a 1/3 b 1/9 beta 1/15 new 1 old 77/75
+a 1/2 b 1/4 beta 1/6 new 1 old 19/18
