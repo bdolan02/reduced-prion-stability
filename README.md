@@ -74,6 +74,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
+- [A weighted kinetic energy](KINETIC.md) covers $a=\gamma=1/100$, $p=0$, $2\le R_0\le11/5$, $(R_0-1)/1200\le b<(R_0-1)/100$ and $\beta=1-(1+100b)/R_0$. At $R_0=11/5$ this includes $b=1/1000$ and $\beta=1/2$, where the quadratic test fails. The [integer checker](kinetic.py) covers [18,919 rectangles](kinetic.txt). A compactness argument gives an unspecified neighborhood of each parameter point. This is a computer-assisted written proof.
 - [An estimate at the start of an excursion](SMALLER.md) gives stability and attraction for **every $a>0$, $p\ge0$ and $\gamma>0$** when $b\ge\max\{1/20,\beta\}$. In particular $b\ge1$ allows every saturation strength. The [underlying energy proof](LARGE.md) also covers every $b\ge\beta$ if $\gamma\ge1/10$, without the $1/20$ cutoff.
 - [An area estimate at one third of the rate](THIRD.md) covers **$a\ge1/3$ and $b\ge\beta/4$** for every exponent. A convex invariant region gives lower bounds on both $x/D$ and $(y/z)^\gamma$. The [scalar checks](rate_checks.py) verify [arithmetic comparisons](rate_checks.txt) in this argument and the preceding one.
 - [A half-rate bound for every exponent](HALF.md) proves stability and attraction for **$a\ge1/2$ and $b\ge\beta/100$**, including $a=1/2$, $b=9/1000$ and $\beta=9/10$. The proof measures how the flow changes areas and uses a different weight on either side of $y=z$. The [area argument](COMPOUND.md) also gives a separate criterion at other rates. [Exact checks](area_checks.py) verify arithmetic constants and test the identities at [1,950 rational inputs](area_checks.txt).
@@ -114,6 +115,7 @@ lake env lean SlowExample.lean
 lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
+python3 -I -B kinetic.py
 python3 -I -B check.py
 python3 -I -B weighted.py
 python3 -I -B filters.py
