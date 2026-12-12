@@ -114,6 +114,8 @@ $$
 
 This includes $a=\gamma=1/10$, $b=1/1000$, $\beta=1/2$, $p=0$, where both product coefficients equal $509/100$. The [exact interval calculation](barrier.py) uses 2,016 parameter boxes. A [different area estimate](AREA.md) extends the interval at $a=1/100,\ \gamma=1/4$ from $1<R_0\le100/99$ to $1<R_0\le99/74$ for every split between coupling and saturation. These two results have no Lean verification.
 
+**A specified positive exponent.** At $a=\gamma=1/10$, $\beta=1/2$ and $p=1/20$, the [capped weight](CAPPED.md) proves the conclusion for every $b\ge1/200$. The [integer checker](capped.py) verifies two inequalities on continuous boxes. This proof has no Lean verification.
+
 **Every positive coupling at one pair of equal rates.** For $a=\gamma=1/10$, $\beta=1/2$ and $p=0$, the [combined proof](BRIDGE.md) establishes stability and attraction for **every $b>0$**. It also proves the existence of a single neighborhood of these four parameters that works for all $b>0$. Its size is unknown. This is a computer-assisted written proof for the autonomous model. It has no Lean verification.
 
 The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<2/7$, $h>0$ and $p+\gamma<1$.
@@ -195,6 +197,7 @@ lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
 python3 -I -B secant.py
+python3 -I -B capped.py
 python3 -I -B small_uniform.py
 python3 -I -B compact.py
 python3 -I -B effective.py
