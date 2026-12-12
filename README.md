@@ -110,6 +110,8 @@ $$
 
 This includes $a=\gamma=1/10$, $b=1/1000$, $\beta=1/2$, $p=0$, where both product coefficients equal $509/100$. The [exact interval calculation](barrier.py) uses 2,016 parameter boxes. A [different area estimate](AREA.md) extends the interval at $a=1/100,\ \gamma=1/4$ from $1<R_0\le100/99$ to $1<R_0\le99/74$ for every split between coupling and saturation. These two results have no Lean verification.
 
+**Every positive coupling at one pair of equal rates.** For $a=\gamma=1/10$, $\beta=1/2$ and $p=0$, the [combined proof](BRIDGE.md) establishes stability and attraction for **every $b>0$**. It also proves the existence of a single neighborhood of these four parameters that works for all $b>0$. Its size is unknown. This is a computer-assisted written proof for the autonomous model. It has no Lean verification.
+
 The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1$, $h>0$ and $p+\gamma<1$.
 
 | Argument | Range | Supporting files |
@@ -139,7 +141,8 @@ Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 - [Energy of the filter difference](DIFFERENCE.md) gives a computable small-coupling condition for every $0<a<1$, $0<\gamma\le1$, including a family with $a=\gamma\downarrow0$ and $\beta/a\to\infty$.
 - [Excursion bound](BARRIER.md) makes that estimate uniform on a region with both $a$ and $\gamma$ at least $1/10$. The [checker](barrier.py) and [recorded output](barrier.txt) cover whole closed parameter boxes.
 - [A variable area weight](AREA.md) gives two scalar conditions on $a,\gamma,R_0$ that are uniform in $p$. The [arithmetic checks](extension_checks.py) and [output](extension_checks.txt) test the rate formulas and examples in these three supplements.
-- [Equal filter rates with a history bound](HISTORY.md) covers $a=\gamma=1/10$, $p=0$, $\beta=1/2$ and $1/100\le b\le1/10$. Its [checker](history.py) and [output](history.txt) cover 58,849 rectangles in 19 parameter bands. The proof uses the shared history of the two filters to bound the kinetic term. The interval $1/1000<b<1/100$ remains between this result and the excursion bound for these fixed parameters.
+- [Equal filter rates with a history bound](HISTORY.md) covers $a=\gamma=1/10$, $p=0$, $\beta=1/2$ and $1/100\le b\le1/10$. Its [checker](history.py) and [output](history.txt) cover 58,849 rectangles in 19 parameter bands. The proof uses the shared history of the two filters to bound the kinetic term.
+- [Stability for every positive coupling](BRIDGE.md) adds $1/1000\le b\le1/100$ and $1/10\le b\le1/4$ at the same fixed parameters. The [checker](bridge.py) and [output](bridge.txt) give 428,402 rectangles in 73 bands. Combining all five ranges gives the result for every $b>0$.
 - [A weighted kinetic energy](KINETIC.md) covers $a=\gamma=1/100$, $p=0$, $2\le R_0\le11/5$, $(R_0-1)/1200\le b<(R_0-1)/100$ and $\beta=1-(1+100b)/R_0$. At $R_0=11/5$ this includes $b=1/1000$ and $\beta=1/2$, where the quadratic test fails. The [integer checker](kinetic.py) covers [18,919 rectangles](kinetic.txt). A compactness argument gives an unspecified neighborhood of each parameter point. This is a computer-assisted written proof.
 - [An estimate at the start of an excursion](SMALLER.md) gives stability and attraction for **every $a>0$, $p\ge0$ and $\gamma>0$** when $b\ge\max\{1/20,\beta\}$. In particular $b\ge1$ allows every saturation strength. The [underlying energy proof](LARGE.md) also covers every $b\ge\beta$ if $\gamma\ge1/10$, without the $1/20$ cutoff.
 - [An area estimate at one third of the rate](THIRD.md) covers **$a\ge1/3$ and $b\ge\beta/4$** for every exponent. A convex invariant region gives lower bounds on both $x/D$ and $(y/z)^\gamma$. The [scalar checks](rate_checks.py) verify [arithmetic comparisons](rate_checks.txt) in this argument and the preceding one.
@@ -187,6 +190,7 @@ lake env lean Joint.lean
 python3 -I -B barrier.py
 python3 -I -B extension_checks.py
 python3 -I -B history.py
+python3 -I -B bridge.py
 python3 -I -B kinetic.py
 python3 -I -B check.py
 python3 -I -B weighted.py

@@ -10,7 +10,7 @@ $$
 
 The endemic equilibrium is Lyapunov stable and attracts every positive solution. This is a computer-assisted written proof. The [rational checker](history.py) proves bounds on whole rectangles. The differential argument has no Lean verification.
 
-This range starts above the $b\le1/1000$ region in [the excursion proof](BARRIER.md) and meets the [all-exponent result at $b=1/10$](ROOTS.md). It leaves the interval $1/1000<b<1/100$ between these results. The method adapts the [earlier kinetic energy](KINETIC.md). The additional step bounds the delayed average by the current ratio $f/y$. This gives a lower bound on the dissipation when the instantaneous and delayed quantities are far apart.
+This range starts above the $b\le1/1000$ region in [the excursion proof](BARRIER.md) and meets the [all-exponent result at $b=1/10$](ROOTS.md). The [extension to all positive coupling strengths](BRIDGE.md) covers the intervening interval and also connects the upper endpoint to the logarithmic estimate. The method adapts the [earlier kinetic energy](KINETIC.md). The additional step bounds the delayed average by the current ratio $f/y$. This gives a lower bound on the dissipation when the instantaneous and delayed quantities are far apart.
 
 ## 1. Coordinates on complete histories
 
