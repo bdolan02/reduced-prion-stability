@@ -4,6 +4,8 @@ When does every positive solution of the autonomous moment equations converge to
 
 **Uniform analytical result.** The [two-sevenths theorem](SECANT.md) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ and $\delta/\mu\ge2/7$, including equality. It covers every $p\ge0$ and $\gamma>0$ with no further restrictions on coupling or saturation. The proof uses an integral weight below $V=V_\ast$ and a bound on the past values of the solution. This is a written proof with [exact arithmetic checks](secant.txt). Its Lean formalization and part of the range below $2/7$ remain open.
 
+**A second uniform region.** The [variable weight proof](CURVED.md) gives stability and attraction for $\delta/\mu\ge1/10$, $\gamma\ge1/10$ and $\beta\le1/2$, including all three boundaries and every $p\ge0$, $b>0$. An [integer checker](curved.py) and a separate [rational calculation](curved_replay.py) cover 4,783 boxes. This is a computer-assisted written proof. It has no Lean verification.
+
 **Where a counterexample could remain.** Set $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
 
 **Lean results.** [ReducedModel.stability_envelope](PowerGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below.
@@ -124,6 +126,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | --- | --- | --- |
 | Small coupling uniformly in all exponents and saturation | $a\ge A>0$, $b\le A/\Lambda(A)$ for $A\le2/7$ | [Proof](SMALL_UNIFORM.md) · [checks](small_uniform.py) |
 | Frozen coordinates and the auxiliary saturation boundary | Uniform small $\gamma$ and both saturation endpoints for each positive rate floor | [Proof](COMPACT.md) · [bounds](EFFECTIVE.md) · [checks](compact.py) |
+| Variable weight with a controlled derivative | $a,\gamma\ge1/10$ and $\beta\le1/2$ for all coupling and powers | [Proof](CURVED.md) · [integer check](curved.py) · [rational check](curved_replay.py) |
 | Integrated weight below $x=1$ | $a\ge2/7$ for all coupling, saturation and exponents | [Proof](SECANT.md) · [exact checks](secant.py) |
 | Relative entropy with an integral correction | $p>1$, every $\gamma>0$ | [Lean](Above.lean) · [polynomial and numerical checks](check.py) |
 | Strict Lyapunov function using a power inequality | $0\le p<1$, $\gamma\ge1-p$ | [Lean](Below.lean) |
@@ -198,6 +201,8 @@ lake env lean Below.lean
 lake env lean Joint.lean
 python3 -I -B secant.py
 python3 -I -B capped.py
+python3 -I -B curved.py
+python3 -I -B curved_replay.py
 python3 -I -B small_uniform.py
 python3 -I -B compact.py
 python3 -I -B effective.py

@@ -5,7 +5,7 @@ $$
  a=\delta/\mu=1/10,\qquad \gamma=1/10,\qquad
  \beta=1/2,\qquad p=1/20,\qquad b=Q_\ast/V_\ast\ge1/200 .
 $$
-The [zero-power result](BRIDGE.md) includes a neighborhood uniform over all $b>0$ without specifying its size. This theorem gives a particular positive exponent, including both $b=1/100$ and $b=1/200$. The [uniform small-coupling theorem](SMALL_UNIFORM.md) applies separately for sufficiently small $b$. The intervening range is not settled by combining these two estimates.
+The [zero-power result](BRIDGE.md) includes a neighborhood uniform over all $b>0$ without specifying its size. This theorem gives a particular positive exponent, including both $b=1/100$ and $b=1/200$. The [uniform small-coupling theorem](SMALL_UNIFORM.md) applies separately for sufficiently small $b$. The [subsequent theorem](CURVED.md) covers the intervening range and permits any $p\ge0$.
 
 The proof uses the energy of [SECANT](SECANT.md) with a different weight. Two inequalities below use the [integer interval checker](capped.py). Its [output](capped.txt) covers continuous boxes, including the parameter intervals. This is a computer-assisted written proof without Lean verification.
 
