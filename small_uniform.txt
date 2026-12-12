@@ -1,0 +1,4 @@
+A = 1/10 b = 10^(-280) passes both sufficient inequalities
+A = 1/5 b = 10^(-110) passes both sufficient inequalities
+A = 1/4 b = 10^(-80) passes both sufficient inequalities
+256 rational comparisons passed

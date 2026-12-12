@@ -1,0 +1,2 @@
+432 rational characteristic-polynomial substitutions
+8748 rational boundary derivative substitutions with formal log values
