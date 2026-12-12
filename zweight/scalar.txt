@@ -1,0 +1,5 @@
+rho 7/10 p 0 determinant times four 2399/40000
+rho 7/10 p 1/2 determinant times four 11247/160000
+rho 1/2 p 1/2 determinant times four 1875951/4000000
+rho 1/2 p 1 determinant times four 351559/1000000
+All scalar checks passed

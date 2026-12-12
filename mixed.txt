@@ -1,0 +1,8 @@
+y<z, C=88/25, lower degrees (12, 2) boxes 1 depth 0 lower 13297579/1188000000
+y<z, C=88/25, upper degrees (13, 2) boxes 3 depth 2 lower 69253395877/64430080000000
+y<z, C=267/50, lower degrees (12, 2) boxes 1 depth 0 lower 16741720993586415035857/1258291200000000000000000
+y<z, C=267/50, upper degrees (12, 2) boxes 1 depth 0 lower 2118344246585785793718579/352740966400000000000000000
+z<1<y degrees (17, 8) boxes 10 depth 4 lower 9376/375
+Exact constants pass.
+Rate interval, small p, and upper-z checks pass.
+Conditional reciprocal checks pass.

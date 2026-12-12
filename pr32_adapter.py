@@ -18,54 +18,39 @@ import sys
 SOURCE_SIZE = 7907
 SOURCE_SHA256 = "a868c7f1649c1b22be658f62c4cf0e944f9c8d1ecbb501cdd8fbe11b90c933da"
 
-PROOF = """theorem restricted_statement : ∀ P : Params, P.Legal → 1 < R0 P →
-    (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ P.delta = P.mu) → GloballyAsymptoticallyStable P := by
+PARAMS = "P.lambda P.delta P.mu P.tau (P.omega * P.Mp)"
+BAND = f"ReducedModel.inBand {PARAMS} P.gamma"
+SIGNED = f"ReducedModel.signedCondition {PARAMS} P.gamma"
+THRESHOLD = (f"ReducedModel.Slower.cutoff (ReducedModel.bridgeQ {PARAMS} / "
+             f"ReducedModel.bridgeV {PARAMS}) P.gamma ≤ P.delta / P.mu")
+
+
+def comparison(name, theorem, restriction):
+    return f"""theorem {name}_statement : ∀ P : Params, P.Legal → 1 < R0 P →
+    (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ {restriction}) → GloballyAsymptoticallyStable P := by
   intro P hlegal hr hc
   obtain ⟨hγ, hl, hδ, hτ, hω, hμ, hM, hp⟩ := hlegal
   have he : endemic P =
       ReducedModel.center P.lambda P.delta P.mu P.tau (P.omega * P.Mp) := by
     unfold endemic Vinf Qinf R0 ReducedModel.center ReducedModel.bridgeV ReducedModel.bridgeQ
     rw [mul_assoc P.lambda P.omega P.Mp, mul_assoc P.delta P.omega P.Mp]
-  have result := ReducedModel.stability hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr hc
+  have result := ReducedModel.{theorem} hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr hc
   rw [← he] at result
   exact result
 
-#check restricted_statement
-#print axioms restricted_statement
-
-theorem band_statement : ∀ P : Params, P.Legal → 1 < R0 P →
-    (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨
-      ReducedModel.inBand P.lambda P.delta P.mu P.tau (P.omega * P.Mp) P.gamma) → GloballyAsymptoticallyStable P := by
-  intro P hlegal hr hc
-  obtain ⟨hγ, hl, hδ, hτ, hω, hμ, hM, hp⟩ := hlegal
-  have he : endemic P =
-      ReducedModel.center P.lambda P.delta P.mu P.tau (P.omega * P.Mp) := by
-    unfold endemic Vinf Qinf R0 ReducedModel.center ReducedModel.bridgeV ReducedModel.bridgeQ
-    rw [mul_assoc P.lambda P.omega P.Mp, mul_assoc P.delta P.omega P.Mp]
-  have result := ReducedModel.stability_band hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr hc
-  rw [← he] at result
-  exact result
-
-#check band_statement
-#print axioms band_statement
-
-theorem filter_statement : ∀ P : Params, P.Legal → 1 < R0 P →
-    (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ P.mu ≤ P.delta ∨
-      ReducedModel.inBand P.lambda P.delta P.mu P.tau (P.omega * P.Mp) P.gamma) → GloballyAsymptoticallyStable P := by
-  intro P hlegal hr hc
-  obtain ⟨hγ, hl, hδ, hτ, hω, hμ, hM, hp⟩ := hlegal
-  have he : endemic P =
-      ReducedModel.center P.lambda P.delta P.mu P.tau (P.omega * P.Mp) := by
-    unfold endemic Vinf Qinf R0 ReducedModel.center ReducedModel.bridgeV ReducedModel.bridgeQ
-    rw [mul_assoc P.lambda P.omega P.Mp, mul_assoc P.delta P.omega P.Mp]
-  have result := ReducedModel.stability_filter hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr hc
-  rw [← he] at result
-  exact result
-
-#check filter_statement
-#print axioms filter_statement
-end Bio.prion_general_incidence_global_stability
+#check {name}_statement
+#print axioms {name}_statement
 """
+
+
+PROOF = "\n".join([
+    comparison("restricted", "stability", "P.delta = P.mu"),
+    comparison("band", "stability_band", BAND),
+    comparison("filter", "stability_filter", f"P.mu ≤ P.delta ∨ {BAND}"),
+    comparison("signed", "stability_signed", f"P.mu ≤ P.delta ∨ {BAND} ∨ {SIGNED}"),
+    comparison("threshold", "stability_threshold", THRESHOLD),
+    "end Bio.prion_general_incidence_global_stability\n",
+])
 
 
 def main():
@@ -82,7 +67,7 @@ def main():
     stop = source.index("/-- **The statement.**", start)
     # The pinned declaration block has only non-nested documentation comments.
     definitions = re.sub(r"/--.*?-/\n", "", source[start:stop], flags=re.DOTALL)
-    output = "import FilterGlobal\n\n" + definitions + PROOF
+    output = "import SlowThreshold\n\n" + definitions + PROOF
     sys.stdout.buffer.write(output.encode("utf-8"))
 
 

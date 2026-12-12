@@ -7,7 +7,7 @@ and its displacement satisfies the scalar bound used in cross. -/
 namespace ReducedModel.Recip
 open Real
 
-private lemma coeff_lt_one {β γ p x y z : ℝ} (hβ : 0 < β) (hβ' : β < 1)
+lemma coeff_lt_one {β γ p x y z : ℝ} (hβ : 0 < β) (hβ' : β < 1)
     (hp : 0 ≤ p) (hp' : 0 ≤ 1-p) (hx : 0 ≤ x) (hy : 0 < y) (hz : 0 < z) :
     C β γ p x y z < 1 := by
   have hd := dpos hβ hβ' p hy hz
@@ -29,7 +29,7 @@ private lemma power_pair {γ p u : ℝ} (hγ : 0 < γ) (hp : 0 ≤ p) (hu : 0 < 
   · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr (rpow_le_one hu.le h hp))
       (sub_nonpos.mpr (rpow_le_one hu.le h hγ.le))
 
-private lemma remainder_sign {β γ p y z : ℝ} (hβ : 0 < β) (hβ' : β < 1)
+lemma remainder_sign {β γ p y z : ℝ} (hβ : 0 < β) (hβ' : β < 1)
     (hγ : 0 < γ) (hp : 0 ≤ p) (hexp : γ ≤ 1-p) (hy : 0 < y) (hz : 0 < z) :
     0 ≤ R β γ p y z ∧ (z ≠ 1 → 0 < R β γ p y z) := by
   have hq := hγ.trans_le hexp

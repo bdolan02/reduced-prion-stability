@@ -2,23 +2,24 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Lean theorem.** [ReducedModel.stability_filter](FilterGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
+**Lean theorem.** [ReducedModel.stability_threshold](SlowThreshold.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
 
 $$
-p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad \delta\ge\mu \quad\text{or}\quad \delta/\mu\text{ lies in the interval below.}
+p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad a\ge a_0.
 $$
 
-**All exponents at $\delta\ge\mu$.** The [new proof](FILTER.md) handles $\delta>\mu$ by showing that every positive forward solution enters a region where a single energy decreases strictly away from equilibrium. This establishes the conclusion of Section 6 directly on forward solutions. The [equal-rate proof](Stability.lean) supplies the boundary.
-
-**Interval around equal rates.** With $a=\delta/\mu$, $b=Q_*/V_*$, $\alpha=(1+\omega M_p Q_*)^{-1}$ and $\beta=1-\alpha$, put $M=2+2/b$. The [unequal-rate extension](BAND.md) applies to every $p\ge0$ when
+The [explicit threshold](SIGNED.md) uses only $b=Q_*/V_*$ and $\gamma$. Set
 
 $$
-|a-1|\le\min\left\{\frac18,\sqrt{\frac{\alpha\min\{b\gamma,\beta\gamma^2\}}{32bM^2}}\right\}.
+a=\delta/\mu,\qquad t=\frac{\gamma b}{1+b},\qquad m=\max\{\gamma,\sqrt t\},
+\qquad a_0=\frac{m^2+t^2}{(m+t)^2}.
 $$
 
-This includes $\delta=\mu$ and a [checked unequal-rate example](BandExample.lean) with $a=0.9999$, $b=1/10$, $\alpha=1/2$ and $\gamma=1/100$. [Two exact states](BAND.md#why-changing-a-constant-cannot-finish-the-proof) show why simply changing the quadratic weight cannot cover the whole parameter space.
+Here $1/2<a_0<1$. The sufficient condition $a\ge a_0$ covers **every $p\ge0$**. For $b=1/10$ and $\gamma=1/100$, the [checked example family](SlowExample.lean) includes every $a\ge67/71$ and every saturation strength with the specified equilibrium ratio.
 
-The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The full problem remains open here.
+For $a>1$, [two linear filters](FILTER.md) give a decreasing energy after finite forward time. [Equal rates](Stability.lean) have a separate proof. Below equality, a [variable weight](SIGNED.md) on the squared sum deviation reduces the derivative estimate to two endpoint tests. [ReducedModel.stability_signed](SlowGlobal.lean) accepts explicit witnesses for those tests and also includes the earlier [two-sided interval](BAND.md).
+
+The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<a_0$. The unrestricted problem remains open here.
 
 **Written results.** For $R_0>1$, the [research note](NOTE.md) proves global asymptotic stability whenever **either** $p+\gamma\ge1$ **or** $\delta\ge\mu$. The proof covers every positive initial state. It also gives explicit regions below both boundaries.
 
@@ -31,6 +32,7 @@ In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge
 | Weighted entropy | Additional sufficient conditions in [Section 4](NOTE.md) | [Rational checks](weighted.py) |
 | Planar entropy and a linear filter | $p=1$ or zero saturation | [Section 5](NOTE.md#5-continuation-stability-and-the-planar-boundary-cases) |
 | Energy weighted by the reciprocal denominator | Remaining exponents at $a\ge1$ | [Section 6](NOTE.md) · [Lean theorem](FilterGlobal.lean) · [rational checks](reciprocal.py) |
+| Signed sum with a variable quadratic weight | $a_0\le a<1$ | [Guide](SIGNED.md) · [Lean theorem](SlowThreshold.lean) |
 | Different weights on either side of the equilibrium | A rate interval below $a=1$ for each exponent | [Section 7](NOTE.md) · [rational checks](rescale.py) |
 
 [Nondecreasing denominators](DENOMINATORS.md) extends the first argument to an abstract family with plateaus, including a constant denominator. It is a separate written result.
@@ -39,6 +41,8 @@ In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge
 
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
+- [A mixed energy weighted by $z$](ZWEIGHT.md) covers every $p\ge0$ at $a=1/10$, $b\ge1/20$, $\alpha=1/2$ and $\gamma=1/100$. This uses a written proof and an outward-rounded interval calculation.
+- [A conditional excursion bound with a mixed term](MIXED.md) independently covers $a=1/10$, $0.05\le b\le0.1$, $0.495\le\beta\le0.5$, $0.0095\le\gamma\le0.01$ and $0\le p\le0.02$. It uses rational Bernstein coefficients.
 - [Conditional excursion estimates](EXCURSIONS.md) prove stability for every $p\ge0$ when $1/10\le a\le1$, $b\ge a$, $0<\beta\le1/2$ and $0<\gamma\le10a^2/(35a+6)$. In particular this covers the test case $a=b=0.1$, $\alpha=0.5$, $p=0$, $\gamma=0.01$.
 - [A comparison using Hölder’s inequality](HOLDER.md) extends Section 4 under its exponent condition to $1-p-\gamma\le 2a+b$. It also gives an all-exponent result for $a,b\ge1/10$, $0<\beta\le1/2$ and $\gamma\ge(3-\sqrt5)/2$.
 - [Two filters in a single energy](JOINT.md) cover all exponents at $1/10\le a\le1$, $b\ge1$, $0<\beta\le1/2$. This resolves the earlier test at $a=0.1$, $b=1$, $\alpha=0.5$, $p=0$, $\gamma=0.01$.
@@ -58,7 +62,8 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 ```sh
 lake exe cache get
 lake build
-lake env lean FilterGlobal.lean
+lake env lean SlowThreshold.lean
+lake env lean SlowExample.lean
 lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
@@ -72,6 +77,9 @@ python3 -I -B rescale.py
 python3 -I -B logbound.py
 python3 -I -B excursions.py
 python3 -I -B holder.py
+python3 -I -B mixed.py
+python3 -I -B zweight/scalar.py
+python3 -I -B zweight/interval.py
 ```
 
 The build reports the axiom dependencies of the main declarations. The checked declarations use only `propext`, `Classical.choice` and `Quot.sound`.
@@ -79,7 +87,9 @@ The build reports the axiom dependencies of the main declarations. The checked d
 - `Above.derivative` differentiates the energy along the normalized rates, including the integral term. `Above.loss_nonneg` proves that its negative derivative is nonnegative. The derivative can vanish away from the equilibrium. `Above.loss_eq_zero_iff` identifies this curve. `Above.zero_loss_orbit` proves that a positive solution staying on it throughout a neighborhood of a time must be at equilibrium then, assuming the auxiliary coordinate implication $r=z\implies y=z$. These last two lemmas extend the original submission's algebra.
 - `ReducedModel.derivative` gives the derivative in Section 3. `ReducedModel.dissipation` and `ReducedModel.pairing_neg` establish strict decrease away from equilibrium. The Lean expression uses $y-z-(s+t)zB_t$ for $(s+t)z(B_{s+t}-B_t)$.
 - In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. Two LogFilter lemmas prove the scalar square comparisons and the polynomial estimate for the logarithmic bound. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
-- [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence for $p+\gamma\ge1$, zero saturation or equal rates. [Band.lean](Band.lean) extends this to the interval above. The submitted [note](NOTE.md) describes an earlier stage of the verification. [FilterGlobal.lean](FilterGlobal.lean) adds all larger rate ratios. The remaining formal gap is confined to positive saturation, $p+\gamma<1$ and $\delta<\mu$ outside that interval.
+- [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence for $p+\gamma\ge1$, zero saturation or equal rates. [Band.lean](Band.lean) extends this to the interval above. The submitted [note](NOTE.md) describes an earlier stage of the verification. [FilterGlobal.lean](FilterGlobal.lean) adds all larger rate ratios. [SlowThreshold.lean](SlowThreshold.lean) gives the explicit sufficient condition above.
+
+The [mixed-term check](mixed.txt) and the [scalar](zweight/scalar.txt) and [interval](zweight/interval.txt) checks establish inequalities used in the two computer-assisted arguments. Their orbit and convergence arguments remain written.
 
 The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. [Logarithmic bound checks](logbound.txt) reproduce the floor and endpoint constants. [Excursion checks](excursions.txt) verify rational bounds for the exponential and the scaling constants. [Hölder checks](holder.txt) cover all seven parameter rows. Finite checks help detect errors in the formulas. They do not establish global stability.
 
