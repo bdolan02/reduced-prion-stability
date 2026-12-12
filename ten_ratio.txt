@@ -1,0 +1,7 @@
+history and 600 elasticity intervals passed
+lower intervals 65536
+band 0 2/5 discard, direct, endpoint, interior 29 40 16 0 leaves 85
+band 2/5 1 discard, direct, endpoint, interior 1005 97 385 6962 leaves 8449
+band 1 5/4 discard, direct, endpoint, interior 274 30 0 8706 leaves 9010
+band 5/4 2 discard, direct, endpoint, interior 454 62 0 22261 leaves 22777
+upper total 40321

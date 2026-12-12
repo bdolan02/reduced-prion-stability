@@ -1,0 +1,8 @@
+History and upper cutoff passed
+Elasticity leaves 20
+Lower leaves 98 total length 1
+Upper 0 2/5 volume 2/5 counts [('direct', 32), ('empty', 53), ('endpoint', 16)]
+Upper 2/5 1 volume 3/5 counts [('direct', 94), ('empty', 1443), ('endpoint', 418), ('interior', 7299)]
+Upper 1 5/4 volume 1/4 counts [('direct', 24), ('empty', 355), ('interior', 10344)]
+Upper 5/4 2 volume 3/4 counts [('direct', 36), ('empty', 384), ('interior', 15279)]
+Upper total 35777

@@ -6,7 +6,11 @@ When does every positive solution of the autonomous moment equations converge to
 
 **A second uniform result.** The [one-tenth theorem](TENTH.md) proves the same conclusion if $\delta/\mu\ge1/10$ and $\gamma\ge1/10$, including equality, all $p\ge0$ and every admissible coupling and saturation. It strengthens the [earlier regions](REGIONS.md). Both a [fraction calculation](tenth.py) and a [separate integer implementation](tenth_integer.py) cover the two scalar comparisons and all 8,751 boxes. This is a computer-assisted written proof without Lean verification.
 
-**Where a counterexample could remain.** Together these bounds require $\delta/\mu<1/8$ and $\min(\delta/\mu,\gamma)<1/10$ for any counterexample. Set $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
+**A coupling bound for every positive rate.** Let $a=\delta/\mu$ and $b=Q_\ast/V_\ast$. The [divided-difference theorem](DIVIDED.md) proves stability and attraction for $b\ge0.216216595502\max(1-\gamma,0)$, uniformly in $a>0$, $p$ and saturation. It also gives a sharper comparison depending on $a$. The proof is analytical. A [rational calculation](divided.py) encloses the decimal constant.
+
+**A bounded ratio at one tenth.** The [ratio theorem](TEN_RATIO.md) proves stability and attraction for $a\ge1/10$ and $b\ge a/10$ for every $\gamma>0$, $p\ge0$ and admissible saturation. At $a=1/10$ this includes $b=1/100$. The [integer checker](ten_ratio.py) and [independent rational implementation](ten_ratio_replay.py) verify the continuous inequalities on different partitions. Both new theorems are written results without Lean verification.
+
+**Where a counterexample could remain.** These bounds require $a<1/8$ and $b<0.216216595502\max(1-\gamma,0)$ for any counterexample. If $a\ge1/10$, both $\gamma<1/10$ and $b<a/10$ are also necessary. Set $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
 
 **Lean results.** [ReducedModel.stability_envelope](PowerGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below.
 
@@ -120,10 +124,12 @@ This includes $a=\gamma=1/10$, $b=1/1000$, $\beta=1/2$, $p=0$, where both produc
 
 **Every positive coupling at one pair of equal rates.** For $a=\gamma=1/10$, $\beta=1/2$ and $p=0$, the [combined proof](BRIDGE.md) establishes stability and attraction for **every $b>0$**. It also proves the existence of a single neighborhood of these four parameters that works for all $b>0$. Its size is unknown. This is a computer-assisted written proof for the autonomous model. It has no Lean verification.
 
-The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<2/7$, $h>0$ and $p+\gamma<1$.
+The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1/8$, $h>0$ and $p+\gamma<1$.
 
 | Argument | Range | Supporting files |
 | --- | --- | --- |
+| Divided difference in the filter variable | $b\ge0.216216595502\max(1-\gamma,0)$ at all positive rates | [Proof](DIVIDED.md) · [constant](divided.py) |
+| Piecewise weight and a bound on the past | $a\ge1/10$, $a/b\le10$ for every exponent and saturation | [Proof](TEN_RATIO.md) · [integers](ten_ratio.py) · [fractions](ten_ratio_replay.py) |
 | Small coupling uniformly in all exponents and saturation | $a\ge A>0$, $b\le A/\Lambda(A)$ for $A\le2/7$ | [Proof](SMALL_UNIFORM.md) · [checks](small_uniform.py) |
 | Frozen coordinates and the auxiliary saturation boundary | Uniform small $\gamma$ and both saturation endpoints for each positive rate floor | [Proof](COMPACT.md) · [bounds](EFFECTIVE.md) · [checks](compact.py) |
 | Logarithmic comparisons uniform in the exponent | $a\ge1/8$ for all coupling, saturation and exponents | [Proof](EIGHTH.md) · [fractions](eighth.py) · [integers](eighth_integer.py) |
@@ -257,6 +263,6 @@ The Python checks use only the standard library. Run with assertions enabled. [E
 
 ## Scope and attribution
 
-[bdolan02](https://github.com/bdolan02) · 12 December 2026 · AI-assisted mathematical research with OpenAI Codex (GPT-6). The note and proof guide record contributions from Gabriel, theopavlove, Sy-Zhang and Taprooted, the hypotheses of each argument, and the remaining gap. Independent external review is welcome.
+[bdolan02](https://github.com/bdolan02) · 12–13 December 2026 · AI-assisted mathematical research with OpenAI Codex (GPT-6). The note and proof guide record contributions from Gabriel, theopavlove, Sy-Zhang and Taprooted, the hypotheses of each argument, and the remaining gap. Independent external review is welcome.
 
 The claims concern the limiting autonomous ODE only. No experimental or clinical inference is made. This repository is separate from the [official verification process](https://lefttosolve.com/biology/verify).
