@@ -2,26 +2,26 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Lean theorem.** [ReducedModel.stability_threshold](SlowThreshold.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
+**Lean theorem.** [ReducedModel.stability_uniform](UniGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
 
 $$
-p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad a\ge a_0.
+p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad a\ge\min\left\{\frac1{1+\gamma},a_0\right\}.
 $$
 
-The [explicit threshold](SIGNED.md) uses only $b=Q_*/V_*$ and $\gamma$. Set
+The [first threshold](UNIFORM.md) is independent of coupling and saturation. The [second threshold](SIGNED.md) uses $b=Q_*/V_*$ and $\gamma$. Set
 
 $$
 a=\delta/\mu,\qquad t=\frac{\gamma b}{1+b},\qquad m=\max\{\gamma,\sqrt t\},
 \qquad a_0=\frac{m^2+t^2}{(m+t)^2}.
 $$
 
-Here $1/2<a_0<1$. The sufficient condition $a\ge a_0$ covers **every $p\ge0$**. For $b=1/10$ and $\gamma=1/100$, the [checked example family](SlowExample.lean) includes every $a\ge67/71$ and every saturation strength with the specified equilibrium ratio.
+Here $1/2<a_0<1$. Both rate bounds include equality and cover **every $p\ge0$**. For $b=1/10$ and $\gamma=1/100$, the [checked example family](SlowExample.lean) includes every $a\ge67/71$ and every saturation strength with the specified equilibrium ratio.
 
 For $a>1$, [two linear filters](FILTER.md) give a decreasing energy after finite forward time. [Equal rates](Stability.lean) have a separate proof. Below equality, a [variable weight](SIGNED.md) on the squared sum deviation reduces the derivative estimate to two endpoint tests. [ReducedModel.stability_signed](SlowGlobal.lean) accepts explicit witnesses for those tests and also includes the earlier [two-sided interval](BAND.md).
 
-The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<a_0$. The unrestricted problem remains open here.
+The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$. The unrestricted problem remains open here.
 
-**Additional written theorem.** The [two-weight proof](UNIFORM.md) establishes the same conclusion whenever $a\ge1/(1+\gamma)$, independently of $b$ and saturation. It includes equality. Combining the two proofs, it suffices that $a\ge\min\{a_0,1/(1+\gamma)\}$. For example, at $\gamma=1/4$ and $b=1/10$ the written argument reaches $4/5$ while the formal formula gives $61/72$. At $b=1$ the formal formula gives the smaller threshold. The uniform extension is a written mathematical result.
+**Which bound helps?** At $\gamma=1/4$ and $b=1/10$, the [two-weight proof](UNIFORM.md) reaches $a=4/5$ while the quadratic estimate requires $a\ge61/72$. At $b=1$ the quadratic estimate gives the smaller threshold. Lean checks the union of both ranges.
 
 The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1$, $h>0$ and $p+\gamma<1$.
 
@@ -33,7 +33,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | Planar entropy and a linear filter | $p=1$ or zero saturation | [Section 5](NOTE.md#5-continuation-stability-and-the-planar-boundary-cases) |
 | Energy weighted by the reciprocal denominator | Remaining exponents at $a\ge1$ | [Section 6](NOTE.md) · [Lean theorem](FilterGlobal.lean) · [rational checks](reciprocal.py) |
 | Signed sum with a variable quadratic weight | $a_0\le a<1$ | [Guide](SIGNED.md) · [Lean theorem](SlowThreshold.lean) |
-| Two weights for the signed filter | $a\ge1/(1+\gamma)$ | [Written proof](UNIFORM.md) · [rational checks](uniform.py) |
+| Two weights for the signed filter | $a\ge1/(1+\gamma)$ | [Guide](UNIFORM.md) · [Lean](UniGlobal.lean) · [rational checks](uniform.py) |
 | Different weights on either side of the equilibrium | A rate interval below $a=1$ for each exponent | [Section 7](NOTE.md) · [rational checks](rescale.py) |
 
 [Nondecreasing denominators](DENOMINATORS.md) extends the first argument to an abstract family with plateaus, including a constant denominator. It is a separate written result.
@@ -63,7 +63,8 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 ```sh
 lake exe cache get
 lake build
-lake env lean SlowThreshold.lean
+lake env lean UniGlobal.lean
+lake env lean SlowLimit.lean
 lake env lean SlowExample.lean
 lake env lean Above.lean
 lake env lean Below.lean
@@ -89,7 +90,7 @@ The build reports the axiom dependencies of the main declarations. The checked d
 - `Above.derivative` differentiates the energy along the normalized rates, including the integral term. `Above.loss_nonneg` proves that its negative derivative is nonnegative. The derivative can vanish away from the equilibrium. `Above.loss_eq_zero_iff` identifies this curve. `Above.zero_loss_orbit` proves that a positive solution staying on it throughout a neighborhood of a time must be at equilibrium then, assuming the auxiliary coordinate implication $r=z\implies y=z$. These last two lemmas extend the original submission's algebra.
 - `ReducedModel.derivative` gives the derivative in Section 3. `ReducedModel.dissipation` and `ReducedModel.pairing_neg` establish strict decrease away from equilibrium. The Lean expression uses $y-z-(s+t)zB_t$ for $(s+t)z(B_{s+t}-B_t)$.
 - In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. Two LogFilter lemmas prove the scalar square comparisons and the polynomial estimate for the logarithmic bound. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
-- [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence for $p+\gamma\ge1$, zero saturation or equal rates. [Band.lean](Band.lean) extends this to the interval above. The submitted [note](NOTE.md) describes an earlier stage of the verification. [FilterGlobal.lean](FilterGlobal.lean) adds all larger rate ratios. [SlowThreshold.lean](SlowThreshold.lean) gives the explicit sufficient condition above.
+- [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence for $p+\gamma\ge1$, zero saturation or equal rates. [Band.lean](Band.lean) extends this to the interval above. The submitted [note](NOTE.md) describes an earlier stage of the verification. [FilterGlobal.lean](FilterGlobal.lean) adds all larger rate ratios. [SlowThreshold.lean](SlowThreshold.lean) supplies $a_0$. [UniGlobal.lean](UniGlobal.lean) combines it with $1/(1+\gamma)$.
 
 The [uniform threshold checks](uniform.txt) reproduce 3,888 rational cases and one positive derivative below the bound. The [mixed-term check](mixed.txt) and the [scalar](zweight/scalar.txt) and [interval](zweight/interval.txt) checks establish inequalities used in the two computer-assisted arguments. Their orbit and convergence arguments remain written.
 

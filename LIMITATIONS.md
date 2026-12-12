@@ -10,7 +10,7 @@ $$
 
 ## The signed square
 
-This written calculation tests the rate [calculated in Lean](SlowDerivative.lean) for the [signed energy](SIGNED.md) at $a=1/10$, $b=1/20$, $\beta=1/2$. Allow any real multiplier $m$. For every $\gamma>0$ one of two fixed states has strictly positive rate.
+[SlowLimit.lean](SlowLimit.lean) tests the [formal derivative](SlowDerivative.lean) for the [signed energy](SIGNED.md) at $a=1/10$, $b=1/20$, $\beta=1/2$. Allow any real multiplier $m$. For every $\gamma>0$ one of two fixed states has strictly positive rate.
 
 Use $(x,w,z)=(1/5,1/4,1)$ for $m\ge0$. Here $0<y=(1/4)^{1/\gamma}<1$, $D=1$ and $D'=-3/8$. The integral in the energy has zero derivative. The first term has derivative $(w-1)(x-1)=3/5$. Also
 
@@ -24,7 +24,7 @@ $$
  (S^2/D)'=|S|\big((3/8)|S|-2S'\big)\ge(4/5)(3/10-26/100)=4/125.
 $$
 
-This gives $U'\ge3/5+(16/45)m$ for $m\ge0$. For $m<0$ use $(x,w,z)=(1/5,1,1)$, where $U'=-(64/45)m>0$. Both states even obey $a+b<x+by<1+b/a$. At $\gamma=1/100$ the separate [weighted mixed energy](ZWEIGHT.md) gives a written convergence proof using restrictions on the limit set.
+This gives $U'\ge3/5+(16/45)m$ for $m\ge0$. Lean proves the sufficient lower bound $3/5$ for nonnegative $m$. For $m<0$ use $(x,w,z)=(1/5,1,1)$, where $U'=-(64/45)m>0$. Both states even obey $a+b<x+by<1+b/a$. At $\gamma=1/100$ the separate [weighted mixed energy](ZWEIGHT.md) gives a written convergence proof using restrictions on the limit set.
 
 ## An arbitrary multiplier depending on the delayed coordinate
 

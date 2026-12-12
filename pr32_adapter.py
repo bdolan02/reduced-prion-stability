@@ -21,8 +21,10 @@ SOURCE_SHA256 = "a868c7f1649c1b22be658f62c4cf0e944f9c8d1ecbb501cdd8fbe11b90c933d
 PARAMS = "P.lambda P.delta P.mu P.tau (P.omega * P.Mp)"
 BAND = f"ReducedModel.inBand {PARAMS} P.gamma"
 SIGNED = f"ReducedModel.signedCondition {PARAMS} P.gamma"
-THRESHOLD = (f"ReducedModel.Slower.cutoff (ReducedModel.bridgeQ {PARAMS} / "
-             f"ReducedModel.bridgeV {PARAMS}) P.gamma ≤ P.delta / P.mu")
+CUTOFF = (f"ReducedModel.Slower.cutoff (ReducedModel.bridgeQ {PARAMS} / "
+             f"ReducedModel.bridgeV {PARAMS}) P.gamma")
+THRESHOLD = f"{CUTOFF} ≤ P.delta / P.mu"
+UNIFORM = f"min (1/(1+P.gamma)) ({CUTOFF}) ≤ P.delta / P.mu"
 
 
 def comparison(name, theorem, restriction):
@@ -49,6 +51,7 @@ PROOF = "\n".join([
     comparison("filter", "stability_filter", f"P.mu ≤ P.delta ∨ {BAND}"),
     comparison("signed", "stability_signed", f"P.mu ≤ P.delta ∨ {BAND} ∨ {SIGNED}"),
     comparison("threshold", "stability_threshold", THRESHOLD),
+    comparison("uniform", "stability_uniform", UNIFORM),
     "end Bio.prion_general_incidence_global_stability\n",
 ])
 
@@ -67,7 +70,7 @@ def main():
     stop = source.index("/-- **The statement.**", start)
     # The pinned declaration block has only non-nested documentation comments.
     definitions = re.sub(r"/--.*?-/\n", "", source[start:stop], flags=re.DOTALL)
-    output = "import SlowThreshold\n\n" + definitions + PROOF
+    output = "import UniGlobal\n\n" + definitions + PROOF
     sys.stdout.buffer.write(output.encode("utf-8"))
 
 

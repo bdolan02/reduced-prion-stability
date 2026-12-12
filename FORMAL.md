@@ -1,5 +1,7 @@
 # Formal stability and attraction
 
+[ReducedModel.stability_uniform](UniGlobal.lean) checks the combined criterion. The [two-weight proof](UNIFORM.md) uses a continuously differentiable piecewise penalty on a signed coordinate. Its quadratic branch remains defined throughout the transient even when the coordinate is below $-1$. A tangent inequality proves strict decrease on its other branch. The proof uses only forward trajectories.
+
 [ReducedModel.stability_threshold](SlowThreshold.lean) gives a [closed formula](SIGNED.md) for a sufficient rate ratio below one. [ReducedModel.stability_signed](SlowGlobal.lean) accepts more general witnesses for the same derivative estimate. These proofs build on [ReducedModel.stability_filter](FilterGlobal.lean), which combines the three constructions below with the [two-sided interval](BAND.md) and the [forward argument for $\delta>\mu$](FILTER.md).
 
 ## Base theorem
@@ -93,10 +95,21 @@ The fourth comparison, `signed_statement`, also allows `ReducedModel.signedCondi
   P.delta / P.mu
 ```
 
-All five top-level theorems and all five comparisons report only `propext`, `Classical.choice` and `Quot.sound`. This comparison is specific to the pinned proposal. [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78) uses different trajectory hypotheses. Neither proposal is assumed as a theorem.
+The sixth comparison, `uniform_statement`, checks the combined theorem with
+
+```lean
+1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨
+  min (1 / (1 + P.gamma))
+    (ReducedModel.Slower.cutoff
+      (ReducedModel.bridgeQ P.lambda P.delta P.mu P.tau (P.omega * P.Mp) /
+       ReducedModel.bridgeV P.lambda P.delta P.mu P.tau (P.omega * P.Mp)) P.gamma) ≤
+  P.delta / P.mu
+```
+
+All six top-level theorems and all six comparisons report only `propext`, `Classical.choice` and `Quot.sound`. This comparison is specific to the pinned proposal. [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78) uses different trajectory hypotheses. Neither proposal is assumed as a theorem.
 
 ## Scope and prior work
 
-The remaining formal case has $h>0$, $p+\gamma<1$ and $a<a_0$ using the [threshold notation](SIGNED.md). The [main note](NOTE.md) gives written results for a larger region. At unequal rates the same sum deviation satisfies $S'=-aS+b(a-1)(y-1)$. The final term creates a mixed product of indefinite sign in the equal-rate proof. The extension bounds it when the rate ratio is sufficiently close to one. Section 6 handles $a\ge1$ analytically using a filtered coordinate and bounds on complete limit trajectories. The [formal proof](FILTER.md) replaces the argument on complete trajectories with a forward entry estimate and combines the two exponent ranges in one inequality.
+The remaining formal case has $h>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ using the [threshold notation](SIGNED.md). The [other analytical arguments](README.md#further-written-results) cover some additional cases. At unequal rates the same sum deviation satisfies $S'=-aS+b(a-1)(y-1)$. The final term creates a mixed product of indefinite sign in the equal-rate proof. The extension bounds it when the rate ratio is sufficiently close to one. Section 6 handles $a\ge1$ analytically using a filtered coordinate and bounds on complete limit trajectories. The [formal proof](FILTER.md) replaces the argument on complete trajectories with a forward entry estimate and combines the two exponent ranges in one inequality.
 
 [Gabriel](https://doi.org/10.3934/mbe.2015.12.789) gives the model and earlier results. [Sy-Zhang's PR 221](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/221) includes equal rates and other overlapping cases. [Taprooted's desk notes](https://lefttosolve.com/api/desk/board?problem=prion-general-incidence-global-stability), including 1803, 1852, 1920, 1935 and 1981, describe related analytical regions. The formal work here is a proof of the indicated restricted proposition, with no claim of priority for every underlying case. It has no implication for experiments or treatment and does not extend the result to the original nonautonomous system.

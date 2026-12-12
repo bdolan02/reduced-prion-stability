@@ -1,12 +1,12 @@
 # A rate threshold independent of coupling and saturation
 
-**Written theorem.** Assume the parameter hypotheses, including $R_0>1$, of [Section 1 of the main note](NOTE.md). Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $h=\omega M_p$. For every $\gamma>0$ and $p\ge0$, the endemic equilibrium of the autonomous ODE is Lyapunov stable and attracts every positive forward solution if
+**Theorem.** Assume the parameter hypotheses, including $R_0>1$, of [Section 1 of the main note](NOTE.md). Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $h=\omega M_p$. For every $\gamma>0$ and $p\ge0$, the endemic equilibrium of the autonomous ODE is Lyapunov stable and attracts every positive forward solution if
 
 $$
 a\ge\frac{1}{1+\gamma}.
 $$
 
-This extension has a written proof. The [Lean theorem](SlowThreshold.lean) checks the separate sufficient threshold $a_0$ below. The uniform threshold includes equality and is independent of $b$ and $h$. Combining it with the [signed quadratic estimate](SIGNED.md), put
+Lean checks [the combined theorem](UniGlobal.lean) and [the separate sufficient threshold](SlowThreshold.lean) $a_0$ below. The uniform threshold includes equality and is independent of $b$ and $h$. Combining it with the [signed quadratic estimate](SIGNED.md), put
 
 $$
 t=\frac{\gamma b}{1+b},\qquad m=\max\{\gamma,\sqrt t\},\qquad
@@ -23,6 +23,8 @@ $$
 For example, at $\gamma=1/4$ and $b=1/10$, $a_0=61/72$ while the uniform bound gives $4/5$. Conversely, at $\gamma=1/4$ and $b=1$, one has $t=1/8$ and $m=\sqrt t$, so $a_0=9/(9+4\sqrt2)<4/5$.
 
 The [earlier results](FilterGlobal.lean) supply $p+\gamma\ge1$, $h=0$ and $a\ge1$. In particular they cover every $a>0$ when $\gamma\ge1$. The proof below uses the signed sum from [the quadratic estimate](SIGNED.md) and the idea of different weights on either side of equilibrium from [Section 7](NOTE.md). It gives a mathematical proof for the full range $0<\gamma\le1$, $0\le p<1$ under the uniform rate bound.
+
+The [comparison with the proposed statement](FORMAL.md#check-the-proposed-formulation) preserves the original positive forward-solution hypothesis. The formal result proves stability and attraction. The sharpness argument at the end of this guide is a separate analytical result.
 
 ## A signed coordinate with two weights
 
@@ -59,7 +61,7 @@ H(1+F)/\gamma,&F>0 .
 \end{cases}
 $$
 
-Both branches have value and first derivative zero at $F=0$, so $J$ is continuously differentiable. Its only zero is $F=0$. Consider the energy
+[Both branches](UniJ.lean) have value and first derivative zero at $F=0$, so $J$ is continuously differentiable. Its only zero is $F=0$. Consider the [energy](UniDefs.lean)
 
 $$
 U=\frac{L(y^\gamma)}{\gamma}+\frac{\ell J(F)}{aD}
@@ -83,7 +85,7 @@ $$
 
 On $x\ge0$, $y,z>0$, we have $C<1$ since $P\ge0$ and $\beta r/D<1$. Both terms of $R$ are nonnegative by monotonicity. The first vanishes identically at $p=0$, and the second is strictly positive whenever $z\ne1$.
 
-The first term of $U$ has derivative $G(y)(P-1)$. The middle one has derivative $\ell[J'(F)(Y-F)+CJ(F)/a]/D$. For the integral use $z^{\gamma-1}z'=G(y)-G(z)$. Substitution and the identity $(r-1)D_1-D(r_1-1)=r-r_1$ give
+The first term of $U$ has derivative $G(y)(P-1)$. The middle one has derivative $\ell[J'(F)(Y-F)+CJ(F)/a]/D$. For the integral use $z^{\gamma-1}z'=G(y)-G(z)$. [Differentiation](UniDerivative.lean), substitution and the identity $(r-1)D_1-D(r_1-1)=r-r_1$ give
 
 $$
 -\frac{D}{\ell}U'
@@ -107,7 +109,7 @@ $$
  +\left(\gamma-\frac1\kappa\right)H(f)+\frac{1-C}{a}H(f).
 $$
 
-Concavity at $y$ gives $yG(f)\le yG(y)+\gamma y^\gamma(F-Y)$. Thus for either sign of $Y$ the first three terms satisfy
+[Concavity at $y$](UniBudget.lean) gives $yG(f)\le yG(y)+\gamma y^\gamma(F-Y)$. Thus for either sign of $Y$ the first three terms satisfy
 
 $$
 \begin{aligned}
@@ -119,13 +121,13 @@ $$
 
 The penultimate term in $\gamma B$ is nonnegative since $\kappa\gamma\ge1$. The last term is strictly positive because $H(f)>0$ and $C<1$.
 
-Together with the sign of $R$, this proves $U'<0$ at every state other than the equilibrium, including the additional face $x=0$.
+Together with the sign of $R$, this proves [strict decrease](UniSign.lean), $U'<0$ at every state other than the equilibrium, including the additional face $x=0$.
 
 ## Trapping and convergence
 
-Since $L(y^\gamma)\le\gamma U(0)$, the trajectory stays between positive finite bounds in $y$. The linear equation for $z^\gamma$ gives the same conclusion for $z$ using its initial value. The sum $N=x+by$ satisfies $N'=a+b-aN-(1-a)by\le a+b-aN$. Thus $x$ is bounded above. A closed box in $(x,y,z)$ allowing $x=0$ is compact and retains the strict sign of (1) away from equilibrium.
+Since $L(y^\gamma)\le\gamma U(0)$, the trajectory stays between positive finite bounds in $y$. The linear equation for $z^\gamma$ gives the same conclusion for $z$ using its initial value. The sum $N=x+by$ satisfies $N'=a+b-aN-(1-a)by\le a+b-aN$. Thus $x$ is bounded above. A [closed box](UniCompact.lean) in $(x,y,z)$ allowing $x=0$ is compact and retains the strict sign of (1) away from equilibrium.
 
-The continuous energy has a positive minimum on every sufficiently small sphere about equilibrium. A trajectory starting sufficiently close has energy below that minimum and cannot exit the sphere. This proves Lyapunov stability. If a trapped trajectory avoided a fixed neighborhood of equilibrium, the continuous function $-U'$ would be bounded below by a positive constant on the remaining compact set, contradicting $U\ge0$. Entry into arbitrarily small neighborhoods combined with stability proves convergence. The continuous inverse normalization and positive time scaling transfer both conclusions to the original variables.
+The [continuous energy](UniContinuous.lean) has a positive minimum on every sufficiently small sphere about equilibrium. A trajectory starting sufficiently close has energy below that minimum and cannot exit the sphere. This proves Lyapunov stability. If a trapped trajectory avoided a fixed neighborhood of equilibrium, the continuous function $-U'$ would be bounded below by a positive constant on the remaining compact set, contradicting $U\ge0$. Entry into arbitrarily small neighborhoods combined with stability proves convergence. The continuous inverse normalization and positive time scaling transfer both conclusions to the original variables.
 
 ## Sharpness for this energy
 

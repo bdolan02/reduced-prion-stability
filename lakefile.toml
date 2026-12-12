@@ -1,5 +1,5 @@
 name = "reduced_prion_stability"
-defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit", "FilterDefs", "FilterState", "FilterBudget", "FilterCross", "FilterPositive", "FilterOrbit", "FilterEntry", "FilterTrap", "FilterFlow", "FilterContinuous", "FilterSign", "FilterDerivative", "FilterCompact", "FilterGlobal", "SlowDefs", "SlowBudget", "SlowTrap", "SlowSlope", "SlowDerivative", "SlowSign", "SlowContinuous", "SlowCompact", "SlowGlobal", "SlowExample", "SlowThreshold"]
+defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit", "FilterDefs", "FilterState", "FilterBudget", "FilterCross", "FilterPositive", "FilterOrbit", "FilterEntry", "FilterTrap", "FilterFlow", "FilterContinuous", "FilterSign", "FilterDerivative", "FilterCompact", "FilterGlobal", "SlowDefs", "SlowBudget", "SlowTrap", "SlowSlope", "SlowDerivative", "SlowSign", "SlowContinuous", "SlowCompact", "SlowGlobal", "SlowExample", "SlowThreshold", "UniJ", "UniDefs", "UniBudget", "UniSign", "UniContinuous", "UniDerivative", "UniCompact", "UniGlobal", "SlowLimit"]
 
 [[require]]
 name = "mathlib"
@@ -152,3 +152,30 @@ name = "SlowExample"
 
 [[lean_lib]]
 name = "SlowThreshold"
+
+[[lean_lib]]
+name = "UniJ"
+
+[[lean_lib]]
+name = "UniDefs"
+
+[[lean_lib]]
+name = "UniBudget"
+
+[[lean_lib]]
+name = "UniSign"
+
+[[lean_lib]]
+name = "UniContinuous"
+
+[[lean_lib]]
+name = "UniDerivative"
+
+[[lean_lib]]
+name = "UniCompact"
+
+[[lean_lib]]
+name = "UniGlobal"
+
+[[lean_lib]]
+name = "SlowLimit"
