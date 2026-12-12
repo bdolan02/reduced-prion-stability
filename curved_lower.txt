@@ -1,0 +1,4 @@
+small 70
+large 387
+tail 6
+lower total 463

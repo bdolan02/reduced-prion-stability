@@ -7,7 +7,7 @@ $$
 $$
 This includes **all** $p\ge0$ and $b=Q_\ast/V_\ast>0$. In particular it removes the lower bound on $b$ in [the capped weight result](CAPPED.md). The [two-sevenths theorem](SECANT.md) separately allows unrestricted saturation and $\gamma$ at $a\ge2/7$.
 
-This is a computer-assisted written proof. A change of the weight lets us eliminate $p$, $b$ and $z$ from the last inequality, then bound a three-variable function on a compact box. The [checker](curved.py) uses only integer arithmetic. There is no Lean proof of this theorem.
+The [extensions](REGIONS.md) reach $\beta=7/10$ and allow all admissible saturation for $\gamma\ge1/2$. This is a computer-assisted written proof. A change of the weight lets us eliminate $p$, $b$ and $z$ from the last inequality, then bound a three-variable function on a compact box. The [checker](curved.py) uses only integer arithmetic. There is no Lean proof of this theorem.
 
 ## 1. A coefficient with a controlled logarithmic derivative
 
@@ -153,7 +153,7 @@ $$
 $$
   Use the smaller of this and the square-root bounds above. At upper $w=1$ use the square-root bound for $I_1$ directly.
 * Take the upper $t$ for $b_0$, the lower $t$ for $G$, and the upper $w$ for $-1/h$. Bound $g_0$ from below using the lower $t$ below one and the upper $t$ above one, since $M(t)/t$ increases there. No box straddles one. Replace $A$ by its upper bound already in (5), which is valid because $\rho>0$. With this replacement use a lower bound on $L$. For $t\ge1$, bound $B$ below using the lower $t$ and upper $w,X$. Use the upper $t$ for $(1-t^{-10})_+$. This bounds $C$ below, since it increases in $L$ and $B$. Bound $E$ below using the lower $t$ and upper $w,X$. Use monotonicity in both arguments of $F$ and the lower $x$ to finish.
-* All scaled quantities use integer floors or ceilings in the indicated direction at scale $10^{10}$. Run `python3 -I -B curved.py`. The checker uses $N=16$ or $64$, bisecting if needed. An unresolved box, an exhausted subdivision budget or disabled assertions causes failure. [The recorded output](curved.txt) covers 4,783 leaves with shared faces.
+* All scaled quantities use integer floors or ceilings in the indicated direction at scale $10^{10}$. Run `python3 -I -B curved.py`. The checker uses $N=16$ or $64$, bisecting if needed. An unresolved box, an exhausted subdivision budget or disabled assertions causes failure. [The recorded output](curved.txt) covers 4,783 leaves with shared faces in the first case. The other two cases check [the extensions](REGIONS.md).
 
 A [second implementation](curved_replay.py) uses rational arithmetic, integrates each chord separately and evaluates the quadratic at its minimizing point. It also checks the numerical constants. Run `python3 -I -B curved_replay.py` to reproduce the [same leaf counts](curved_replay.txt). Both implementations use the same mathematical bounds and subdivision policy.
 

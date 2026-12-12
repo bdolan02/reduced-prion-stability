@@ -50,18 +50,19 @@ def integral(X, w, n, count):
     return min(upper, val / (6*count*count))
 
 
-def certified(box, count):
+def certified(box, count, k, cap, end):
     xl, xu, tl, tu, wl, wu = (Q(i, GRID) for i in box)
     assert 0 <= xl < xu <= 1 and 0 <= wl < wu <= 1
-    assert Q(1, 2) <= tl < tu <= 26 and (tu <= 1 or 1 <= tl)
+    assert Q(1, 2) <= tl < tu <= end and (tu <= 1 or 1 <= tl)
     B0, g_right = parameters(tu)
+    B0 = min(B0,cap)
     g = min(parameters(tl)[1], g_right)
     A = (integral(xl, wu, 1, count)
          + B0*integral(xl, wl, 2, count) - g*(1-wu)/wu)
     if A <= 1:
         return 1
     L = A - RATE*tl*(1-tl)
-    E = RATE*tl / (5*wu*xu)
+    E = RATE*tl / (k*wu*xu)
     C = L
     if tu > 1:
         B = RATE*tl*(tl-1) / (wu*xu)
@@ -72,7 +73,7 @@ def certified(box, count):
     return 2 if A-1 < (1-xu)*(C*r + E*(1-r)**2) else 0
 
 
-def traverse(lo, hi):
+def traverse(lo, hi, k, cap, end):
     pending = [(0, GRID, int(lo*GRID), int(hi*GRID), 0, GRID)]
     groups = [0, 0, 0]
     while pending:
@@ -80,13 +81,13 @@ def traverse(lo, hi):
         x, X, t, T, w, W = box
         spans = [X-x, 2*GRID*(T-t)//t, W-w]
         size = max(spans)
-        result = certified(box, 16)
+        result = certified(box, 16, k, cap, end)
         if not result and size < GRID//8:
-            result = certified(box, 64)
+            result = certified(box, 64, k, cap, end)
         if result:
             groups[result] += 1
             continue
-        assert size >= GRID//10000 and sum(groups) < 25_000
+        assert size >= GRID//10000 and sum(groups) < 200_000
         i = 2*spans.index(size)
         middle = (box[i]+box[i+1])//2
         assert box[i] < middle < box[i+1]
@@ -112,7 +113,10 @@ def constants():
 
 if __name__ == "__main__":
     constants()
-    edges = (Q(1, 2), 1, 2, 4, 8, 16, 26)
-    print("t_lo t_hi easy strict total")
-    totals = [traverse(lo, hi) for lo, hi in zip(edges, edges[1:])]
-    print("all", *map(sum, zip(*totals)), sum(map(sum, totals)))
+    for k, cap, end in ((5,8,26),(7,8,40),(10,4,40)):
+        assert RATE*end/k > Q((1+cap)**2, 4)
+        print("k cap end", k, cap, end)
+        edges = (Q(1, 2), 1, 2, 4, 8, 16, end)
+        print("t_lo t_hi easy strict total")
+        totals = [traverse(lo, hi, k, cap, end) for lo, hi in zip(edges, edges[1:])]
+        print("all", *map(sum, zip(*totals)), sum(map(sum, totals)))
