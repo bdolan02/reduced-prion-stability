@@ -1,5 +1,5 @@
 name = "reduced_prion_stability"
-defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit", "FilterDefs", "FilterState", "FilterBudget", "FilterCross", "FilterPositive", "FilterOrbit", "FilterEntry", "FilterTrap", "FilterFlow", "FilterContinuous", "FilterSign", "FilterDerivative", "FilterCompact", "FilterGlobal", "SlowDefs", "SlowBudget", "SlowTrap", "SlowSlope", "SlowDerivative", "SlowSign", "SlowContinuous", "SlowCompact", "SlowGlobal", "SlowExample", "SlowThreshold", "UniJ", "UniDefs", "UniBudget", "UniSign", "UniContinuous", "UniDerivative", "UniCompact", "UniGlobal", "SlowLimit", "BoxBudget", "BoxRatio", "BoxEntry", "BoxCompact", "BoxGlobal", "BoxFamily", "QuarterDefs", "QuarterPolys", "QuarterAlgebra", "QuarterDrift", "QuarterDerivative", "QuarterContinuous", "PackRow", "PackGrid", "PackExpr", "QuarterForms", "QuarterCheck", "QuarterCharts", "QuarterSectors", "QuarterSign", "QuarterCompact", "QuarterGlobal"]
+defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit", "FilterDefs", "FilterState", "FilterBudget", "FilterCross", "FilterPositive", "FilterOrbit", "FilterEntry", "FilterTrap", "FilterFlow", "FilterContinuous", "FilterSign", "FilterDerivative", "FilterCompact", "FilterGlobal", "SlowDefs", "SlowBudget", "SlowTrap", "SlowSlope", "SlowDerivative", "SlowSign", "SlowContinuous", "SlowCompact", "SlowGlobal", "SlowExample", "SlowThreshold", "UniJ", "UniDefs", "UniBudget", "UniSign", "UniContinuous", "UniDerivative", "UniCompact", "UniGlobal", "SlowLimit", "BoxBudget", "BoxRatio", "BoxEntry", "BoxCompact", "BoxGlobal", "BoxFamily", "QuarterDefs", "QuarterPolys", "QuarterAlgebra", "QuarterDrift", "QuarterDerivative", "QuarterContinuous", "PackRow", "PackGrid", "PackExpr", "QuarterForms", "QuarterCheck", "QuarterCharts", "QuarterSectors", "QuarterSign", "QuarterCompact", "QuarterGlobal", "SquareGlobal"]
 
 [[require]]
 name = "mathlib"
@@ -245,3 +245,6 @@ name = "QuarterCompact"
 
 [[lean_lib]]
 name = "QuarterGlobal"
+
+[[lean_lib]]
+name = "SquareGlobal"

@@ -2,7 +2,17 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Lean results.** Write $a=\delta/\mu$ and $b=Q_\ast/V_\ast$. [ReducedModel.stability_quarter](QuarterGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ in the [fourth-root region](QUARTER.md)
+**Lean results.** Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. [ReducedModel.stability_square](SquareGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the earlier alternatives below or the new [quadratic comparison](SQUARE.md)
+
+$$
+ 0<a\le3/7,\qquad
+ \frac{(1-a)(b+a\beta)}{a^2}+\frac{a\beta}{b}\le1,\qquad
+ p\ge0,\quad\gamma>0.
+$$
+
+This includes $b=a^2$ and $\beta\le a^2/(2-a)$ throughout the displayed rate range. For example, $a=\gamma=1/100$, $p=0$, $b=1/10000$ and $\beta=1/19900$ attain equality. The [formal proof](FORMAL.md) checks a realization in the original variables and shows why the earlier alternatives miss this example.
+
+[ReducedModel.stability_quarter](QuarterGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ in the [fourth-root region](QUARTER.md)
 
 $$
  a\ge\frac b{b+9/10},\qquad b\ge1/10,\qquad
@@ -38,7 +48,7 @@ Here $1/2<a_0<1$. Both rate bounds include equality and cover **every $p\ge0$**.
 
 For $a>1$, [two linear filters](FILTER.md) give a decreasing energy after finite forward time. [Equal rates](Stability.lean) have a separate proof. Below equality, a [variable weight](SIGNED.md) on the squared sum deviation reduces the derivative estimate to two endpoint tests. [ReducedModel.stability_signed](SlowGlobal.lean) accepts explicit witnesses for those tests and also includes the earlier [two-sided interval](BAND.md).
 
-The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ outside both the [eventual region](BOX.md) and [fourth-root region](QUARTER.md). The unrestricted problem remains open here.
+The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ outside the [eventual region](BOX.md), [fourth-root region](QUARTER.md) and [formal quadratic comparison](SquareGlobal.lean). The unrestricted problem remains open here.
 
 **Which bound helps?** At $\gamma=1/4$ and $b=1/10$, the [two-weight proof](UNIFORM.md) reaches $a=4/5$ while the quadratic estimate requires $a\ge61/72$. At $b=1$ the quadratic estimate gives the smaller threshold. Lean checks the union of both ranges.
 
@@ -54,6 +64,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | Signed sum with a variable quadratic weight | $a_0\le a<1$ | [Guide](SIGNED.md) · [Lean theorem](SlowThreshold.lean) |
 | Two weights for the signed filter | $a\ge1/(1+\gamma)$ | [Guide](UNIFORM.md) · [Lean](UniGlobal.lean) · [rational checks](uniform.py) |
 | Four forward bounds and the two-weight energy | [Additional condition](BOX.md), including $a\ge u$, $\gamma\ge1-u$, $\beta\le2u^2/3$ for $0<u\le1/2$ | [Lean](BoxGlobal.lean) · [family](BoxFamily.lean) |
+| Quadratic comparison on forward trajectories | $0<a\le3/7$, $(1-a)(b+a\beta)/a^2+a\beta/b\le1$ | [Guide](SQUARE.md) · [Lean](SquareGlobal.lean) |
 | Fourth-root energy | $b\ge1/10$, $a\ge b/(b+9/10)$, $\beta\le1/2$, $\gamma\ge1/4$ | [Guide](QUARTER.md) · [Lean](QuarterGlobal.lean) · [kernel check](PACKING.md) |
 | Different weights on either side of the equilibrium | A rate interval below $a=1$ for each exponent | [Section 7](NOTE.md) · [rational checks](rescale.py) |
 
@@ -67,7 +78,7 @@ Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 - [An area estimate at one third of the rate](THIRD.md) covers **$a\ge1/3$ and $b\ge\beta/4$** for every exponent. A convex invariant region gives lower bounds on both $x/D$ and $(y/z)^\gamma$. The [scalar checks](rate_checks.py) verify [arithmetic comparisons](rate_checks.txt) in this argument and the preceding one.
 - [A half-rate bound for every exponent](HALF.md) proves stability and attraction for **$a\ge1/2$ and $b\ge\beta/100$**, including $a=1/2$, $b=9/1000$ and $\beta=9/10$. The proof measures how the flow changes areas and uses a different weight on either side of $y=z$. The [area argument](COMPOUND.md) also gives a separate criterion at other rates. [Exact checks](area_checks.py) verify arithmetic constants and test the identities at [1,950 rational inputs](area_checks.txt).
 - [A tenth-root estimate](TWENTIETH.md) reaches $b\ge1/20$, $a\ge b/(b+9/20)$, $a+\gamma\le11b/2$, $\beta\le1/2$, $1/10\le\gamma\le1/8$ and every $p\ge0$. The [certificate](twentieth.py) includes $a=1/10$, $b=1/20$, $\beta=1/2$, $p=0$, $\gamma=1/10$.
-- [Keeping the quadratic correction](SQUARE.md) gives a single small-coupling test for $0<a<1$ and all exponents. It suffices that $(1-a)(b+a\beta)/a^2+a\beta/b\le1$. This includes the whole family $b=a^2$, $\beta\le a^2/(2-a)$ and in particular $a=1/100$, $b=1/10000$, $\beta=1/19900$. The [exact check](square_checks.py) verifies [15 polynomial identities](square_checks.txt).
+- [Keeping the quadratic correction](SQUARE.md) gives a single small-coupling test for $0<a<1$ and all exponents. It suffices that $(1-a)(b+a\beta)/a^2+a\beta/b\le1$. This includes the whole family $b=a^2$, $\beta\le a^2/(2-a)$ and in particular $a=1/100$, $b=1/10000$, $\beta=1/19900$. The [Lean proof](SquareGlobal.lean) reaches $a=3/7$. The rest uses the written one-third theorem. The [exact check](square_checks.py) verifies [15 polynomial identities](square_checks.txt).
 - [Unequal excursions above and below equilibrium](ASYMMETRIC.md) give a separate criterion for every $\gamma>0$ and $p\ge0$. It includes $0<a<1$, $0<b\le a^2/3$ and $0\le\beta\le b/(2a)$. Thus $a$ can be arbitrarily small if $b$ and $\beta$ shrink with it. A [second proof](FORWARD_BOUNDS.md) uses only comparisons on the positive forward solution.
 - [A change of slope at small values](CLIP.md) removes the upper rate bound. It covers **all $\gamma>0$ and $p\ge0$** when $b\ge1/10$, $a\ge b/(b+9/10)$ and $\beta\le1/2$. The proof uses [184 polynomial subregions](clip.txt) for the two lowest ranges of $\gamma$.
 - [The earlier rate region](REGION.md) covers **all $\gamma>0$ and $p\ge0$** for $b\ge1/10$, $b/(b+9/10)\le a\le3b/2$ and $\beta\le1/2$. For example, at $b=1/2$ this allows $5/14\le a\le3/4$. The written proof combines [rational excursion bounds](region.py) with the root energies below and the fourth-root proof above.
@@ -96,6 +107,7 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 ```sh
 lake exe cache get
 lake build
+lake env lean SquareGlobal.lean
 lake env lean UniGlobal.lean
 lake env lean SlowLimit.lean
 lake env lean SlowExample.lean

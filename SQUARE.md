@@ -32,6 +32,21 @@ $$
 Decreasing $\beta$ preserves (1). At $a=1/10$ the old left side is
 $1+9/3610$. The improvement concerns this sufficient test only.
 
+## Formal range
+
+[SquareGlobal.lean](SquareGlobal.lean) proves (1) sufficient for $0<a\le3/7$ under the forward-solution convention. The rest of the written argument invokes [THIRD.md](THIRD.md). The [proof guide](FORMAL.md) gives the precise statement.
+
+The sharper bound used by Lean replaces the estimate of $K$ in Section 1. For $0<a\le3/7$, $L+q\le1$ gives $4d(1+q)\le3(1-q)$, so $d\le1$ and $\beta=qd\le q$. Hence $L\le1-\beta$ and
+$$
+ K=\frac{(1-a)d}{1+2L/((1-a)(1-\beta))}\ge \frac{8d}{63}\ge\frac d8.
+$$
+For $q\le1/8$ we have $q(d-q)\le d/8$. For $q\ge1/8$, multiply the bound on $4d(1+q)$ by $q-1/8$. The remaining inequality is
+$$
+ 4q^2(1+q)-3(1-q)(q-1/8)
+ =4(q-1/5)^2(q+2/5)+7(q-579/2800)^2+\frac{13079}{1120000}>0.
+$$
+Thus $e-q\le q(d-q)\le d/8\le K$. The rest of the comparison uses only this estimate, $c\le1$ and the signs.
+
 ## 1. A scalar comparison
 
 If $a\ge1/3$, then $q\le1$ gives $b\ge a\beta\ge\beta/3$, covered by the
@@ -193,5 +208,4 @@ give Lyapunov stability in the original variables.
 The [exact checks](square_checks.py) verify the polynomial identities
 and the example. The proof uses the autonomous reduction of
 [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
-Codex agents developed and checked the argument. This is a written
-sufficient condition, with no claim of Lean verification or priority.
+Codex agents developed and checked the argument. The formal and written ranges are distinguished above. No priority claim is made.

@@ -1,5 +1,21 @@
 # Formal stability and attraction
 
+[ReducedModel.stability_square](SquareGlobal.lean) proves stability and attraction of every positive forward solution in the original variables when $R_0>1$ and any earlier alternative holds or
+
+$$
+ a=\delta/\mu\le3/7,\qquad
+ \frac{(1-a)(b+a\beta)}{a^2}+\frac{a\beta}{b}\le1,\qquad
+ b=Q_\ast/V_\ast,\quad \beta=1-\frac1{1+\omega M_p Q_\ast}.
+$$
+
+This condition works for all $p\ge0$ and $\gamma>0$. The [comparison proof](SQUARE.md) uses the lower and upper limits of $y$ on a forward path. The affine filter can start negative. The lower limit of $y$ can initially be zero in the argument. A quadratic correction gives incompatible inequalities for two distinct limits. A separate first-contact argument gives arbitrarily small trapping neighborhoods, including at equality. The step from $1/3$ to $3/7$ in Lean uses a sharper coefficient estimate described in the guide.
+
+Three declarations quantify what this adds.
+
+* `stability_square_family` checks the whole family $b=a^2$, $\beta\le a^2/(2-a)$ in the displayed rate range.
+* `square_separation` rules out every disjunct of the preceding theorem for $0<a\le3/7$, $b>0$, $0<\gamma<1/4$, $p+\gamma<1$ and $h=\omega M_p>0$. This compares sufficient conditions only.
+* `square_endpoint` proves stability and attraction at $(\lambda,\delta,\mu,\tau,h,\gamma,p)=(101/10000,1/100,1,19900/19899,10000/19899,1/100,0)$. The center is $(1,1,1/10000)$. Here $(a,b,\beta)=(1/100,1/10000,1/19900)$, and the inequality is an equality.
+
 [ReducedModel.stability_quarter](QuarterGlobal.lean) adds $\gamma\ge1/4$, $\beta\le1/2$, $b\ge1/10$ and $a\ge b/(b+9/10)$ as a sufficient set of conditions. The [fourth-root argument](QUARTER.md) uses a continuous piecewise correction and a [kernel-checked certificate](PACKING.md) for a quadratic in the signed sum. The formal statement assumes a positive forward solution. The written argument for continuation is separate.
 
 [ReducedModel.stability_box](BoxGlobal.lean) combines the previous cases with an [eventual region](BOX.md). [ReducedModel.stability_family](BoxFamily.lean) supplies explicit witnesses for all $b>0$ when $0<u\le1/2$, $a\ge u$, $\gamma\ge 1-u$ and $\beta\le 2u^2/3$. The proof uses successive forward bounds on the sum, ratio, normalized state and delayed coordinate.
@@ -112,10 +128,10 @@ The sixth comparison, `uniform_statement`, checks the combined theorem with
 
 The seventh comparison, `box_statement`, adds the alternative `ReducedModel.boxCondition` from [BoxGlobal.lean](BoxGlobal.lean) to the sixth comparison. The eighth, `family_statement`, quantifies over every real $u$ satisfying the four [explicit inequalities](BOX.md). In both comparisons $\beta=1-1/(1+\omega M_p Q_\ast)$ with the same equilibrium as the proposal.
 
-The ninth comparison, `quarter_statement`, adds `ReducedModel.quarterCondition` to the seventh disjunction. The family in the eighth comparison remains a consequence of the seventh. All nine top-level theorems and all nine comparisons report only `propext`, `Classical.choice` and `Quot.sound`. This comparison is specific to the pinned proposal. [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78) uses different trajectory hypotheses. Neither proposal is assumed as a theorem.
+The ninth comparison, `quarter_statement`, adds `ReducedModel.quarterCondition` to the seventh disjunction. The family in the eighth comparison remains a consequence of the seventh. The tenth comparison, `square_statement`, adds `ReducedModel.squareCondition` to the ninth disjunction. Lean 4.33.1 checked the new module and the separate comparison file against the pinned dependencies. All ten comparisons report only `propext`, `Classical.choice` and `Quot.sound`. This comparison is specific to the pinned proposal. [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78) uses different trajectory hypotheses. Neither proposal is assumed as a theorem.
 
 ## Scope and prior work
 
-The remaining formal case has $h>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ using the [threshold notation](SIGNED.md), with no witnesses for the [eventual region](BOX.md) and outside the [fourth-root criterion](QUARTER.md). The [other analytical arguments](README.md#further-written-results) cover some additional cases. At unequal rates the same sum deviation satisfies $S'=-aS+b(a-1)(y-1)$. The final term creates a mixed product of indefinite sign in the equal-rate proof. The extension bounds it when the rate ratio is sufficiently close to one. Section 6 handles $a\ge1$ analytically using a filtered coordinate and bounds on complete limit trajectories. The [formal proof](FILTER.md) replaces the argument on complete trajectories with a forward entry estimate and combines the two exponent ranges in one inequality.
+The remaining formal case has $h>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ using the [threshold notation](SIGNED.md), with no witnesses for the [eventual region](BOX.md) and outside the [fourth-root criterion](QUARTER.md) and [formal quadratic criterion](SquareGlobal.lean). The [other analytical arguments](README.md#further-written-results) cover some additional cases. At unequal rates the same sum deviation satisfies $S'=-aS+b(a-1)(y-1)$. The final term creates a mixed product of indefinite sign in the equal-rate proof. The extension bounds it when the rate ratio is sufficiently close to one. Section 6 handles $a\ge1$ analytically using a filtered coordinate and bounds on complete limit trajectories. The [formal proof](FILTER.md) replaces the argument on complete trajectories with a forward entry estimate and combines the two exponent ranges in one inequality.
 
 [Gabriel](https://doi.org/10.3934/mbe.2015.12.789) gives the model and earlier results. [Sy-Zhang's PR 221](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/221) includes equal rates and other overlapping cases. [Taprooted's desk notes](https://lefttosolve.com/api/desk/board?problem=prion-general-incidence-global-stability), including 1803, 1852, 1920, 1935 and 1981, describe related analytical regions. The formal work here is a proof of the indicated restricted proposition, with no claim of priority for every underlying case. It has no implication for experiments or treatment and does not extend the result to the original nonautonomous system.
