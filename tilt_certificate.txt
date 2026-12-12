@@ -1,0 +1,4 @@
+High profiles 63 join cells 66
+Active segments 866 rectangles 10392
+Strict upper bound on cost ratio 1 in thousandths 667
+Strict upper bound on cost ratio 2 in thousandths 738

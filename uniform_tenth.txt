@@ -1,0 +1,11 @@
+Lower area 3/4 history 132 comparison 3245 total 3377
+band 3/20 2/5 direct, endpoint, interior, tangent 572 2 292 6 leaves 872
+band 2/5 1/2 direct, endpoint, interior, tangent 993 0 565 0 leaves 1558
+band 1/2 1 direct, endpoint, interior, tangent 544 0 22533 7008 leaves 30085
+band 1 5/4 direct, endpoint, interior, tangent 27 0 41775 2776 leaves 44578
+band 5/4 2 direct, endpoint, interior, tangent 72 0 12321 52272 leaves 64665
+band 2 4 direct, endpoint, interior, tangent 120 92 783 146 leaves 1141
+band 4 8 direct, endpoint, interior, tangent 136 72 117 8 leaves 333
+band 8 16 direct, endpoint, interior, tangent 136 78 87 0 leaves 301
+band 16 32 direct, endpoint, interior, tangent 136 81 84 0 leaves 301
+Upper total 143834

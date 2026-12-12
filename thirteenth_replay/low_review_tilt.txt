@@ -1,0 +1,7 @@
+input SHA256 8d92563fd2fc329103428cd543da5b028b10e6a783b82b058860e9e8b8fffc49
+rows 63 with nonzero correction 36
+segments 1331 active 866 zero 465
+first maximum 3118871/4680000 row 5 segment 15
+first strict upper bound 666426/1000000
+second maximum 1024306431421920709107028322235749/1166904597038481422424316406250000 row 31 segment 39
+second strict upper bound 877798/1000000

@@ -1,0 +1,14 @@
+lower profile, excluded, proved, total
+0 0 92 92
+1 75 230 305
+2 61 134 195
+3 87 1469 1556
+4 0 56 56
+lower total 2204
+upper profile, excluded, direct, phi, psi, total
+0 332 68 1246 62 1708
+1 557 32 3424 1358 5371
+2 678 45 3827 5540 10090
+3 2595 115 27903 24273 54886
+4 281 126 5314 4240 9961
+upper total 82016

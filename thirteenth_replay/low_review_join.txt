@@ -1,0 +1,10 @@
+Equal low-side profiles 66 knots 2178
+Low rows 66 high rows 63 matching closed cells 70
+Low rows per exponent interval
+0 25 10
+25 45 10
+45 65 10
+65 85 9
+85 110 9
+110 160 9
+160 1000 9

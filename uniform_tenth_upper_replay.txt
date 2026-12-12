@@ -1,0 +1,11 @@
+Small and large bands, joins passed
+Band 3/20 2/5 direct, basic, tangent 578 288 6 total 872
+Band 2/5 1/2 direct, basic, tangent 996 517 0 total 1513
+Band 1/2 1 direct, basic, tangent 548 19979 3733 total 24260
+Band 1 5/4 direct, basic, tangent 28 35342 1703 total 37073
+Band 5/4 2 direct, basic, tangent 101 20502 53093 total 73696
+Band 2 4 direct, basic, tangent 226 1455 173 total 1854
+Band 4 8 direct, basic, tangent 254 360 8 total 622
+Band 8 16 direct, basic, tangent 258 330 0 total 588
+Band 16 32 direct, basic, tangent 258 330 0 total 588
+Upper total 141066

@@ -1,0 +1,8 @@
+Band 100/100 to 105/100 direct, Cauchy, quadratic, k, lag, total 18 7417 0 0 0 7435
+Band 105/100 to 112/100 direct, Cauchy, quadratic, k, lag, total 23 65157 0 0 40467 105647
+Band 112/100 to 120/100 direct, Cauchy, quadratic, k, lag, total 25 312387 15 0 499607 812034
+Band 120/100 to 130/100 direct, Cauchy, quadratic, k, lag, total 43 224852 459 0 1966279 2191633
+Band 130/100 to 150/100 direct, Cauchy, quadratic, k, lag, total 136 29176 174 47 87224 116757
+Band 150/100 to 180/100 direct, Cauchy, quadratic, k, lag, total 152 3668 7 96 5260 9183
+Band 180/100 to 220/100 direct, Cauchy, quadratic, k, lag, total 221 977 0 107 652 1957
+Band 220/100 to 300/100 direct, Cauchy, quadratic, k, lag, total 539 788 0 129 144 1600

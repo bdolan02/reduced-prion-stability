@@ -2,15 +2,13 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Uniform rate bound.** For $R_0>1$, the [one-eighth theorem](EIGHTH.md) proves Lyapunov stability and convergence of every positive solution whenever $\delta/\mu\ge1/8$, including equality. It covers every $p\ge0$ and $\gamma>0$ with no further restriction on coupling or saturation. The [fraction](eighth.py) and [integer](eighth_integer.py) implementations verify the same continuous inequalities. This is a computer-assisted written proof. The [earlier two-sevenths theorem](SECANT.md) gives a shorter argument without interval subdivision.
+**Uniform rate bound.** For $R_0>1$, the [one-thirteenth theorem](THIRTEENTH.md) proves Lyapunov stability and convergence of every positive solution whenever $a=\delta/\mu\ge1/13$, including equality. It covers every $b=Q_\ast/V_\ast>0$, $p\ge0$, $\gamma>0$ and admissible saturation. A correction to the energy and bounds on the past give the new interval. See the [low-side proof](THIRTEENTH_LOW.md), [high-side calculation](THIRTEENTH_CHECKS.md) and [independent checks](thirteenth_replay/README.md). The four uniform bounds from $1/10$ through $1/13$ are computer-assisted written proofs without Lean verification.
 
-**A second uniform result.** The [one-tenth theorem](TENTH.md) proves the same conclusion if $\delta/\mu\ge1/10$ and $\gamma\ge1/10$, including equality, all $p\ge0$ and every admissible coupling and saturation. It strengthens the [earlier regions](REGIONS.md). Both a [fraction calculation](tenth.py) and a [separate integer implementation](tenth_integer.py) cover the two scalar comparisons and all 8,751 boxes. This is a computer-assisted written proof without Lean verification.
+**How the bound improved.** The [one-eighth theorem](EIGHTH.md) covers $a\ge1/8$ for all exponents. [TENTH](TENTH.md) covers $a\ge1/10$ under $\gamma\ge1/10$. The [ratio-20 theorem](RATIO_TWENTY.md) covers $a\ge1/10$ under $b\ge a/20$. The [uniform one-tenth theorem](UNIFORM_TENTH.md) removes the ratio restriction. The [one-eleventh theorem](ELEVENTH.md) treats the next interval $1/11\le a<1/10$ at every coupling. The [one-twelfth theorem](TWELFTH.md) adds $1/12\le a<1/11$. The [one-thirteenth theorem](THIRTEENTH.md) adds $1/13\le a<1/12$. The [two-sevenths theorem](SECANT.md) gives a shorter argument for $a\ge2/7$ without interval subdivision.
 
-**A coupling bound for every positive rate.** Let $a=\delta/\mu$ and $b=Q_\ast/V_\ast$. The [divided-difference theorem](DIVIDED.md) proves stability and attraction for $b\ge0.216216595502\max(1-\gamma,0)$, uniformly in $a>0$, $p$ and saturation. It also gives a sharper comparison depending on $a$. The proof is analytical. A [rational calculation](divided.py) encloses the decimal constant.
+**A coupling bound for every positive rate.** The [divided-difference theorem](DIVIDED.md) proves stability and attraction for $b\ge0.216216595502\max(1-\gamma,0)$, uniformly in $a>0$, $p$ and saturation. It also gives a sharper comparison depending on $a$. The proof is analytical. A [rational calculation](divided.py) encloses the decimal constant.
 
-**A bounded ratio at one tenth.** The [ratio-20 theorem](RATIO_TWENTY.md) proves stability and attraction for $a\ge1/10$ and $b\ge a/20$ for every $\gamma>0$, $p\ge0$ and admissible saturation. At $a=1/10$ this lowers the sufficient bound on $b$ from $1/100$ in the [ratio-ten theorem](TEN_RATIO.md) to $1/200$. The [primary checker](ratio_twenty.py) and [independent replay](ratio_twenty_replay.py) verify the continuous inequalities on different partitions. This is a computer-assisted written proof without Lean verification.
-
-**Where a counterexample could remain.** These bounds require $a<1/8$ and $b<0.216216595502\max(1-\gamma,0)$ for any counterexample. If $a\ge1/10$, both $\gamma<1/10$ and $b<a/20$ are also necessary. Set $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
+**Where a counterexample could remain.** Any counterexample must have $0<a<1/13$, $p+\gamma<1$, positive saturation and $b<0.216216595502(1-\gamma)$. Set $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
 
 **Lean results.** [ReducedModel.stability_envelope](PowerGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below.
 
@@ -124,10 +122,14 @@ This includes $a=\gamma=1/10$, $b=1/1000$, $\beta=1/2$, $p=0$, where both produc
 
 **Every positive coupling at one pair of equal rates.** For $a=\gamma=1/10$, $\beta=1/2$ and $p=0$, the [combined proof](BRIDGE.md) establishes stability and attraction for **every $b>0$**. It also proves the existence of a single neighborhood of these four parameters that works for all $b>0$. Its size is unknown. This is a computer-assisted written proof for the autonomous model. It has no Lean verification.
 
-The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1/8$, $h>0$ and $p+\gamma<1$.
+The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1/13$, $h>0$ and $p+\gamma<1$.
 
 | Argument | Range | Supporting files |
 | --- | --- | --- |
+| Cubic correction and two weighted integrals | $a\ge1/13$ at every coupling | [Proof](THIRTEENTH.md) · [low side](THIRTEENTH_LOW.md) · [high side](THIRTEENTH_CHECKS.md) · [replay](thirteenth_replay/README.md) |
+| Fraction of an exponential average in the recent past | $a\ge1/12$ for all coupling, saturation and exponents | [Proof](TWELFTH.md) · [low side](TWELFTH_LOW.md) · [checks](TWELFTH.md#4-finite-verification) · [replays](twelfth_replay/README.md) |
+| Bounds on the denominator and the recent past | $a\ge1/11$ for all coupling, saturation and exponents | [Proof](ELEVENTH.md) · [low side](ELEVENTH_LOW.md) · [checks](ELEVENTH.md#4-finite-verification) · [replays](eleventh_replay/README.md) |
+| Two bounds from the weight derivative and an unrestricted ratio | $a\ge1/10$ for all coupling, saturation and exponents | [Proof](UNIFORM_TENTH.md) · [primary](uniform_tenth.py) · [lower replay](uniform_tenth_lower_replay.py) · [upper replay](uniform_tenth_upper_replay.py) |
 | Divided difference in the filter variable | $b\ge0.216216595502\max(1-\gamma,0)$ at all positive rates | [Proof](DIVIDED.md) · [constant](divided.py) |
 | Derivative of the weight and a cubic log bound | $a\ge1/10$, $a/b\le20$ for every exponent and saturation | [Proof](RATIO_TWENTY.md) · [primary](ratio_twenty.py) · [replay](ratio_twenty_replay.py) |
 | Piecewise weight and a bound on the past | $a\ge1/10$, $a/b\le10$ for every exponent and saturation | [Proof](TEN_RATIO.md) · [integers](ten_ratio.py) · [fractions](ten_ratio_replay.py) |
@@ -194,6 +196,10 @@ These supplements are separate from the main note submitted in [Left to Solve bi
 
 ## Reproduce the calculations
 
+Run `python3 -I -B verify_thirteenth.py` to reproduce [the one-thirteenth checks](thirteenth_replay/README.md) and compare eight saved outputs. This includes the primary and separately implemented checks for this bound. The preceding proofs have their own commands below.
+
+The [one-twelfth checks](TWELFTH.md#4-finite-verification) and their [independent implementations](twelfth_replay/README.md) use Python 3 and Clang C++17. The [one-eleventh checks](ELEVENTH.md#4-finite-verification) and [replays](eleventh_replay/README.md) use the same tools. Each proof lists its commands and exact outputs. These calculations run separately from Lean.
+
 The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. In a Lean environment with Lake, run the following from this directory. The cache step downloads Mathlib build artifacts on a fresh machine.
 
 ```sh
@@ -218,6 +224,9 @@ python3 -I -B tenth.py
 python3 -I -B tenth_integer.py
 python3 -I -B ratio_twenty.py
 python3 -I -B ratio_twenty_replay.py
+python3 -I -B uniform_tenth.py
+python3 -I -B uniform_tenth_lower_replay.py
+python3 -I -B uniform_tenth_upper_replay.py
 python3 -I -B curved_lower.py
 python3 -I -B curved.py
 python3 -I -B curved_replay.py

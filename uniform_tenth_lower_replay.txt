@@ -1,0 +1,8 @@
+analytic 0 < t <= 1/256
+t_lo t_hi linear_exclusion power_exclusion strict leaves
+1/256 3/20 9 35 75 119
+3/20 2/5 3 67 3317 3387
+2/5 1/2 0 10 542 552
+1/2 1 1 3 50 54
+all 13 115 3984 4112
+interval area 1989/2560

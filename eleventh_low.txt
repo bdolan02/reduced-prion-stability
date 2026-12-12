@@ -1,0 +1,15 @@
+Lower profile history strict total
+0 0 73 73
+1 55 210 265
+2 30 91 121
+3 58 1445 1503
+4 0 27 27
+Lower total 1989
+Upper profile excluded direct phi psi total
+0 702 47 1785 170 2704
+1 531 28 3867 695 5121
+2 509 20 4900 3294 8723
+3 1106 57 15370 14441 30974
+4 156 58 5585 1952 7751
+Upper total 55273
+Tail t>=3 total 497
