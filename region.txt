@@ -1,0 +1,4 @@
+Kernel, transition and projection constants pass.
+Z 37/20 rate 0 decrease below 793/200
+Z 9/4 rate 3/100 decrease below 191/50
+Z 4 rate 7/50 decrease below 3867/1000
