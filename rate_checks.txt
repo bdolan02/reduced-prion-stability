@@ -1,0 +1,4 @@
+THIRD passed both power bounds, radical comparisons and three identities
+LARGE passed the excursion and logarithm bounds
+Joint costs at the endpoints: 2693/3000, 43/60
+SMALLER passed the entrance, two excursion and power bounds
