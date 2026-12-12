@@ -31,7 +31,9 @@ different region with $b\ge1/10$.
 The proof uses the two extrema of $y$ on the omega-limit set of a
 positive forward solution separately. Adding the resulting inequalities
 cancels their mixed term. This is a written proof with a separate
-[check of its polynomial identities](asymmetric.py).
+[check of its polynomial identities](asymmetric.py). A [second proof](FORWARD_BOUNDS.md)
+uses forward differential inequalities and handles a possible zero
+lower limit directly.
 
 ## Two extrema
 
