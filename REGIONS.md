@@ -9,7 +9,7 @@
 
 Both rows permit every $p\ge0$ and $b>0$. The [two-sevenths result](SECANT.md) separately permits all $\gamma>0$ and $0\le\beta<1$ if $a\ge2/7$.
 
-The proof extends [the joint theorem](CURVED.md). It uses the same normalized equations and compact positive omega-limit set. Take $a<1$, $p+\gamma<1$, $\beta>0$ by the earlier cases. We give the changes in full, including the estimates that allow a larger saturation range. This is a computer-assisted written proof.
+The [one-tenth theorem](TENTH.md) subsequently removed the restriction on $\beta$ in the first row. The proof below extends [the joint theorem](CURVED.md). It uses the same normalized equations and compact positive omega-limit set. Take $a<1$, $p+\gamma<1$, $\beta>0$ by the earlier cases. We give the changes in full, including the estimates that allow a larger saturation range. This is a computer-assisted written proof.
 
 ## 1. Retain more of the negative term
 

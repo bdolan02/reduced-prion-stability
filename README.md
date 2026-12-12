@@ -4,7 +4,7 @@ When does every positive solution of the autonomous moment equations converge to
 
 **Uniform analytical result.** The [two-sevenths theorem](SECANT.md) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ and $\delta/\mu\ge2/7$, including equality. It covers every $p\ge0$ and $\gamma>0$ with no further restrictions on coupling or saturation. The proof uses an integral weight below $V=V_\ast$ and a bound on the past values of the solution. This is a written proof with [exact arithmetic checks](secant.txt). Its Lean formalization and part of the range below $2/7$ remain open.
 
-**Two further uniform regions.** For $\delta/\mu\ge1/10$, [a stronger variable weight estimate](REGIONS.md) gives the same conclusion if $\gamma\ge1/10$ and $\beta\le7/10$, or if $\gamma\ge1/2$ at any admissible saturation. Both results include equality and every $p\ge0$, $b>0$. The proofs use a [rational lower bound](curved_lower.py), [integer enclosures](curved.py) and a [second calculation using fractions](curved_replay.py). They have no Lean verification.
+**A second uniform result.** The [one-tenth theorem](TENTH.md) proves the same conclusion if $\delta/\mu\ge1/10$ and $\gamma\ge1/10$, including equality, all $p\ge0$ and every admissible coupling and saturation. It strengthens the [earlier regions](REGIONS.md). Both a [fraction calculation](tenth.py) and a [separate integer implementation](tenth_integer.py) cover the two scalar comparisons and all 8,751 boxes. This is a computer-assisted written proof without Lean verification.
 
 **Where a counterexample could remain.** Set $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
 
@@ -126,6 +126,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | --- | --- | --- |
 | Small coupling uniformly in all exponents and saturation | $a\ge A>0$, $b\le A/\Lambda(A)$ for $A\le2/7$ | [Proof](SMALL_UNIFORM.md) · [checks](small_uniform.py) |
 | Frozen coordinates and the auxiliary saturation boundary | Uniform small $\gamma$ and both saturation endpoints for each positive rate floor | [Proof](COMPACT.md) · [bounds](EFFECTIVE.md) · [checks](compact.py) |
+| Sharper bound on the past and a variable coefficient | $a,\gamma\ge1/10$ for all coupling, saturation and powers | [Proof](TENTH.md) · [fractions](tenth.py) · [integers](tenth_integer.py) |
 | Extended saturation ranges | $a\ge1/10$ and either $\gamma\ge1/2$ or both $\gamma\ge1/10$ and $\beta\le7/10$ | [Proof](REGIONS.md) · [lower bound](curved_lower.py) · [upper bound](curved.py) |
 | Variable weight with a controlled derivative | $a,\gamma\ge1/10$ and $\beta\le1/2$ for all coupling and powers | [Proof](CURVED.md) · [integer check](curved.py) · [rational check](curved_replay.py) |
 | Integrated weight below $x=1$ | $a\ge2/7$ for all coupling, saturation and exponents | [Proof](SECANT.md) · [exact checks](secant.py) |
@@ -202,6 +203,8 @@ lake env lean Below.lean
 lake env lean Joint.lean
 python3 -I -B secant.py
 python3 -I -B capped.py
+python3 -I -B tenth.py
+python3 -I -B tenth_integer.py
 python3 -I -B curved_lower.py
 python3 -I -B curved.py
 python3 -I -B curved_replay.py

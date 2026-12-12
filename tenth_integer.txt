@@ -1,0 +1,9 @@
+one-dimensional intervals per test 4096
+t_lo t_hi direct endpoint interior leaves
+1/2 1 32 0 313 345
+1 2 97 54 5220 5371
+2 4 193 532 509 1234
+4 8 225 260 59 544
+8 16 239 275 12 526
+16 40 325 406 0 731
+total 1111 1527 6113 8751
