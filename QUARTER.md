@@ -8,7 +8,7 @@ $$
 a\ge\frac{b}{b+9/10}. \tag{1}
 $$
 
-This is a written proof with exact computer-assisted inequalities. All boundaries in (1) are included. At $b=1/10$ this reaches $a=1/10$. The [earlier theorem](FilterGlobal.lean) covers $p+\gamma\ge1$, $a\ge1$ and $\beta=0$. We give the comparison for $1/4\le\gamma\le1$, $0\le p<1$, $0<\beta\le1/2$ and $0<a<1$. The two scalar tests contain no variable exponents.
+[ReducedModel.stability_quarter](QuarterGlobal.lean) proves this result for positive forward solutions. The proof includes a [kernel check of all polynomial signs](PACKING.md). The separate continuation argument below is analytical. All boundaries in (1) are included. At $b=1/10$ this reaches $a=1/10$. The [earlier theorem](FilterGlobal.lean) covers $p+\gamma\ge1$, $a\ge1$ and $\beta=0$. We give the comparison for $1/4\le\gamma\le1$, $0\le p<1$, $0<\beta\le1/2$ and $0<a<1$. The two scalar tests contain no variable exponents.
 
 **Example.** Take $\mu=1$, $\delta=1/10$, $\lambda=1/5$, $\tau=2$ and $h=10$. The two equilibrium equations give $V_\ast=1$ and $Q_\ast=1/10$. Then $R_0=4$, $a=b=1/10$ and $\beta=1/2$. In particular the proof includes $p=0$ and $\gamma=1/4$. This example concerns the autonomous equations only.
 
@@ -134,6 +134,12 @@ $$
 bounds $x$ away from zero. The maximal positive solution therefore stays in a compact subset of the positive orthant and continues for all forward times.
 
 The positive minimum of $U$ on a sufficiently small sphere about the equilibrium prevents exit by trajectories starting sufficiently close to it. This proves Lyapunov stability. If a trajectory never entered some open neighborhood of the equilibrium, the continuous loss $Q$ would have a positive minimum on the complement of this neighborhood in the compact trap. That would contradict $U\ge0$. Entry into arbitrarily small neighborhoods together with stability proves convergence. The smooth inverse normalization and positive time scaling transfer both conclusions to the original autonomous equations. The [exact calculation](quarter.py) and its [recorded output](quarter.txt) establish the signs used in (2)–(4) as detailed in the [certificate](CHARTS.md).
+
+## Lean proof map
+
+The [definitions](QuarterDefs.lean) use the positive root and a scaled primitive of the kernel from [the equal-rate proof](EqualIntegral.lean). The substitution $u=s^{1/4}$ gives the correction in (5). Since the multiplier changes only at the base point of the integral, one can multiply the entire primitive by the multiplier at the endpoint. [QuarterDerivative.lean](QuarterDerivative.lean) proves differentiability there from the vanishing value and derivative of the primitive. [QuarterContinuous.lean](QuarterContinuous.lean) proves continuity of the loss and positivity of the energy.
+
+The [reference polynomial tests](QuarterSectors.lean) and the [drift inequality](QuarterDrift.lean) feed into the [strict loss comparison](QuarterSign.lean). [QuarterCompact.lean](QuarterCompact.lean) bounds $x+by$ by comparison and allows the closure to include $x=0$, where strict decrease still holds. [QuarterGlobal.lean](QuarterGlobal.lean) applies stability and attraction on compact sets and transfers the result to original variables. The [statement comparison](FORMAL.md) checks the precise positive-forward-solution convention.
 
 ## Scope and attribution
 

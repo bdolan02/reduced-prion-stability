@@ -32,6 +32,9 @@ BOX = (f"ReducedModel.boxCondition (P.delta / P.mu) "
        f"(1-1/(1+(P.omega * P.Mp)*ReducedModel.bridgeQ {PARAMS})) P.gamma")
 
 
+QUARTER = BOX.replace("boxCondition", "quarterCondition")
+
+
 def comparison(name, theorem, restriction):
     return f"""theorem {name}_statement : ∀ P : Params, P.Legal → 1 < R0 P →
     (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ {restriction}) → GloballyAsymptoticallyStable P := by
@@ -75,6 +78,7 @@ PROOF = "\n".join([
 #check family_statement
 #print axioms family_statement
 """,
+    comparison("quarter", "stability_quarter", f"{UNIFORM} ∨ {BOX} ∨ {QUARTER}"),
     "end Bio.prion_general_incidence_global_stability\n",
 ])
 
@@ -93,7 +97,7 @@ def main():
     stop = source.index("/-- **The statement.**", start)
     # The pinned declaration block has only non-nested documentation comments.
     definitions = re.sub(r"/--.*?-/\n", "", source[start:stop], flags=re.DOTALL)
-    output = "import BoxFamily\n\n" + definitions + PROOF
+    output = "import QuarterGlobal\n\n" + definitions + PROOF
     sys.stdout.buffer.write(output.encode("utf-8"))
 
 

@@ -85,4 +85,4 @@ For the middle row, split the test for $L_4$ once more at $s=1/2$. Map each boun
 
 For bounded radial coordinates $u$, the coefficients at $(m,0)$ and $(m,n)$ are positive. They ensure strict positivity at every $u>0$ including $u=1$. For intervals starting at a strictly positive radius the coefficients at $(0,0)$ and $(0,n)$ are also positive. They cover the left endpoint, and on an unbounded interval these two terms alone give strict positivity on the entire interval. In each case the two angular endpoints ensure positivity at every angle in between. This proves the alternative tests throughout the sector, with no restriction on how large $t,v$ can be.
 
-The calculations establish polynomial inequalities on the full stated domains. The connection to the original ODE is the [written Lyapunov argument](QUARTER.md). No Lean verification of this extension is claimed.
+The calculations establish polynomial inequalities on the full stated domains. The [Lyapunov argument](QUARTER.md) connects these signs to the original ODE. A separate [Lean calculation](PACKING.md) uses signed integer encodings and direct kernel reduction to verify the same inequalities.
