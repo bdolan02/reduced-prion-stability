@@ -13,7 +13,7 @@ $$
 $$
 and satisfy $p+\gamma<1$. Here $b_\ast=A/\Lambda(A)>0$ is explicit in [the uniform small-coupling result](SMALL_UNIFORM.md). The omega-limit sets in question lie in a common compact subset of the positive orthant. For $A\ge2/7$ the [two-sevenths theorem](SECANT.md) already covers everything.
 
-This is a written existence argument. It does not compute $e$ or $g$, establish a positive floor for $a$ in a possible counterexample, or settle the compact box. The proof combines two uniform extensions of the earlier [slow-coordinate argument](SLOW.md) with an energy at the auxiliary boundary $\beta=1$. That boundary is outside the original parameter domain.
+This is a written existence argument. The [quantitative supplement](EFFECTIVE.md) gives formulas for $e$ and $g$. The compact box and the limit of vanishing $a$ remain open. The proof combines two uniform extensions of the earlier [slow-coordinate argument](SLOW.md) with an energy at the auxiliary boundary $\beta=1$. That boundary is outside the original parameter domain.
 
 ## 1. Common upper bounds and a lower-bound test
 
@@ -132,4 +132,4 @@ For the limiting Jacobian $J$ take the positive definite matrix $\int_0^\infty\e
 
 Each counterexample would have an omega-limit set disjoint from that neighborhood. Take complete trajectories in these sets. Section 3 gives a common compact positive box, on which the vector fields converge uniformly and are uniformly bounded. Arzelà–Ascoli and passage to the limit in the integral equations on bounded time intervals give a complete limiting trajectory remaining outside the neighborhood. Its omega-limit set contradicts Section 4. This proves the existence of a common upper saturation interval. Taking $e$ smaller than both interval widths and $1/2$ proves the theorem.
 
-[Arithmetic checks](compact.py) and [their output](compact.txt) test the boundary cancellation and the cubic identity. The convergence and compactness arguments are written proofs without Lean verification. The constants used for the two endpoint intervals need not be effective, and the remaining compact box may still contain unresolved parameters.
+[Arithmetic checks](compact.py) and [their output](compact.txt) test the boundary cancellation and the cubic identity. The convergence and compactness arguments are written proofs without Lean verification. For arithmetic checks on the quantitative extension see [the companion script](effective.py).

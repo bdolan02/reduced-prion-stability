@@ -1,0 +1,3 @@
+5832 rational checks of (3) and the correction derivative
+3072 with a nonzero saturation correction
+3888 rational comparisons for the two square estimates
