@@ -1,0 +1,2 @@
+Exact constant checks passed
+9000 exact derivative substitutions including 360 logarithmic cases

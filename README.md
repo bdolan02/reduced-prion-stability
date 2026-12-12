@@ -2,6 +2,8 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
+**Uniform analytical result.** The [two-sevenths theorem](SECANT.md) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ and $\delta/\mu\ge2/7$, including equality. It covers every $p\ge0$ and $\gamma>0$ with no further restrictions on coupling or saturation. The proof uses an integral weight below $V=V_\ast$ and a bound on the past values of the solution. This is a written proof with [exact arithmetic checks](secant.txt). Its Lean formalization and part of the range below $2/7$ remain open.
+
 **Lean results.** Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. [ReducedModel.stability_envelope](PowerGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below.
 
 **An interval uniform in saturation and $p$.** Set $\sigma=\min(a,\gamma)$. The [two excursion estimates](POWER.md) give stability and attraction for
@@ -112,10 +114,11 @@ This includes $a=\gamma=1/10$, $b=1/1000$, $\beta=1/2$, $p=0$, where both produc
 
 **Every positive coupling at one pair of equal rates.** For $a=\gamma=1/10$, $\beta=1/2$ and $p=0$, the [combined proof](BRIDGE.md) establishes stability and attraction for **every $b>0$**. It also proves the existence of a single neighborhood of these four parameters that works for all $b>0$. Its size is unknown. This is a computer-assisted written proof for the autonomous model. It has no Lean verification.
 
-The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1$, $h>0$ and $p+\gamma<1$.
+The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<2/7$, $h>0$ and $p+\gamma<1$.
 
 | Argument | Range | Supporting files |
 | --- | --- | --- |
+| Integrated weight below $x=1$ | $a\ge2/7$ for all coupling, saturation and exponents | [Proof](SECANT.md) · [exact checks](secant.py) |
 | Relative entropy with an integral correction | $p>1$, every $\gamma>0$ | [Lean](Above.lean) · [polynomial and numerical checks](check.py) |
 | Strict Lyapunov function using a power inequality | $0\le p<1$, $\gamma\ge1-p$ | [Lean](Below.lean) |
 | Weighted entropy | Additional sufficient conditions in [Section 4](NOTE.md) | [Rational checks](weighted.py) |
@@ -187,6 +190,7 @@ lake env lean SlowExample.lean
 lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
+python3 -I -B secant.py
 python3 -I -B barrier.py
 python3 -I -B extension_checks.py
 python3 -I -B history.py
