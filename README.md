@@ -63,6 +63,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
+- [Unequal excursions above and below equilibrium](ASYMMETRIC.md) give a separate criterion for every $\gamma>0$ and $p\ge0$. It includes $0<a<1$, $0<b\le a^2/3$ and $0\le\beta\le b/(2a)$. Thus $a$ can be arbitrarily small if $b$ and $\beta$ shrink with it.
 - [A change of slope at small values](CLIP.md) removes the upper rate bound. It covers **all $\gamma>0$ and $p\ge0$** when $b\ge1/10$, $a\ge b/(b+9/10)$ and $\beta\le1/2$. The proof uses [184 polynomial subregions](clip.txt) for the two lowest ranges of $\gamma$.
 - [The earlier rate region](REGION.md) covers **all $\gamma>0$ and $p\ge0$** for $b\ge1/10$, $b/(b+9/10)\le a\le3b/2$ and $\beta\le1/2$. For example, at $b=1/2$ this allows $5/14\le a\le3/4$. The written proof combines [rational excursion bounds](region.py) with the root energies below and the fourth-root proof above.
 - [Root energies and a logarithmic bound](ROOTS.md) cover **all $\gamma>0$ and $p\ge0$** at $a=b=1/10$, $\beta\le1/2$. The proof controls small values of $y$ on complete trajectories and uses [integer polynomial tests](roots.py) on 197 rectangles. This is a written result.
