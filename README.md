@@ -52,7 +52,8 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 
 Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 
-- [A rate region for every positive exponent](REGION.md) covers **all $\gamma>0$ and $p\ge0$** for $b\ge1/10$, $b/(b+9/10)\le a\le3b/2$ and $\beta\le1/2$. For example, at $b=1/2$ this allows $5/14\le a\le3/4$. The written proof combines [rational excursion bounds](region.py) with the following two results.
+- [A change of slope at small values](CLIP.md) removes the upper rate bound. It covers **all $\gamma>0$ and $p\ge0$** when $b\ge1/10$, $a\ge b/(b+9/10)$ and $\beta\le1/2$. The proof uses [184 polynomial subregions](clip.txt) for the two lowest ranges of $\gamma$.
+- [The earlier rate region](REGION.md) covers **all $\gamma>0$ and $p\ge0$** for $b\ge1/10$, $b/(b+9/10)\le a\le3b/2$ and $\beta\le1/2$. For example, at $b=1/2$ this allows $5/14\le a\le3/4$. The written proof combines [rational excursion bounds](region.py) with the following two results.
 - [Root energies and a logarithmic bound](ROOTS.md) cover **all $\gamma>0$ and $p\ge0$** at $a=b=1/10$, $\beta\le1/2$. The proof controls small values of $y$ on complete trajectories and uses [integer polynomial tests](roots.py) on 197 rectangles. This is a written result.
 - [A fourth-root energy](QUARTER.md) covers $a\ge b/(b+9/10)$, $b\ge1/10$, $\beta\le1/2$ and $\gamma\ge1/4$ for every $p\ge0$. This includes **$a=b=1/10$ and $\beta=1/2$**, even at $p=0$ and $\gamma=1/4$. A comparison in the derivative reduces the range of real exponents to two [polynomial sign tests](CHARTS.md). The argument uses exact integer arithmetic and has no Lean verification here.
 - [A lower uniform threshold](GAIN.md) gives $a\ge\rho/(\rho+\gamma)$ for every $0<\gamma<1$, with $\rho=1-\gamma(1-\gamma)(1+\log(1/\gamma))/5$. For example, $a\ge73/93$ suffices at $\gamma=1/4$ for all coupling ratios and saturation strengths. Uniformity here concerns the sufficient condition, with no claim of a common speed of convergence.
@@ -101,6 +102,7 @@ python3 -I -B adaptive_joint.py
 python3 -I -B quarter.py
 python3 -I -B roots.py
 python3 -I -B region.py
+python3 -I -B clip.py
 python3 -I -B mixed.py
 python3 -I -B zweight/scalar.py
 python3 -I -B zweight/interval.py
