@@ -1,0 +1,25 @@
+Excursion and filter estimates pass.
+fifth
+low-low-1 degrees [(20, 16)] counts (3, 0, 2)
+low-low-2 degrees [(20, 10)] counts (1, 0, 0)
+low-high degrees [(20, 11)] counts (3, 0, 2)
+high-low degrees [(20, 10), (10, 5), (15, 10)] counts (10, 0, 4)
+high-high-1 degrees [(20, 11), (10, 5), (15, 6)] counts (2, 3, 3)
+high-high-2 degrees [(21, 12), (10, 5), (16, 7)] counts (5, 7, 9)
+Discriminant leaves, boundary leaves, maximum depth (24, 10, 9)
+tenth
+low-low-1 degrees [(40, 25), (20, 10), (21, 15), (10, 0)] counts (3, 1, 2)
+low-low-2 degrees [(40, 20), (20, 10), (21, 20), (10, 10)] counts (1, 0, 0)
+low-high degrees [(40, 21)] counts (3, 0, 2)
+high-low degrees [(40, 20), (20, 10), (30, 20)] counts (12, 0, 4)
+high-high-1 degrees [(40, 21), (20, 10), (30, 11)] counts (4, 7, 5)
+high-high-2 degrees [(41, 22), (20, 10), (31, 12)] counts (19, 35, 14)
+Discriminant leaves, boundary leaves, maximum depth (42, 43, 14)
+logarithmic
+low-low-1 degrees [(42, 31), (20, 10), (23, 21), (10, 0)] counts (7, 2, 8)
+low-low-2 degrees [(41, 21), (20, 10), (22, 21), (10, 10)] counts (1, 0, 0)
+low-high degrees [(40, 21)] counts (3, 0, 2)
+high-low degrees [(41, 21), (20, 10), (31, 21)] counts (11, 0, 4)
+high-high-1 degrees [(40, 21), (20, 10), (30, 11)] counts (4, 7, 5)
+high-high-2 degrees [(40, 21), (20, 10), (30, 11)] counts (16, 27, 13)
+Discriminant leaves, boundary leaves, maximum depth (42, 36, 13)
