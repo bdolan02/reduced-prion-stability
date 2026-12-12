@@ -8,9 +8,9 @@ When does every positive solution of the autonomous moment equations converge to
 
 **A coupling bound for every positive rate.** Let $a=\delta/\mu$ and $b=Q_\ast/V_\ast$. The [divided-difference theorem](DIVIDED.md) proves stability and attraction for $b\ge0.216216595502\max(1-\gamma,0)$, uniformly in $a>0$, $p$ and saturation. It also gives a sharper comparison depending on $a$. The proof is analytical. A [rational calculation](divided.py) encloses the decimal constant.
 
-**A bounded ratio at one tenth.** The [ratio theorem](TEN_RATIO.md) proves stability and attraction for $a\ge1/10$ and $b\ge a/10$ for every $\gamma>0$, $p\ge0$ and admissible saturation. At $a=1/10$ this includes $b=1/100$. The [integer checker](ten_ratio.py) and [independent rational implementation](ten_ratio_replay.py) verify the continuous inequalities on different partitions. Both new theorems are written results without Lean verification.
+**A bounded ratio at one tenth.** The [ratio-20 theorem](RATIO_TWENTY.md) proves stability and attraction for $a\ge1/10$ and $b\ge a/20$ for every $\gamma>0$, $p\ge0$ and admissible saturation. At $a=1/10$ this lowers the sufficient bound on $b$ from $1/100$ in the [ratio-ten theorem](TEN_RATIO.md) to $1/200$. The [primary checker](ratio_twenty.py) and [independent replay](ratio_twenty_replay.py) verify the continuous inequalities on different partitions. This is a computer-assisted written proof without Lean verification.
 
-**Where a counterexample could remain.** These bounds require $a<1/8$ and $b<0.216216595502\max(1-\gamma,0)$ for any counterexample. If $a\ge1/10$, both $\gamma<1/10$ and $b<a/10$ are also necessary. Set $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
+**Where a counterexample could remain.** These bounds require $a<1/8$ and $b<0.216216595502\max(1-\gamma,0)$ for any counterexample. If $a\ge1/10$, both $\gamma<1/10$ and $b<a/20$ are also necessary. Set $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. For every fixed $0<A<2/7$, the [compactness theorem](COMPACT.md) confines any counterexample with $a\ge A$ to a compact parameter box. It proves stability for all sufficiently small $\gamma$ and in intervals near both saturation endpoints, uniformly in coupling and $p$. The [explicit estimates](EFFECTIVE.md) give widths for all three intervals and positive upper and lower bounds on the normalized states in the remaining limit sets. They can be extremely conservative. The [small-coupling theorem](SMALL_UNIFORM.md) supplies an explicit, conservative lower cutoff on $b$ for that box, valid even when $\beta\to1$ and $\gamma\to0$ together. These are written proofs. The box itself and the limit $a\to0$ remain unresolved.
 
 **Lean results.** [ReducedModel.stability_envelope](PowerGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below.
 
@@ -129,6 +129,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | Argument | Range | Supporting files |
 | --- | --- | --- |
 | Divided difference in the filter variable | $b\ge0.216216595502\max(1-\gamma,0)$ at all positive rates | [Proof](DIVIDED.md) · [constant](divided.py) |
+| Derivative of the weight and a cubic log bound | $a\ge1/10$, $a/b\le20$ for every exponent and saturation | [Proof](RATIO_TWENTY.md) · [primary](ratio_twenty.py) · [replay](ratio_twenty_replay.py) |
 | Piecewise weight and a bound on the past | $a\ge1/10$, $a/b\le10$ for every exponent and saturation | [Proof](TEN_RATIO.md) · [integers](ten_ratio.py) · [fractions](ten_ratio_replay.py) |
 | Small coupling uniformly in all exponents and saturation | $a\ge A>0$, $b\le A/\Lambda(A)$ for $A\le2/7$ | [Proof](SMALL_UNIFORM.md) · [checks](small_uniform.py) |
 | Frozen coordinates and the auxiliary saturation boundary | Uniform small $\gamma$ and both saturation endpoints for each positive rate floor | [Proof](COMPACT.md) · [bounds](EFFECTIVE.md) · [checks](compact.py) |
@@ -215,6 +216,8 @@ python3 -I -B eighth.py
 python3 -I -B eighth_integer.py
 python3 -I -B tenth.py
 python3 -I -B tenth_integer.py
+python3 -I -B ratio_twenty.py
+python3 -I -B ratio_twenty_replay.py
 python3 -I -B curved_lower.py
 python3 -I -B curved.py
 python3 -I -B curved_replay.py

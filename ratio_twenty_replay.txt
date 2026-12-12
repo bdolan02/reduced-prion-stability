@@ -1,0 +1,6 @@
+Cutoffs, joins, weight maximum and tangent identity passed
+Lower area 1 counts [('history', 32), ('transport', 130)]
+Upper 0 1 volume 1 counts [('basic endpoint', 1), ('basic interior', 4230), ('direct', 80), ('empty', 325), ('tangent interior', 626)]
+Upper 1 5/4 volume 1/4 counts [('basic interior', 39052), ('direct', 26), ('empty', 212), ('tangent interior', 2050)]
+Upper 5/4 2 volume 3/4 counts [('basic interior', 11152), ('direct', 50), ('empty', 296), ('tangent interior', 39078)]
+Upper total 97178

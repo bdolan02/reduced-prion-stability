@@ -1,0 +1,5 @@
+Lower, H bound 177 outside 75 total 252 volume 1
+band 0 1 discard, direct, endpoint, interior, tangent 293 62 2 3374 1109 leaves 4840
+band 1 5/4 discard, direct, endpoint, interior, tangent 172 34 0 30775 2756 leaves 33737
+band 5/4 2 discard, direct, endpoint, interior, tangent 389 83 0 16006 57309 leaves 73787
+upper total 112364
