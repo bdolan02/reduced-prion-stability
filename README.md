@@ -202,6 +202,7 @@ lake env lean SlowExample.lean
 lake env lean Above.lean
 lake env lean Below.lean
 lake env lean Joint.lean
+lake env lean extras/SecantLog.lean
 python3 -I -B secant.py
 python3 -I -B capped.py
 python3 -I -B eighth.py
@@ -240,6 +241,8 @@ python3 -I -B mixed.py
 python3 -I -B zweight/scalar.py
 python3 -I -B zweight/interval.py
 ```
+
+The standalone [logarithmic comparison](extras/SecantLog.lean) verifies the final scalar implication in [SECANT, Section 5](SECANT.md#5-the-logarithmic-case). It is checked separately with the command above. It leaves the global argument in the written proof.
 
 The build reports the axiom dependencies of the main declarations. The checked declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 

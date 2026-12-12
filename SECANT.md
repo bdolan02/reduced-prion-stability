@@ -195,6 +195,19 @@ $$
 $$
 Both sides vanish at $h=0$. The derivative of the right side is $1/[(1-s_0+s_0h)(1-h)]\ge4s_0$ by $t(1-t)\le1/4$ at $t=s_0(1-h)$, with equality at most once. This proves strict decrease in the last case.
 
+### A shorter comparison checked in Lean
+
+The [standalone Lean file](extras/SecantLog.lean) gives another proof of the last scalar inequality, allowing equality in $K(X+x/C)\le4$. Put $t=x/C>0$, $r=\sqrt D$ and $\widehat R=R/m(y)$. For $0<D<1$ the strict inequality $\log u>2(u-1)/(u+1)$ at $u=1/r$ implies
+$$
+ (1-D)(-\log D)>4(1-r)^2 .
+$$
+Completing a square gives
+$$
+ (X+t)(1-r)^2-\left(X(1-D)-D X^2/t\right)
+ =\frac{(t(1-r)-Xr)^2}{t}\ge0 .
+$$
+Hence if $\widehat R\ge(1-D)(-\log D)/K$ and $K>0$, the last expression in (9) is strictly negative. The declaration `ReducedModel.Secant.logarithmic_sign` checks this implication. The symbol `R` there denotes the divided remainder $\widehat R$. Run `lake env lean extras/SecantLog.lean` from the repository root to see the type and axioms. The history estimate, the input bounds and the stability argument remain outside this file.
+
 ## 6. Conclusion and verification
 
 Take a minimum of $V$ on the omega-limit set. Its forward trajectory stays there, so local absolute continuity and the derivative inequalities force constant energy. An open time interval with $x\ne1$ would give strict decrease. Thus $x=1$ throughout, and (3) forces $R=0$ and $z=1$ throughout. The equation for $z^\gamma$ gives $y=1$. The limit set therefore contains the locally stable equilibrium, which implies convergence. The smooth inverse normalization in [the main note](NOTE.md) gives the stated conclusion in the original variables.
