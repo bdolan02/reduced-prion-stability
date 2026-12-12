@@ -21,9 +21,9 @@ For $a>1$, [two linear filters](FILTER.md) give a decreasing energy after finite
 
 The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<a_0$. The unrestricted problem remains open here.
 
-**Written results.** For $R_0>1$, the [research note](NOTE.md) proves global asymptotic stability whenever **either** $p+\gamma\ge1$ **or** $\delta\ge\mu$. The proof covers every positive initial state. It also gives explicit regions below both boundaries.
+**Additional written theorem.** The [two-weight proof](UNIFORM.md) establishes the same conclusion whenever $a\ge1/(1+\gamma)$, independently of $b$ and saturation. It includes equality. Combining the two proofs, it suffices that $a\ge\min\{a_0,1/(1+\gamma)\}$. For example, at $\gamma=1/4$ and $b=1/10$ the written argument reaches $4/5$ while the formal formula gives $61/72$. At $b=1$ the formal formula gives the smaller threshold. The uniform extension is a written mathematical result.
 
-In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge 2/(2+\gamma^3)$, and also at $a\ge23/25$ when $\gamma\ge1/4$. In the first bound the case $\gamma>1$ follows directly from the exponent condition. The part of parameter space with $0<a<1$, $0<\gamma<1-p$ and positive saturation is only partly covered.
+The [submitted research note](NOTE.md) contains the earlier sufficient conditions, including $a\ge2/(2+\gamma^3)$. [Pointwise limitations](LIMITATIONS.md) explain why adjusting two particular families of energies cannot remove all restrictions. The remaining mathematical question concerns part of $a<1$, $h>0$ and $p+\gamma<1$.
 
 | Argument | Range | Supporting files |
 | --- | --- | --- |
@@ -33,6 +33,7 @@ In particular, writing $a=\delta/\mu$, the result holds for all $p\ge0$ at $a\ge
 | Planar entropy and a linear filter | $p=1$ or zero saturation | [Section 5](NOTE.md#5-continuation-stability-and-the-planar-boundary-cases) |
 | Energy weighted by the reciprocal denominator | Remaining exponents at $a\ge1$ | [Section 6](NOTE.md) · [Lean theorem](FilterGlobal.lean) · [rational checks](reciprocal.py) |
 | Signed sum with a variable quadratic weight | $a_0\le a<1$ | [Guide](SIGNED.md) · [Lean theorem](SlowThreshold.lean) |
+| Two weights for the signed filter | $a\ge1/(1+\gamma)$ | [Written proof](UNIFORM.md) · [rational checks](uniform.py) |
 | Different weights on either side of the equilibrium | A rate interval below $a=1$ for each exponent | [Section 7](NOTE.md) · [rational checks](rescale.py) |
 
 [Nondecreasing denominators](DENOMINATORS.md) extends the first argument to an abstract family with plateaus, including a constant denominator. It is a separate written result.
@@ -77,6 +78,7 @@ python3 -I -B rescale.py
 python3 -I -B logbound.py
 python3 -I -B excursions.py
 python3 -I -B holder.py
+python3 -I -B uniform.py
 python3 -I -B mixed.py
 python3 -I -B zweight/scalar.py
 python3 -I -B zweight/interval.py
@@ -89,7 +91,7 @@ The build reports the axiom dependencies of the main declarations. The checked d
 - In [Joint.lean](Joint.lean), the three Reciprocal lemmas check the pairing in Section 6, the weighted square inequality and the final adverse case. Five Joint lemmas check the joint-filter identity and coefficient, the mixed-quadrant square bound, the frozen-coordinate identity and the quadratic correction estimate. Two LogFilter lemmas prove the scalar square comparisons and the polynomial estimate for the logarithmic bound. These are algebraic results under explicit hypotheses. Section 7 is a written proof.
 - [Stability.lean](Stability.lean) combines the original field, normalization, compactness, stability and convergence for $p+\gamma\ge1$, zero saturation or equal rates. [Band.lean](Band.lean) extends this to the interval above. The submitted [note](NOTE.md) describes an earlier stage of the verification. [FilterGlobal.lean](FilterGlobal.lean) adds all larger rate ratios. [SlowThreshold.lean](SlowThreshold.lean) gives the explicit sufficient condition above.
 
-The [mixed-term check](mixed.txt) and the [scalar](zweight/scalar.txt) and [interval](zweight/interval.txt) checks establish inequalities used in the two computer-assisted arguments. Their orbit and convergence arguments remain written.
+The [uniform threshold checks](uniform.txt) reproduce 3,888 rational cases and one positive derivative below the bound. The [mixed-term check](mixed.txt) and the [scalar](zweight/scalar.txt) and [interval](zweight/interval.txt) checks establish inequalities used in the two computer-assisted arguments. Their orbit and convergence arguments remain written.
 
 The Python checks use only the standard library. Run with assertions enabled. [Expected output for Section 2](check.txt) includes an exact polynomial identity with 22 monomials per side and 1,856 numerical derivative comparisons. [Expected output for Section 4](weighted.txt) covers 52,500 rational cases. [Filter checks](filters.txt) include 144 exact linearizations. The [limit-set calculations](limits.txt) combine two rational counterexamples with numerical sign tests. [Joint filter tests](joint.txt) cover the region constants, 729 sampled bounds and 2,187 substitutions. [Section 6 tests](reciprocal.txt) check 112,732 exact rational cases. [Section 7 tests](rescale.txt) cover 192 scalar comparisons and two obstructions. [Logarithmic bound checks](logbound.txt) reproduce the floor and endpoint constants. [Excursion checks](excursions.txt) verify rational bounds for the exponential and the scaling constants. [Hölder checks](holder.txt) cover all seven parameter rows. Finite checks help detect errors in the formulas. They do not establish global stability.
 

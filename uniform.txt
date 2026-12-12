@@ -1,0 +1,2 @@
+Exact rate identities and signs verified in 3888 cases.
+Verified a positive derivative below the uniform threshold.
