@@ -2,15 +2,30 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Lean results.** Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. [ReducedModel.stability_log](LogGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below.
+**Lean results.** Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. [ReducedModel.stability_power](PowerGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below.
 
-**An explicit interval above one.** For every allowed saturation strength and every $p\ge0$, the [logarithmic comparison](LOG_FACE.md) proves the conclusion when
+**An interval uniform in saturation and $p$.** Set $\sigma=\min(a,\gamma)$. The [two excursion estimates](POWER.md) give stability and attraction for
+
+$$
+ 1<R_0,\qquad (1-\sigma)R_0\le1 .
+$$
+
+For example, $a=\gamma=1/5$ permits every $1<R_0\le5/4$, including the upper endpoint. The formal theorem also proves a stronger product criterion at fixed parameters. In the remaining range $a<1$, $p+\gamma<1$ set
+
+$$
+ K_1=\frac{(1-a)b}{a^2}+\frac{\beta(1-p)}\gamma,\qquad
+ K_0=\frac{(1-a)b}{a^2}+\frac{\beta}{\sigma}.
+$$
+
+It suffices that $K_1 K_0\le1$. Lean verifies [two endpoint examples](POWER.md#formal-endpoint-examples) with $(K_1,K_0)=(9/10,10/9)$ and $(1,1)$. Both lie outside the previous formal alternatives.
+
+**The earlier logarithmic test.** For every allowed saturation strength and every $p\ge0$, the [logarithmic comparison](LOG_FACE.md) proves the conclusion when
 
 $$
  1<R_0\le 1+\min(a,\gamma).
 $$
 
-The stronger weighted test allows $(1-a)(R_0-1)\le a$ and $(1-p)(R_0-1)\le\gamma$. Both follow from a more general theorem that also covers the endpoint
+The stronger weighted test allows $(1-a)(R_0-1)\le a$ and $(1-p)(R_0-1)\le\gamma$. Both follow from a more general theorem that also covers equality in the final inequality below.
 
 $$
  a<1,\qquad \gamma\le1,\qquad
@@ -75,7 +90,7 @@ Here $1/2<a_0<1$. Both rate bounds include equality and cover **every $p\ge0$**.
 
 For $a>1$, [two linear filters](FILTER.md) give a decreasing energy after finite forward time. [Equal rates](Stability.lean) have a separate proof. Below equality, a [variable weight](SIGNED.md) on the squared sum deviation reduces the derivative estimate to two endpoint tests. [ReducedModel.stability_signed](SlowGlobal.lean) accepts explicit witnesses for those tests and also includes the earlier [two-sided interval](BAND.md).
 
-The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ outside the [eventual region](BOX.md), [fourth-root region](QUARTER.md), [formal quadratic comparison](SquareGlobal.lean), [filter criterion](WideGlobal.lean) and [logarithmic comparison](LOG_FACE.md). The unrestricted problem remains open here.
+The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ outside the [eventual region](BOX.md), [fourth-root region](QUARTER.md), [formal quadratic comparison](SquareGlobal.lean), [filter criterion](WideGlobal.lean), [logarithmic comparison](LOG_FACE.md) and [product criterion](POWER.md). The unrestricted problem remains open here.
 
 **Which bound helps?** At $\gamma=1/4$ and $b=1/10$, the [two-weight proof](UNIFORM.md) reaches $a=4/5$ while the quadratic estimate requires $a\ge61/72$. At $b=1$ the quadratic estimate gives the smaller threshold. Lean checks the union of both ranges.
 
@@ -91,6 +106,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | Signed sum with a variable quadratic weight | $a_0\le a<1$ | [Guide](SIGNED.md) · [Lean theorem](SlowThreshold.lean) |
 | Two weights for the signed filter | $a\ge1/(1+\gamma)$ | [Guide](UNIFORM.md) · [Lean](UniGlobal.lean) · [rational checks](uniform.py) |
 | Four forward bounds and the two-weight energy | [Additional condition](BOX.md), including $a\ge u$, $\gamma\ge1-u$, $\beta\le2u^2/3$ for $0<u\le1/2$ | [Lean](BoxGlobal.lean) · [family](BoxFamily.lean) |
+| Separate upward and downward bounds | $K_1K_0\le1$ in the remaining exponent range | [Guide](POWER.md) · [Lean](PowerGlobal.lean) |
 | Logarithmic comparison | $1<R_0\le1+\min(a,\gamma)$ and a stronger weighted criterion | [Guide](LOG_FACE.md) · [Lean](LogGlobal.lean) |
 | Comparison with the two filters | $\beta\le b(2-1/a)$ | [Guide](FILTERS.md) · [Lean](WideGlobal.lean) |
 | Quadratic comparison on forward trajectories | $0<a\le3/7$, $(1-a)(b+a\beta)/a^2+a\beta/b\le1$ | [Guide](SQUARE.md) · [Lean](SquareGlobal.lean) |
@@ -137,6 +153,7 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 ```sh
 lake exe cache get
 lake build
+lake env lean PowerGlobal.lean
 lake env lean LogGlobal.lean
 lake env lean WideGlobal.lean
 lake env lean SquareGlobal.lean

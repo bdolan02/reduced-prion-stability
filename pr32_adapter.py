@@ -44,6 +44,9 @@ WIDE = SQUARE.replace("squareCondition", "wideCondition")
 LOG = BOX.replace("boxCondition", "logCondition") + " P.p"
 
 
+POWER = LOG.replace("logCondition", "powerCondition")
+
+
 def comparison(name, theorem, restriction, *, include_basic=True, args="hc"):
     if include_basic:
         restriction = f"1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ {restriction}"
@@ -98,6 +101,10 @@ PROOF = "\n".join([
     comparison("log_weighted", "stability_log_weighted",
                "(1-P.delta/P.mu)*(R0 P-1) ≤ P.delta/P.mu ∧ (1-P.p)*(R0 P-1) ≤ P.gamma",
                include_basic=False, args="hc.1 hc.2"),
+    comparison("power", "stability_power",
+               f"{UNIFORM} ∨ {BOX} ∨ {QUARTER} ∨ {SQUARE} ∨ {WIDE} ∨ {LOG} ∨ {POWER}"),
+    comparison("power_threshold", "stability_power_threshold",
+               "(1-min (P.delta/P.mu) P.gamma)*R0 P ≤ 1", include_basic=False),
     "end Bio.prion_general_incidence_global_stability\n",
 ])
 
@@ -116,7 +123,7 @@ def main():
     stop = source.index("/-- **The statement.**", start)
     # The pinned declaration block has only non-nested documentation comments.
     definitions = re.sub(r"/--.*?-/\n", "", source[start:stop], flags=re.DOTALL)
-    output = "import LogGlobal\n\n" + definitions + PROOF
+    output = "import PowerGlobal\n\n" + definitions + PROOF
     sys.stdout.buffer.write(output.encode("utf-8"))
 
 

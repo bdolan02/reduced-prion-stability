@@ -24,7 +24,7 @@ structure LogRates (a b β γ p d : ℝ) : Prop where
   hd' : d = b/a
   hg' : γ ≤ 1
   hβp : 0 < β
-  hsmall : (1-a)*d/a+β*(1-p)/γ ≤ 1-β
+  hsmall : (1-a)*d/a+β*(1-p)/γ ≤ 1
 
 namespace LogRates
 open Real Filter Set Topology TailInward Wide
@@ -289,7 +289,7 @@ private lemma lag_on {P : ℝ → Prop} {k R : ℝ} {g : ℝ → ℝ}
     (sub_pos.mpr hi)
   exact fun t ht => sub_pos.mp (h t ht)
 
-private lemma lag_concave {y z : ℝ} (hy : 0 < y) (hz : 0 < z)
+lemma lag_concave {y z : ℝ} (hy : 0 < y) (hz : 0 < z)
     (hg : 0 < γ) (hg' : γ ≤ 1) :
     z*(y^γ/z^γ-1) ≤ γ*(y-z) := by
   have h := rpow_one_add_le_one_add_mul_self
@@ -619,7 +619,7 @@ private lemma high_gaps (o : Recip.Orbit a b β γ p x) (he : 0 < ε)
     rw [log_div h₁.ne' h₂.ne', log_rpow (hy t ht), log_rpow (hz t ht)] at hl
     linarith only [h₀, hl, mul_div_cancel₀ H w.hg.ne']
 
-private lemma high_drift {v : Triple} (hv : v ∈ orthant) (he : 0 < ε)
+lemma high_drift {v : Triple} (hv : v ∈ orthant) (he : 0 < ε)
     (hf : log (Equal.y γ v)-Recip.filt a b γ v+1-H/a ≤ ε)
     (hz : log (Equal.y γ v)-log v.2.2-H/γ ≤ ε) :
     Recip.D β p (Equal.y γ v) v.2.2 * (Recip.speed β γ p v-1) ≤
@@ -642,7 +642,7 @@ private lemma high_drift {v : Triple} (hv : v ∈ orthant) (he : 0 < ε)
     mul_le_mul_of_nonneg_left hf (mul_pos (sub_pos.mpr w.ha') w.hd).le,
     mul_le_mul_of_nonneg_left hr w.hβ, mul_nonneg (mul_pos w.ha w.hd).le he.le]
 
-theorem high (o : Recip.Orbit a b β γ p x)
+theorem high (hsum : (1-a)*d/a+β*(1-p)/γ ≤ 1-β) (o : Recip.Orbit a b β γ p x)
     (hM : limsup (fun t => Equal.y γ (x t)) atTop = 1+U)
     (hm : liminf (fun t => Equal.y γ (x t)) atTop = 1-V)
     (hu : 0 < U) (hv : 0 < V) : Real.log (1+U) ≤ V := by
@@ -656,7 +656,7 @@ theorem high (o : Recip.Orbit a b β γ p x)
   have hH : 0 < (d+β)*(V+e)/(1-β) :=
     div_pos (mul_pos hA (add_pos hv he)) (sub_pos.mpr w.hβ')
   have hs : ((1-a)*d/a+β*(1-p)/γ)*((d+β)*(V+e)/(1-β)) ≤ (d+β)*(V+e) := by
-    have hs' := mul_le_mul_of_nonneg_right w.hsmall hH.le
+    have hs' := mul_le_mul_of_nonneg_right hsum hH.le
     rwa [mul_div_cancel₀ _ (sub_pos.mpr w.hβ').ne'] at hs'
   have hgaps := w.high_gaps o he (w.high_speed o hm hv he)
   have htop := joint_upper o w.ha w.ha' w.hb w.hg
@@ -763,10 +763,10 @@ theorem low (hM : limsup (fun t => Equal.y γ (x t)) atTop = 1+U)
     (fun u hu => w.low_drift (o.pos u ((hs.le.trans ht.1).trans hu.1)) (hle u hu))
   rw [heq, log_one] at hh
   refine le_trans (exp_le_exp.mpr ?_) (exp_log (Equal.y_pos γ (o.pos T (hs.le.trans hT)).2)).le
-  linarith only [hh,mul_le_mul_of_nonneg_right (w.hsmall.trans (sub_le_self 1 w.hβ))
+  linarith only [hh,mul_le_mul_of_nonneg_right w.hsmall
     (add_pos hu he).le]
 
-theorem y_tends : Tendsto (fun t => Equal.y γ (x t)) atTop (𝓝 1) := by
+theorem y_tends (hsum : (1-a)*d/a+β*(1-p)/γ ≤ 1-β) : Tendsto (fun t => Equal.y γ (x t)) atTop (𝓝 1) := by
   let M := limsup (fun t => Equal.y γ (x t)) atTop
   let m := liminf (fun t => Equal.y γ (x t)) atTop
   have hm : m = 1-(1-m) := (sub_sub_cancel _ _).symm
@@ -775,15 +775,15 @@ theorem y_tends : Tendsto (fun t => Equal.y γ (x t)) atTop (𝓝 1) := by
     by_contra! h
     have hu := sub_pos.mpr h
     have hv : 0 < 1-m := sub_pos.mpr (lt_of_not_ge (w.oneSideHigh o hM hu))
-    have hh := w.high o hM hm hu hv
+    have hh := w.high hsum o hM hm hu hv
     have hl : exp (-(M-1)) ≤ m := w.low o hM hu
     linarith only [hh,hl,strict_log_face hu]
   have hinf : 1 ≤ m := le_of_not_gt (fun h => w.oneSideLow o hm (sub_pos.mpr h) hsup)
   exact tendsto_of_le_liminf_of_limsup_le hinf hsup (bounded_y o w.ha w.ha' w.hb) (lower_bounded_y o)
 
 omit o in
-theorem attracts : Attracts (Recip.Orbit a b β γ p) unitState :=
-  w.attracts_of_y (fun _ o => w.y_tends o)
+theorem attracts (hsum : (1-a)*d/a+β*(1-p)/γ ≤ 1-β) : Attracts (Recip.Orbit a b β γ p) unitState :=
+  w.attracts_of_y (fun _ o => w.y_tends o hsum)
 
 #print axioms low
 #print axioms y_tends
@@ -838,23 +838,23 @@ lemma start_lag (hv : 0 < V) (hv' : V < 1) :
   intro v h
   exact ⟨hstart v (lt_min_iff.mp h).1, hlag (lt_min_iff.mp h).2⟩
 
-lemma tube_spare (hv : 0 < V) (hV : V < β) :
+lemma tube_spare (hv : 0 < V) (hV : V < β) (hscale : 2*V < 1-((1-a)*d/a+β*(1-p)/γ)) :
     (1-a)*d*((1+V)*localCap d β V/a)+β*((1-p)*((1+V)*localCap d β V/γ)) < (d+β)*V := by
   have hv' := hV.trans w.hβ'
   have hQ := w.cap_pos hv hv'
   have hs : (1+V)*((1-a)*d/a+β*(1-p)/γ) < 1-β*V := by
-    linarith only [hV,mul_le_mul_of_nonneg_left w.hsmall (add_pos one_pos hv).le]
+    linarith only [hscale,mul_le_mul_of_nonneg_left w.hsmall hv.le,mul_lt_mul_of_pos_right w.hβ' hv]
   calc
     _ = ((1+V)*((1-a)*d/a+β*(1-p)/γ))*localCap d β V := by ring
     _ < (1-β*V)*localCap d β V := mul_lt_mul_of_pos_right hs hQ
     _ = (d+β)*V := mul_div_cancel₀ _ (H_den w.hβ w.hβ' hv'.le).ne'
 
-lemma tube_drift (hv : 0 < V) (hV : V < β) {v : Triple} (hx : v ∈ orthant)
+lemma tube_drift (hv : 0 < V) (hV : V < β) (hscale : 2*V < 1-((1-a)*d/a+β*(1-p)/γ)) {v : Triple} (hx : v ∈ orthant)
     (hf : |Recip.filt a b γ v-Equal.y γ v| < (1+V)*localCap d β V/a)
     (hr : |Recip.r p (Equal.y γ v) v.2.2-Equal.y γ v| ≤ (1-p)*((1+V)*localCap d β V/γ)) :
     (Equal.y γ v = 1-V → 0 < Equal.y γ v * (Recip.speed β γ p v-1)) ∧
     (Equal.y γ v = 1+V → Equal.y γ v * (Recip.speed β γ p v-1) < 0) := by
-  have hsp := w.tube_spare hv hV
+  have hsp := w.tube_spare hv hV hscale
   have hD := (sub_pos.mpr w.hβ').trans_le (w.denom hx)
   have hy := Equal.y_pos γ hx.2
   have hk := mul_pos (sub_pos.mpr w.ha') w.hd
@@ -874,7 +874,7 @@ lemma tube_drift (hv : 0 < V) (hV : V < β) {v : Triple} (hx : v ∈ orthant)
       mul_le_mul_of_nonneg_left (abs_lt.mp hf).1.le hk.le,
       mul_le_mul_of_nonneg_left (abs_le.mp hr).1 w.hβ]
 
-theorem stay (o : Recip.Orbit a b β γ p x) (hv : 0 < V) (hV : V < β)
+theorem stay (o : Recip.Orbit a b β γ p x) (hv : 0 < V) (hV : V < β) (hscale : 2*V < 1-((1-a)*d/a+β*(1-p)/γ))
     (hi : Wide.InBand a b γ V (x 0))
     (hf : |Recip.filt a b γ (x 0)-Equal.y γ (x 0)| < (1+V)*localCap d β V/a)
     (hz : (x 0).2.2-Equal.y γ (x 0) < (1+V)*localCap d β V/γ)
@@ -899,18 +899,20 @@ theorem stay (o : Recip.Orbit a b β γ p x) (hv : 0 < V) (hV : V < β)
         (habs _ (Ioo_subset_Icc_self hfs)) (habs _ (Ioo_subset_Icc_self hzs))
     obtain ⟨hf', hr⟩ := weighted_lag_on o w.ha w.ha' w.hb w.hg w.hg' w.hp w.hp'
       (add_pos one_pos hv) (w.cap_pos hv hv') hM hcap hf hz hl t he
-    exact w.tube_drift hv hV (o.pos t ht.le) hf' hr
+    exact w.tube_drift hv hV hscale (o.pos t ht.le) hf' hr
   intro t ht
   have he : t ∈ Icc 0 t := ⟨ht, le_rfl⟩
   have hy : ∀ s ∈ Icc 0 t, Equal.y γ (x s) ∈ Icc (1-V) (1+V) :=
     fun s hs => Ioo_subset_Icc_self (h s hs.1)
   exact ⟨h t ht, w.two_filters o hv' hi hy t he⟩
 
-theorem stable : Stable (Recip.Orbit a b β γ p) unitState := by
+theorem stable (hstrict : (1-a)*d/a+β*(1-p)/γ < 1) : Stable (Recip.Orbit a b β γ p) unitState := by
   intro ε hε
   obtain ⟨δ, hδ, close⟩ := w.recover_close hε
-  obtain ⟨V, hv, hsmall⟩ := exists_between (lt_min w.hβp hδ)
-  obtain ⟨hβV, hV⟩ := lt_min_iff.mp hsmall
+  obtain ⟨V,hv,hsmall⟩ := exists_between (lt_min (lt_min w.hβp hδ)
+    (half_pos (sub_pos.mpr hstrict)))
+  obtain ⟨hβV,hV⟩ := lt_min_iff.mp (lt_min_iff.mp hsmall).1
+  have hscale := (lt_min_iff.mp hsmall).2
   obtain ⟨r, hr, hstart⟩ := w.start_lag hv (hβV.trans w.hβ')
   refine ⟨r, hr, ?_⟩
   intro x o hi t ht
@@ -918,7 +920,7 @@ theorem stable : Stable (Recip.Orbit a b β γ p) unitState := by
     rw [Real.dist_eq, abs_lt]
     constructor <;> linarith only [hs.1, hs.2, hV]
   obtain ⟨h0, hf0, hz0, hl0⟩ := hstart _ hi
-  obtain ⟨hy, hf, hz⟩ := w.stay o hv hβV h0 hf0 hz0 hl0 t ht
+  obtain ⟨hy, hf, hz⟩ := w.stay o hv hβV (by linarith only [hscale]) h0 hf0 hz0 hl0 t ht
   exact close (x t) (o.pos t ht) (hbnd _ hy) (hbnd _ hf) (hbnd _ hz)
 
 #print axioms start_lag
@@ -962,7 +964,8 @@ theorem global_log (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
   have ha := div_pos hδ hμ
   have hb := div_pos hq hv
   have w : Asymmetric.LogRates (δ/μ) (z/v) (1-1/(1+h*z)) γ p ((z/v)/(δ/μ)) :=
-    ⟨ha,hbound.1,hb,hβ,hβ',hγ,hp,hp₁,div_pos hb ha,rfl,hbound.2.1,hβp,hbound.2.2⟩
+    ⟨ha,hbound.1,hb,hβ,hβ',hγ,hp,hp₁,div_pos hb ha,rfl,hbound.2.1,hβp,
+      hbound.2.2.trans (sub_le_self 1 hβ)⟩
   have hu : recover v z unitState = (v,1,z) := by simp [recover,unitState]
   have hn : normalize v z (v,1,z) = unitState := by
     simp [normalize,unitState,show v ≠ 0 from hv.ne',hz.ne']
@@ -970,7 +973,7 @@ theorem global_log (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
   · intro ε hε
     obtain ⟨η,hη,hrec⟩ := Metric.continuousAt_iff.mp
       ((recover_cont v z).continuousAt (x := unitState)) ε hε
-    obtain ⟨d,hd,hstable⟩ := w.stable η hη
+    obtain ⟨d,hd,hstable⟩ := w.stable (lt_of_le_of_lt hbound.2.2 (sub_lt_self _ hβp)) η hη
     obtain ⟨d',hd',hnorm⟩ := Metric.continuousAt_iff.mp
       ((normalize_cont v z).continuousAt (x := (v,1,z))) d hd
     refine ⟨d',hd',?_⟩
@@ -986,7 +989,7 @@ theorem global_log (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
     simpa only [hu, recover_scaled hμ hv' hz] using hrec h₁
   · intro x hx
     have ht : Tendsto (fun t : ℝ => μ*t) atTop atTop := tendsto_id.const_mul_atTop hμ
-    have h₁ := (w.attracts _ (Recip.scaled_orbit hx hγ hμ hv hq hh he₁ he₂)).comp ht
+    have h₁ := (w.attracts hbound.2.2 _ (Recip.scaled_orbit hx hγ hμ hv hq hh he₁ he₂)).comp ht
     have h₂ := (recover_cont v z).continuousAt.tendsto.comp h₁
     have hv' : 0 < v := hv
     change Tendsto x atTop (𝓝 (v,1,z))
