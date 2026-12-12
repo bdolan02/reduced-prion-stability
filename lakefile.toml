@@ -1,5 +1,5 @@
 name = "reduced_prion_stability"
-defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit", "FilterDefs", "FilterState", "FilterBudget", "FilterCross", "FilterPositive", "FilterOrbit", "FilterEntry", "FilterTrap", "FilterFlow", "FilterContinuous", "FilterSign", "FilterDerivative", "FilterCompact", "FilterGlobal", "SlowDefs", "SlowBudget", "SlowTrap", "SlowSlope", "SlowDerivative", "SlowSign", "SlowContinuous", "SlowCompact", "SlowGlobal", "SlowExample", "SlowThreshold", "UniJ", "UniDefs", "UniBudget", "UniSign", "UniContinuous", "UniDerivative", "UniCompact", "UniGlobal", "SlowLimit"]
+defaultTargets = ["Above", "Below", "Joint", "Attraction", "LowPower", "Bridge", "Forward", "HighDefs", "HighContinuous", "HighSign", "HighBounds", "HighBridge", "Global", "EqualIntegral", "EqualDefs", "EqualBounds", "EqualSign", "EqualRates", "Stability", "BandPower", "BandBudget", "Band", "BandExample", "BandLimit", "FilterDefs", "FilterState", "FilterBudget", "FilterCross", "FilterPositive", "FilterOrbit", "FilterEntry", "FilterTrap", "FilterFlow", "FilterContinuous", "FilterSign", "FilterDerivative", "FilterCompact", "FilterGlobal", "SlowDefs", "SlowBudget", "SlowTrap", "SlowSlope", "SlowDerivative", "SlowSign", "SlowContinuous", "SlowCompact", "SlowGlobal", "SlowExample", "SlowThreshold", "UniJ", "UniDefs", "UniBudget", "UniSign", "UniContinuous", "UniDerivative", "UniCompact", "UniGlobal", "SlowLimit", "BoxBudget", "BoxRatio", "BoxEntry", "BoxCompact", "BoxGlobal", "BoxFamily"]
 
 [[require]]
 name = "mathlib"
@@ -179,3 +179,21 @@ name = "UniGlobal"
 
 [[lean_lib]]
 name = "SlowLimit"
+
+[[lean_lib]]
+name = "BoxBudget"
+
+[[lean_lib]]
+name = "BoxRatio"
+
+[[lean_lib]]
+name = "BoxEntry"
+
+[[lean_lib]]
+name = "BoxCompact"
+
+[[lean_lib]]
+name = "BoxGlobal"
+
+[[lean_lib]]
+name = "BoxFamily"

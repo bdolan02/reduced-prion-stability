@@ -2,11 +2,20 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Lean theorem.** [ReducedModel.stability_uniform](UniGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
+**Lean results.** Write $a=\delta/\mu$ and $b=Q_\ast/V_\ast$. [ReducedModel.stability_box](BoxGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ whenever
 
 $$
 p+\gamma\ge1 \quad\text{or}\quad \omega M_p=0 \quad\text{or}\quad a\ge\min\left\{\frac1{1+\gamma},a_0\right\}.
 $$
+
+The theorem also covers an [additional region](BOX.md) by bounding the denominator after a finite time. In particular [ReducedModel.stability_family](BoxFamily.lean) permits **any** $0<u\le1/2$ provided
+
+$$
+ a\ge u,\qquad \gamma\ge 1-u,\qquad
+ \beta=\frac{\omega M_p Q_\ast}{1+\omega M_p Q_\ast}\le\frac{2u^2}3.
+$$
+
+For example, $a\ge1/4$, $\gamma\ge3/4$ and $\beta\le1/24$ suffice for all $p\ge0$ and $b>0$. These bounds on $\gamma$ and $\beta$ matter when taking $u$ small.
 
 The [first threshold](UNIFORM.md) is independent of coupling and saturation. The [second threshold](SIGNED.md) uses $b=Q_*/V_*$ and $\gamma$. Set
 
@@ -19,7 +28,7 @@ Here $1/2<a_0<1$. Both rate bounds include equality and cover **every $p\ge0$**.
 
 For $a>1$, [two linear filters](FILTER.md) give a decreasing energy after finite forward time. [Equal rates](Stability.lean) have a separate proof. Below equality, a [variable weight](SIGNED.md) on the squared sum deviation reduces the derivative estimate to two endpoint tests. [ReducedModel.stability_signed](SlowGlobal.lean) accepts explicit witnesses for those tests and also includes the earlier [two-sided interval](BAND.md).
 
-The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$. The unrestricted problem remains open here.
+The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ outside the [additional region](BOX.md). The unrestricted problem remains open here.
 
 **Which bound helps?** At $\gamma=1/4$ and $b=1/10$, the [two-weight proof](UNIFORM.md) reaches $a=4/5$ while the quadratic estimate requires $a\ge61/72$. At $b=1$ the quadratic estimate gives the smaller threshold. Lean checks the union of both ranges.
 
@@ -34,6 +43,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | Energy weighted by the reciprocal denominator | Remaining exponents at $a\ge1$ | [Section 6](NOTE.md) · [Lean theorem](FilterGlobal.lean) · [rational checks](reciprocal.py) |
 | Signed sum with a variable quadratic weight | $a_0\le a<1$ | [Guide](SIGNED.md) · [Lean theorem](SlowThreshold.lean) |
 | Two weights for the signed filter | $a\ge1/(1+\gamma)$ | [Guide](UNIFORM.md) · [Lean](UniGlobal.lean) · [rational checks](uniform.py) |
+| Four forward bounds and the two-weight energy | [Additional condition](BOX.md), including $a\ge u$, $\gamma\ge1-u$, $\beta\le2u^2/3$ for $0<u\le1/2$ | [Lean](BoxGlobal.lean) · [family](BoxFamily.lean) |
 | Different weights on either side of the equilibrium | A rate interval below $a=1$ for each exponent | [Section 7](NOTE.md) · [rational checks](rescale.py) |
 
 [Nondecreasing denominators](DENOMINATORS.md) extends the first argument to an abstract family with plateaus, including a constant denominator. It is a separate written result.

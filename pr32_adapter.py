@@ -27,6 +27,11 @@ THRESHOLD = f"{CUTOFF} ≤ P.delta / P.mu"
 UNIFORM = f"min (1/(1+P.gamma)) ({CUTOFF}) ≤ P.delta / P.mu"
 
 
+BOX = (f"ReducedModel.boxCondition (P.delta / P.mu) "
+       f"(ReducedModel.bridgeQ {PARAMS} / ReducedModel.bridgeV {PARAMS}) "
+       f"(1-1/(1+(P.omega * P.Mp)*ReducedModel.bridgeQ {PARAMS})) P.gamma")
+
+
 def comparison(name, theorem, restriction):
     return f"""theorem {name}_statement : ∀ P : Params, P.Legal → 1 < R0 P →
     (1 ≤ P.p + P.gamma ∨ P.omega * P.Mp = 0 ∨ {restriction}) → GloballyAsymptoticallyStable P := by
@@ -52,6 +57,24 @@ PROOF = "\n".join([
     comparison("signed", "stability_signed", f"P.mu ≤ P.delta ∨ {BAND} ∨ {SIGNED}"),
     comparison("threshold", "stability_threshold", THRESHOLD),
     comparison("uniform", "stability_uniform", UNIFORM),
+    comparison("box", "stability_box", f"{UNIFORM} ∨ {BOX}"),
+    f"""theorem family_statement : ∀ P : Params, P.Legal → 1 < R0 P →
+    ∀ u : ℝ, 0 < u → u ≤ 1/2 → u ≤ P.delta / P.mu → 1-u ≤ P.gamma →
+      1-1/(1+(P.omega * P.Mp)*ReducedModel.bridgeQ {PARAMS}) ≤ 2*u^2/3 →
+      GloballyAsymptoticallyStable P := by
+  intro P hlegal hr u hu hu' ha hg hb
+  obtain ⟨hγ, hl, hδ, hτ, hω, hμ, hM, hp⟩ := hlegal
+  have he : endemic P =
+      ReducedModel.center P.lambda P.delta P.mu P.tau (P.omega * P.Mp) := by
+    unfold endemic Vinf Qinf R0 ReducedModel.center ReducedModel.bridgeV ReducedModel.bridgeQ
+    rw [mul_assoc P.lambda P.omega P.Mp, mul_assoc P.delta P.omega P.Mp]
+  have result := ReducedModel.stability_family hl hδ hμ hτ (mul_nonneg hω hM) hγ hp hr hu hu' ha hg hb
+  rw [← he] at result
+  exact result
+
+#check family_statement
+#print axioms family_statement
+""",
     "end Bio.prion_general_incidence_global_stability\n",
 ])
 
@@ -70,7 +93,7 @@ def main():
     stop = source.index("/-- **The statement.**", start)
     # The pinned declaration block has only non-nested documentation comments.
     definitions = re.sub(r"/--.*?-/\n", "", source[start:stop], flags=re.DOTALL)
-    output = "import UniGlobal\n\n" + definitions + PROOF
+    output = "import BoxFamily\n\n" + definitions + PROOF
     sys.stdout.buffer.write(output.encode("utf-8"))
 
 
