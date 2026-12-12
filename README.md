@@ -2,7 +2,17 @@
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
-**Lean results.** Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. [ReducedModel.stability_square](SquareGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the earlier alternatives below or the new [quadratic comparison](SQUARE.md)
+**Lean results.** Write $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. [ReducedModel.stability_wide](WideGlobal.lean) proves Lyapunov stability and convergence of every positive forward solution for $R_0>1$ under any of the alternatives below. Two are independent of $p\ge0$ and $\gamma>0$.
+
+The [filter criterion](FILTERS.md) in the form of `stability_by_ratio` is
+
+$$
+ \beta\le b(2-1/a).
+$$
+
+Equality suffices. For example, $a=3/5$, $b=1$, $\beta=1/3$, $\gamma=1/100$ and $p=0$ satisfy this test and fall outside the earlier formal alternatives.
+
+[ReducedModel.stability_square](SquareGlobal.lean) gives a complementary [quadratic comparison](SQUARE.md)
 
 $$
  0<a\le3/7,\qquad
@@ -48,7 +58,7 @@ Here $1/2<a_0<1$. Both rate bounds include equality and cover **every $p\ge0$**.
 
 For $a>1$, [two linear filters](FILTER.md) give a decreasing energy after finite forward time. [Equal rates](Stability.lean) have a separate proof. Below equality, a [variable weight](SIGNED.md) on the squared sum deviation reduces the derivative estimate to two endpoint tests. [ReducedModel.stability_signed](SlowGlobal.lean) accepts explicit witnesses for those tests and also includes the earlier [two-sided interval](BAND.md).
 
-The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ outside the [eventual region](BOX.md), [fourth-root region](QUARTER.md) and [formal quadratic comparison](SquareGlobal.lean). The unrestricted problem remains open here.
+The [proof guide](FORMAL.md) explains the argument, the scope of the quantifiers and a checked comparison with the exact definitions of [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32). This is a partial result for the original autonomous equations. The remaining formal gap is confined to $h=\omega M_p>0$, $p+\gamma<1$ and $a<\min\{1/(1+\gamma),a_0\}$ outside the [eventual region](BOX.md), [fourth-root region](QUARTER.md), [formal quadratic comparison](SquareGlobal.lean) and [filter criterion](WideGlobal.lean). The unrestricted problem remains open here.
 
 **Which bound helps?** At $\gamma=1/4$ and $b=1/10$, the [two-weight proof](UNIFORM.md) reaches $a=4/5$ while the quadratic estimate requires $a\ge61/72$. At $b=1$ the quadratic estimate gives the smaller threshold. Lean checks the union of both ranges.
 
@@ -64,6 +74,7 @@ The [submitted research note](NOTE.md) contains the earlier sufficient condition
 | Signed sum with a variable quadratic weight | $a_0\le a<1$ | [Guide](SIGNED.md) · [Lean theorem](SlowThreshold.lean) |
 | Two weights for the signed filter | $a\ge1/(1+\gamma)$ | [Guide](UNIFORM.md) · [Lean](UniGlobal.lean) · [rational checks](uniform.py) |
 | Four forward bounds and the two-weight energy | [Additional condition](BOX.md), including $a\ge u$, $\gamma\ge1-u$, $\beta\le2u^2/3$ for $0<u\le1/2$ | [Lean](BoxGlobal.lean) · [family](BoxFamily.lean) |
+| Comparison with the two filters | $\beta\le b(2-1/a)$ | [Guide](FILTERS.md) · [Lean](WideGlobal.lean) |
 | Quadratic comparison on forward trajectories | $0<a\le3/7$, $(1-a)(b+a\beta)/a^2+a\beta/b\le1$ | [Guide](SQUARE.md) · [Lean](SquareGlobal.lean) |
 | Fourth-root energy | $b\ge1/10$, $a\ge b/(b+9/10)$, $\beta\le1/2$, $\gamma\ge1/4$ | [Guide](QUARTER.md) · [Lean](QuarterGlobal.lean) · [kernel check](PACKING.md) |
 | Different weights on either side of the equilibrium | A rate interval below $a=1$ for each exponent | [Section 7](NOTE.md) · [rational checks](rescale.py) |
@@ -96,7 +107,7 @@ Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 - [Slow-coordinate proof](SLOW.md) gives a positive threshold for $\gamma$ at each fixed $a,b,\alpha$, uniform in $0\le p\le1$.
 - [Small-coupling proof](COUPLING.md) gives a positive threshold for $b$ at fixed $a,\alpha$ when $\gamma$ stays above a fixed positive lower bound. These two existence results do not assert a common threshold as $b$ and $\gamma$ tend to zero together.
 - [Two obstructions](OBSTRUCTIONS.md) explain why two simpler inequalities fail. One uses a prescribed input, and the other tests a single state. Neither is a periodic solution of the autonomous system.
-- [Global stability near the threshold](FILTERS.md) covers every fixed $a,p,\gamma$ in the remaining region when $R_0$ is sufficiently close to 1 from above. A second criterion in the same note works far from threshold for some parameters.
+- [Global stability near the threshold](FILTERS.md) covers every fixed $a,p,\gamma$ in the remaining region when $R_0$ is sufficiently close to 1 from above. The complementary criterion (I) now also has a [forward proof in Lean](WideGlobal.lean).
 - [Two further sufficient conditions](LIMITS.md) use bounds on the limit set. The note includes exact examples showing why dropping both restrictions from the original argument without changing the proof cannot work.
 
 These supplements are separate from the main note submitted in [Left to Solve biology PR 245](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/245). They are written mathematical arguments. The pull request is a contribution for human review.
@@ -108,6 +119,7 @@ The manifest pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86a
 ```sh
 lake exe cache get
 lake build
+lake env lean WideGlobal.lean
 lake env lean SquareGlobal.lean
 lake env lean UniGlobal.lean
 lake env lean SlowLimit.lean

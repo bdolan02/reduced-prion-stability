@@ -1,6 +1,6 @@
 # Global stability near the threshold
 
-This supplement to [the main note](NOTE.md) concerns positive saturation, $0\le p<1$ and $0<\gamma\le1$. It reaches arbitrarily small positive $\gamma$ at any fixed $p$ in this range. These are analytical results, with finite algebraic checks and no Lean claim.
+This supplement to [the main note](NOTE.md) concerns positive saturation, $0\le p<1$ and $0<\gamma\le1$. It reaches arbitrarily small positive $\gamma$ at any fixed $p$ in this range. Criterion (I) also has a [Lean proof](WideGlobal.lean). Criterion (II) is a written argument with finite algebraic checks.
 
 ## The criteria
 
@@ -58,6 +58,30 @@ Dh=-b(y-1)+\frac{b(a-1)}a(f-1)-\beta(r-1),\qquad |h|\le Q:=A R/\alpha. \tag{1}
 $$
 
 Suppose $R>0$. At a point attaining $R$ the complete trajectory has $h=0$. In the direction of $y-1$, the term $-\beta(r-1)$ is strictly less than $\beta R$. Indeed if $y=1+R$, then $z>1-R$ by continuity near the current time in its integral, and $r>1-R$. At $y=1-R$ the reverse strict inequality relative to $1+R$ holds. Thus (1) implies $bR<(k+\beta)R$. This proves the contradiction under (I).
+
+## Forward proof of (I) in Lean
+
+[WideGlobal.lean](WideGlobal.lean) uses positive forward solutions as in [the proof guide](FORMAL.md). For $a\ge1$ an earlier theorem already gives stability and attraction for all $b,\beta,p,\gamma$ in the problem. For $0<a<1$, criterion (I) is equivalent to $\beta\le b(2-1/a)$. Use the high-power theorem for $p\ge1$. Otherwise set $d=b/a$, $k=(1-a)d>0$ and $f=(1+d-x-by)/k$. This affine filter satisfies $f'=a(y-f)$ even if its starting value is negative.
+
+The sum equation bounds $y$ from above. Both $f$ and $z$ eventually obey every strict outer bound on the lower and upper limits of $y$. The drift $h=P-1$ is eventually bounded above by a finite $H>0$ since $f\ge-1$ eventually and $D\ge\alpha$. Take any strict eventual upper bound $M>0$ on $y$. The important estimate at equality is that for some $c>0$, independent of $m$ and $\varepsilon$,
+
+$$
+ y\ge m\text{ eventually},\quad m\ge-1
+ \quad\Longrightarrow\quad f\ge m+c(y-m)^2-\varepsilon\text{ eventually}
+$$
+for every $\varepsilon>0$. Indeed for $g=f-m-c(y-m)^2$ we have
+$$
+ g'+ag=(y-m)[a-2cyh-ac(y-m)]\ge0
+$$
+on the tail if $c=a/[2((M+1)H+1)+a(M+1)]$. This is `strict_lag_bound`.
+
+Write $\limsup y=1+U$ and $\liminf y=1-V$. If $U>0$, comparison near the upper limit forces $V>0$. Set $m=1-V-\varepsilon$. When $y\ge1+U-\varepsilon$, its distance above $m$ is at least $U+V$. Using the filter estimate there and letting $\varepsilon$ decrease to zero gives
+$$
+ bU+kc(U+V)^2\le(k+\beta)V.
+$$
+At the lower limit the corresponding estimate is $bV\le(k+\beta)U$. Both tests use log derivatives, so the lower limit may be zero. Together they give $U<V\le U$. Once $U\le0$, a lower limit below one is impossible by the same lower comparison. Both filters follow $y$ to one and the inverse transformation recovers the full state.
+
+For stability start $y,f,z$ in the open interval $(1-V,1+V)$ for a small $0<V<1$. Until first contact of $y$, the linear equations keep $f,z^\gamma$ strictly between their respective barriers. At contact the strict bound on $f$ makes the derivative of $y$ point inward even when $k+\beta=b$. These intervals shrink to the equilibrium. The proof transfers stability and attraction back to the original variables.
 
 ## Near the threshold
 
