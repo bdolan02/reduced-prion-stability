@@ -1,0 +1,17 @@
+All quadratic identities and multiplier identities passed.
+low-low degrees 8 12 positive 114 zero 3 min positive 32
+low-high inner degrees 16 9 positive 150 zero 20 min positive 52
+low-high outer degrees 16 9 positive 167 zero 3 min positive 192
+high-low inner degrees 16 8 positive 135 zero 18 min positive 192
+high-low middle degrees 16 8 positive 135 zero 18 min positive 464
+high-low outer degrees 16 8 positive 150 zero 3 min positive 13
+z=[0/4,1/4] R4 degrees 19 12 positive 234 zero 26
+z=[0/4,1/4] -w degrees 8 4 positive 35 zero 10
+z=[0/4,1/4] L4 degrees 15 8 positive 116 zero 28
+z=[1/4,2/4] R4 degrees 19 12 positive 234 zero 26
+z=[1/4,2/4] -w degrees 8 4 positive 45 zero 0
+z=[1/4,2/4] L4 inner degrees 15 8 positive 144 zero 0
+z=[1/4,2/4] L4 outer degrees 15 8 positive 144 zero 0
+z=[2/4,4/4] R4 degrees 19 12 positive 234 zero 26
+z=[2/4,4/4] -w degrees 8 4 positive 45 zero 0
+z=[2/4,4/4] L4 degrees 15 8 positive 144 zero 0
