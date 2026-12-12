@@ -6,7 +6,7 @@ $$
 $$
 The endemic equilibrium is Lyapunov stable and attracts every positive forward solution. This includes every $p\ge0$, every $b=Q_\ast/V_\ast>0$ and every admissible saturation $0\le\beta=\omega M_pQ_\ast/(1+\omega M_pQ_\ast)<1$. In particular neither $b$ nor $\beta$ needs to stay away from its endpoints.
 
-This removes the saturation restriction in the first row of [the previous result](REGIONS.md). Together with [the two-sevenths theorem](SECANT.md), the remaining cases must have $a=\delta/\mu<2/7$ and $\min(a,\gamma)<1/10$. The results give sufficient conditions. The unrestricted problem remains open.
+This removes the saturation restriction in the first row of [the previous result](REGIONS.md). Together with [the subsequent one-eighth theorem](EIGHTH.md), the remaining cases must have $a=\delta/\mu<1/8$ and $\min(a,\gamma)<1/10$. The results give sufficient conditions. The unrestricted problem remains open.
 
 ## 1. Two changes to the weight argument
 
