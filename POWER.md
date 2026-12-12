@@ -6,7 +6,7 @@ $$
  1<R_0\le\frac1{1-\sigma}.
 $$
 
-The same module proves a stronger test at fixed parameters. Lean covers equality in the product test, including the simultaneous endpoint $K_1=K_0=1$. The comparison concerns the same autonomous equations and assumes a positive forward solution.
+The same module proves a stronger test at fixed parameters and [a refinement for positive exponents](#a-sharper-test-when-p-is-positive). Lean covers equality in the product test, including the simultaneous endpoint $K_1=K_0=1$. The comparison concerns the same autonomous equations and assumes a positive forward solution.
 
 Use the hypotheses and notation of [the forward comparison](LOG_FACE.md), including $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=1-1/(1+\omega M_pQ_\ast)$. The remaining case has $0<a<1$, $b>0$, $0<\beta<1$, $0<\gamma<1-p$, $0\le p<1$. Zero saturation and the other exponents already have separate proofs. Set
 
@@ -168,3 +168,73 @@ $$
 Indeed $(K_1+K_0)/2$ is affine in $\beta$ and both endpoint values are then at most one. At fixed $p$ this can improve the uniform threshold. If the bound must hold for every $p$, the worst $p=0$ gives the original uniform cutoff, which cannot increase for the product test either. When $a\le\gamma$ take the limit $\beta\to0$, and when $\gamma\le a$ take $d\to0$ at $p=0$.
 
 For another strict improvement at a fixed split take $a=1/10$, $\gamma=1/5$, $b=1/100000$, $\beta=3/25$, $p=0$. Then $K_0=1.2009$ and $K_1=.6009$, so only the product passes among these two tests. For an improved uniform cutoff at fixed $p$ take $a=1/5$, $\gamma=1/10$, $p=1/2$. The new sufficient bound is $H\le2/13$, exceeding $1/9$.
+
+## A sharper test when p is positive
+
+The upper excursion in (2) already uses $1-p$. The lower excursion can also use this exponent. In the remaining case $0<a<1$, $0<\gamma<1-p$, $0\le p<1$, $0<\beta<1$, set
+
+$$
+ T=k/a=(1-a)b/a^2,\quad B=\beta(1-p),\quad K=T+B/\gamma=K_1,\quad
+ \sigma=\min(a,\gamma).
+$$
+
+**Theorem.** The equilibrium is Lyapunov stable and attracts every positive forward solution if
+
+$$
+ \boxed{\ K(T+B/\sigma)\le1,\qquad K(1+\sigma T)\le1-\beta+\sigma.\ } \tag{4}
+$$
+
+[ReducedModel.stability_envelope](PowerGlobal.lean) adds this test to all nine earlier formal alternatives. In particular the old product test is recovered below by choosing $\theta=\beta$. The new test can be strictly stronger for $p>0$.
+
+### Proof with an adjustable coefficient
+
+Choose $B\le\theta\le\beta$. On the excursion below one, $y\le1$ and weighted AM-GM gives
+
+$$
+ r-1\le p(y-1)+(1-p)(z-1)\le(1-p)W e^{-\sigma v}.
+$$
+
+Consequently $D\le1+\theta W e^{-\sigma v}$. In the lower comparison replace $\beta$ by $\theta$ in the denominator bound and both terms of the integrated estimate. The coefficient becomes $J=T+\theta/\sigma$. This gives
+
+$$
+ 1-V\ge(1+\theta U)^{-J/\theta}>0 .
+$$
+
+The upper comparison still uses $\beta$ and $K$. Require $K\le1$ and
+
+$$
+ KJ\le1,\qquad K(1-\theta)\le1-\beta. \tag{5}
+$$
+
+Now $c=1/K\ge J$ and $\theta+c\ge1+\beta c$. The same derivative comparison gives strict separation for every $U>0$ because
+
+$$
+ (1+\theta U)^{1+c/\theta}>(1+U)^{\theta+c}\ge(1+U)^{1+\beta c}.
+$$
+
+The first inequality is strict even when both tests in (5) bind, since $0<\theta\le\beta<1$. The finite stability argument above applies for $K<1$. If $K=1$, (5) forces $\theta=\beta$, and the earlier endpoint argument applies unchanged. These steps are checked by `interpolated_low`, `interpolated_face`, `interpolated_attracts` and `stability_interpolated`.
+
+### Eliminating the choice
+
+Since $K>0$, condition (5) and the bounds on $\theta$ are equivalent to
+
+$$
+ \max\{B,1-(1-\beta)/K\}
+ \le\theta\le
+ \min\{\beta,\sigma(1/K-T)\}.
+$$
+
+The first test in (4) forces $K\le1$ since $T+B/\sigma\ge K$. Both lower bounds are therefore at most $\beta$. Requiring each to be at most $\sigma(1/K-T)$ gives exactly (4). Lean checks this equivalence in `interpolation_iff` and `envelope_iff`. It characterizes feasibility of the comparison. No necessity claim for stability follows.
+
+### A whole segment outside the earlier formal alternatives
+
+Take
+
+$$
+ (\lambda,\delta,\mu,\tau,\omega M_p)=(23/225,1/10,1,500/409,40950/409),\quad
+ 1/10\le\gamma\le41/315,\quad p=1-(50/13)\gamma.
+$$
+
+Then $V_\ast=1$, $Q_\ast=1/450$, $R_0=4600/3681$, $a=\sigma=1/10$, $\beta=91/500$, $T=1/5$, $B=7\gamma/10$ and $K=9/10$. Both bounds in (5) are equalities at the unique feasible $\theta=41/450$. At the lower end $p=8/13$ and $B<\theta<\beta$. At the upper end $p=409/819$ and $B=\theta$. In (4) the second test binds everywhere and the first binds only at the upper end.
+
+The old product is $909/500>1$ throughout. The logarithmic criterion also fails since $9/10>409/500$. The declarations `envelope_segment` and `stability_envelope_segment` verify every point of the segment, including failure of all nine alternatives in `stability_power` and the stability and attraction conclusions in the original coordinates. This comparison concerns the formal alternatives. Some written sufficient conditions overlap the new result.

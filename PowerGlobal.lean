@@ -4,59 +4,60 @@ import LogGlobal
 # Distinct comparison coefficients for upward and downward excursions
 
 The product test uses the full denominator on both excursions. A local
-entropy argument handles the simultaneous equality case. See POWER.md.
+entropy argument handles the simultaneous equality case. The interpolated
+test also uses the power p on the downward excursion. See POWER.md.
 -/
 
 namespace ReducedModel.Asymmetric
 open Real Set
 
-/-- The two power bounds are strictly separated for every positive amplitude,
-including when the coefficient c is exactly one. -/
-theorem power_face {β c U : ℝ} (hb : 0 < β) (hb' : β < 1) (hc : 1 ≤ c) (hu : 0 < U) :
-    1 - exp (-(c/β)*log (1+β*U)) < (1-exp (-(β*c)*log (1+U)))/β := by
+/-- Allow a smaller coefficient θ on the downward excursion. -/
+theorem interpolated_face {β θ c U : ℝ} (hb : 0 < β) (ht : 0 < θ) (ht' : θ < 1)
+    (hc : 1 ≤ c) (hmix : 1+β*c ≤ θ+c) (hu : 0 < U) :
+    1 - exp (-(c/θ)*log (1+θ*U)) < (1-exp (-(β*c)*log (1+U)))/β := by
   have hc' := one_pos.trans_le hc
   have d₁ (x : ℝ) (hx : 0 ≤ x) :
-      HasDerivAt (fun s => log (1+β*s)) (β/(1+β*x)) x := by
-    have h := add_pos_of_pos_of_nonneg one_pos (mul_nonneg hb.le hx)
-    apply ((((hasDerivAt_id' x).const_mul β).const_add 1).log h.ne').congr_deriv
+      HasDerivAt (fun s => log (1+θ*s)) (θ/(1+θ*x)) x := by
+    have h := add_pos_of_pos_of_nonneg one_pos (mul_nonneg ht.le hx)
+    apply ((((hasDerivAt_id' x).const_mul θ).const_add 1).log h.ne').congr_deriv
     rw [mul_one]
   have d₂ (x : ℝ) (hx : 0 ≤ x) :
       HasDerivAt (fun s => log (1+s)) (1/(1+x)) x :=
     ((hasDerivAt_id' x).const_add 1).log (add_pos_of_pos_of_nonneg one_pos hx).ne'
-  let L : ℝ → ℝ := fun x => log (1+β*x)-β*log (1+x)
+  let L : ℝ → ℝ := fun x => log (1+θ*x)-θ*log (1+x)
   have dL (x : ℝ) (hx : 0 ≤ x) :
-      HasDerivAt L (β/(1+β*x)-β*(1/(1+x))) x :=
-    (d₁ x hx).sub ((d₂ x hx).const_mul β)
+      HasDerivAt L (θ/(1+θ*x)-θ*(1/(1+x))) x :=
+    (d₁ x hx).sub ((d₂ x hx).const_mul θ)
   have hm : StrictMonoOn L (Ici 0) := by
     refine strictMonoOn_of_deriv_pos (convex_Ici 0) ?_ ?_
     · exact fun x hx => (dL x hx).continuousAt.continuousWithinAt
     intro x hx
     rw [interior_Ici,mem_Ioi] at hx
     rw [(dL x hx.le).deriv,sub_pos,← mul_div_assoc,mul_one]
-    apply (div_lt_div_iff₀ (add_pos one_pos hx) (add_pos one_pos (mul_pos hb hx))).mpr
-    exact mul_lt_mul_of_pos_left (by linarith only [mul_lt_mul_of_pos_right hb' hx]) hb
-  let A : ℝ → ℝ := fun x => -(c/β)*log (1+β*x)
+    apply (div_lt_div_iff₀ (add_pos one_pos hx) (add_pos one_pos (mul_pos ht hx))).mpr
+    exact mul_lt_mul_of_pos_left (by linarith only [mul_lt_mul_of_pos_right ht' hx]) ht
+  let A : ℝ → ℝ := fun x => -(c/θ)*log (1+θ*x)
   let B : ℝ → ℝ := fun x => -(β*c)*log (1+x)
-  have hgap (x : ℝ) (hx : 0 < x) : exp (A x)/(1+β*x) < exp (B x)/(1+x) := by
+  have hgap (x : ℝ) (hx : 0 < x) : exp (A x)/(1+θ*x) < exp (B x)/(1+x) := by
     have hs := hm (show (0:ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) (mem_Ici.mpr hx.le) hx
     simp only [L,mul_zero,add_zero,log_one,sub_self] at hs
-    have hl : β*log (1+x) < log (1+β*x) := sub_pos.mp hs
-    have he : A x-log (1+β*x) < B x-log (1+x) := by
-      have h₁ := mul_lt_mul_of_pos_left hl (add_pos one_pos (div_pos hc' hb))
-      have h₂ := mul_nonneg (mul_nonneg (sub_pos.mpr hb').le (sub_nonneg.mpr hc))
+    have hl : θ*log (1+x) < log (1+θ*x) := sub_pos.mp hs
+    have he : A x-log (1+θ*x) < B x-log (1+x) := by
+      have h₁ := mul_lt_mul_of_pos_left hl (add_pos one_pos (div_pos hc' ht))
+      have h₂ := mul_nonneg (sub_nonneg.mpr hmix)
         (log_pos (lt_add_of_pos_right _ hx)).le
       unfold A B
-      linarith only [h₁,h₂,congrArg (fun u => u*log (1+x)) (div_mul_cancel₀ c hb.ne')]
+      linarith only [h₁,h₂,congrArg (fun u => u*log (1+x)) (div_mul_cancel₀ c ht.ne')]
     have h := exp_lt_exp.mpr he
-    rw [exp_sub,exp_sub,exp_log (add_pos one_pos (mul_pos hb hx)),
+    rw [exp_sub,exp_sub,exp_log (add_pos one_pos (mul_pos ht hx)),
       exp_log (add_pos one_pos hx)] at h
     exact h
   let F : ℝ → ℝ := fun x => β*exp (A x)-exp (B x)
   have dF (x : ℝ) (hx : 0 ≤ x) :
-      HasDerivAt F (β*c*(exp (B x)/(1+x)-exp (A x)/(1+β*x))) x := by
-    have dA : HasDerivAt A (-(c/(1+β*x))) x := by
-      apply ((d₁ x hx).const_mul (-(c/β))).congr_deriv
-      rw [neg_mul,← mul_div_assoc,div_mul_cancel₀ _ hb.ne']
+      HasDerivAt F (β*c*(exp (B x)/(1+x)-exp (A x)/(1+θ*x))) x := by
+    have dA : HasDerivAt A (-(c/(1+θ*x))) x := by
+      apply ((d₁ x hx).const_mul (-(c/θ))).congr_deriv
+      rw [neg_mul,← mul_div_assoc,div_mul_cancel₀ _ ht.ne']
     have dB : HasDerivAt B (-(β*c)*(1/(1+x))) x := (d₂ x hx).const_mul (-(β*c))
     apply ((dA.exp.const_mul β).sub dB.exp).congr_deriv
     ring
@@ -71,6 +72,15 @@ theorem power_face {β c U : ℝ} (hb : 0 < β) (hb' : β < 1) (hc : 1 ≤ c) (h
   simp only [F,A,B,mul_zero,add_zero,log_one,exp_zero,mul_one] at h
   apply (lt_div_iff₀ hb).mpr
   linarith only [h]
+
+#print axioms interpolated_face
+
+/-- The two power bounds are strictly separated for every positive amplitude,
+including when the coefficient c is exactly one. -/
+theorem power_face {β c U : ℝ} (hb : 0 < β) (hb' : β < 1) (hc : 1 ≤ c) (hu : 0 < U) :
+    1 - exp (-(c/β)*log (1+β*U)) < (1-exp (-(β*c)*log (1+U)))/β := by
+  refine interpolated_face hb hb hb' hc ?_ hu
+  linarith only [mul_nonneg (sub_pos.mpr hb').le (sub_nonneg.mpr hc)]
 
 #print axioms power_face
 end ReducedModel.Asymmetric
@@ -396,10 +406,11 @@ variable {a b β γ p d U : ℝ} {x : ℝ → Triple}
 variable (w : LogRates a b β γ p d)
 include w
 
-lemma power_low_drift {v : Triple} (hx : v ∈ orthant) (hy : Equal.y γ v ≤ 1)
+lemma interpolated_low_drift {θ : ℝ} (ht : 0 < θ) (hn : β*(1-p) ≤ θ)
+    {v : Triple} (hx : v ∈ orthant) (hy : Equal.y γ v ≤ 1)
     (u z : ℝ) (hu : 0 ≤ u) (huz : u ≤ z) (hf : Recip.filt a b γ v-1 ≤ u)
     (hz : v.2.2-1 ≤ z) :
-    -((1-a)*d*u/(1+β*u)+β*z/(1+β*z)) ≤ Recip.speed β γ p v-1 := by
+    -((1-a)*d*u/(1+θ*u)+θ*z/(1+θ*z)) ≤ Recip.speed β γ p v-1 := by
   have hk := (mul_pos (sub_pos.mpr w.ha') w.hd).le
   have hx' : 1-(1-a)*d*u ≤ v.1 := by
     have h := w.state v
@@ -407,38 +418,41 @@ lemma power_low_drift {v : Triple} (hx : v ∈ orthant) (hy : Equal.y γ v ≤ 1
     linarith only [h, mul_nonneg w.hb.le (sub_nonneg.mpr hy),
       mul_le_mul_of_nonneg_left hf hk]
   have hD := (sub_pos.mpr w.hβ').trans_le (w.denom hx)
-  have hD' : Recip.D β p (Equal.y γ v) v.2.2 ≤ 1+β*z := by
-    have hr := r_upper w.hp w.hp' (Equal.y_pos γ hx.2) hx.2.2
-      (hy.trans (le_add_of_nonneg_right (hu.trans huz)))
-      (show v.2.2 ≤ 1+z by linarith only [hz])
+  have hD' : Recip.D β p (Equal.y γ v) v.2.2 ≤ 1+θ*z := by
+    have hr : Recip.r p (Equal.y γ v) v.2.2-1 ≤ (1-p)*z := by
+      linarith only [r_am w.hp w.hp' (Equal.y_pos γ hx.2) hx.2.2,
+        mul_nonneg w.hp (sub_nonneg.mpr hy),
+        mul_le_mul_of_nonneg_left hz (sub_nonneg.mpr w.hp')]
     unfold Recip.D
-    linarith only [mul_le_mul_of_nonneg_left hr w.hβ]
-  have h₁ := add_pos_of_pos_of_nonneg one_pos (mul_nonneg w.hβ hu)
-  have h₂ : 1+β*u ≤ 1+β*z := add_le_add le_rfl (mul_le_mul_of_nonneg_left huz w.hβ)
+    linarith only [mul_le_mul_of_nonneg_left hr w.hβ,
+      mul_le_mul_of_nonneg_right hn (hu.trans huz)]
+  have h₁ := add_pos_of_pos_of_nonneg one_pos (mul_nonneg ht.le hu)
+  have h₂ : 1+θ*u ≤ 1+θ*z := add_le_add le_rfl (mul_le_mul_of_nonneg_left huz ht.le)
   have h₃ := h₁.trans_le h₂
   calc
-    _ ≤ -((1-a)*d*u/(1+β*z)+β*z/(1+β*z)) :=
+    _ ≤ -((1-a)*d*u/(1+θ*z)+θ*z/(1+θ*z)) :=
       neg_le_neg (add_le_add (div_le_div_of_nonneg_left (mul_nonneg hk hu) h₁ h₂) le_rfl)
-    _ = (1-(1-a)*d*u)/(1+β*z)-1 := by
+    _ = (1-(1-a)*d*u)/(1+θ*z)-1 := by
       rw [← add_div]
       field_simp
       ring
     _ ≤ _ := sub_le_sub_right ((div_le_div_of_nonneg_right hx' h₃.le).trans
       (div_le_div_of_nonneg_left hx.1.le hD hD')) 1
 
-theorem power_low (o : Recip.Orbit a b β γ p x)
+theorem interpolated_low {θ : ℝ} (htheta : 0 < θ) (hn : β*(1-p) ≤ θ)
+    (o : Recip.Orbit a b β γ p x)
     (hM : limsup (fun t => Equal.y γ (x t)) atTop = 1+U)
     (hu : 0 < U) :
-    exp (-(((1-a)*d/a+β/min a γ)/β)*log (1+β*U)) ≤
+    exp (-(((1-a)*d/a+θ/min a γ)/θ)*log (1+θ*U)) ≤
       liminf (fun t => Equal.y γ (x t)) atTop := by
-  let c := ((1-a)*d/a+β/min a γ)/β
+  let c := ((1-a)*d/a+θ/min a γ)/θ
   have hσ := lt_min w.ha w.hg
   have hk := mul_pos (sub_pos.mpr w.ha') w.hd
-  have hc : 0 < c := div_pos (add_pos (div_pos hk w.ha) (div_pos w.hβp hσ)) w.hβp
-  let F := fun e : ℝ => exp (-c*log (1+β*(U+e)))
+  have hc : 0 < c := div_pos (add_pos (div_pos hk w.ha) (div_pos htheta hσ)) htheta
+  let F := fun e : ℝ => exp (-c*log (1+θ*(U+e)))
   have hF : ContinuousAt F 0 := by
-    have h : ContinuousAt (fun e : ℝ => 1+β*(U+e)) 0 := by fun_prop
-    have hp : 0 < 1+β*(U+0) := add_pos one_pos (mul_pos w.hβp (by simpa using hu))
+    have h : ContinuousAt (fun e : ℝ => 1+θ*(U+e)) 0 := by fun_prop
+    have hp : 0 < 1+θ*(U+0) := add_pos one_pos (mul_pos htheta (by simpa using hu))
     exact Real.continuous_exp.continuousAt.comp ((h.log hp.ne').const_mul (-c))
   suffices F 0 ≤ liminf (fun t => Equal.y γ (x t)) atTop by
     simpa only [F, c, add_zero] using this
@@ -460,8 +474,8 @@ theorem power_low (o : Recip.Orbit a b β γ p x)
   apply le_liminf_of_le (bounded_y o w.ha w.ha' w.hb).isCoboundedUnder_ge
   filter_upwards [eventually_ge_atTop s] with T hT
   rcases le_or_gt 1 (Equal.y γ (x T)) with hyt | hyt
-  · have hl : 0 ≤ log (1+β*(U+e)) :=
-      log_nonneg (le_add_of_nonneg_right (mul_nonneg w.hβ (add_pos hu he).le))
+  · have hl : 0 ≤ log (1+θ*(U+e)) :=
+      log_nonneg (le_add_of_nonneg_right (mul_nonneg htheta.le (add_pos hu he).le))
     exact (exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hc.le) hl)).trans hyt
   have cy : ContinuousOn (fun t => Equal.y γ (x t)) (Ici 0) :=
     fun t ht => (Equal.y_at (v := x t) γ (o.pos t ht).2).comp_continuousWithinAt (o.cont t ht)
@@ -471,7 +485,7 @@ theorem power_low (o : Recip.Orbit a b β γ p x)
     (h := fun t => Recip.speed β γ p (x t)-1)
     (f := fun t => Recip.filt a b γ (x t)) (z := fun t => (x t).2.2)
     (v := fun t => (x t).2.2*(Equal.y γ (x t)^γ/(x t).2.2^γ-1))
-    w.ha w.hg hσ (min_le_left _ _) (min_le_right _ _) w.hβp hk.le
+    w.ha w.hg hσ (min_le_left _ _) (min_le_right _ _) htheta hk.le
     (fun u hu => by
       have hy := Equal.y_pos γ (o.pos u hu.le).2
       apply ((o.dy u hu).log hy.ne').congr_deriv
@@ -480,9 +494,25 @@ theorem power_low (o : Recip.Orbit a b β γ p x)
     (fun u hu => lag_concave (Equal.y_pos γ (o.pos u hu.le).2)
       (o.pos u hu.le).2.2 w.hg w.hg')
     (hs.trans_le ht.1) ht.2 hbnd.2.1 hbnd.2.2 (add_pos hu he) hle
-    (fun u hu => w.power_low_drift (o.pos u ((hs.le.trans ht.1).trans hu.1)) (hle u hu))
+    (fun u hu => w.interpolated_low_drift htheta hn (o.pos u ((hs.le.trans ht.1).trans hu.1)) (hle u hu))
   rw [heq, log_one, zero_sub, ← neg_mul] at hh
   exact (exp_le_exp.mpr hh).trans (exp_log (Equal.y_pos γ (o.pos T (hs.le.trans hT)).2)).le
+
+#print axioms interpolated_low
+
+lemma power_low_drift {v : Triple} (hx : v ∈ orthant) (hy : Equal.y γ v ≤ 1)
+    (u z : ℝ) (hu : 0 ≤ u) (huz : u ≤ z) (hf : Recip.filt a b γ v-1 ≤ u)
+    (hz : v.2.2-1 ≤ z) :
+    -((1-a)*d*u/(1+β*u)+β*z/(1+β*z)) ≤ Recip.speed β γ p v-1 := by
+  exact w.interpolated_low_drift w.hβp
+    (mul_le_of_le_one_right w.hβ (sub_le_self 1 w.hp)) hx hy u z hu huz hf hz
+
+theorem power_low (o : Recip.Orbit a b β γ p x)
+    (hM : limsup (fun t => Equal.y γ (x t)) atTop = 1+U)
+    (hu : 0 < U) :
+    exp (-(((1-a)*d/a+β/min a γ)/β)*log (1+β*U)) ≤
+      liminf (fun t => Equal.y γ (x t)) atTop := by
+  exact w.interpolated_low w.hβp (mul_le_of_le_one_right w.hβ (sub_le_self 1 w.hp)) o hM hu
 
 #print axioms power_low
 end ReducedModel.Asymmetric.LogRates
@@ -491,19 +521,20 @@ namespace ReducedModel.Asymmetric.LogRates
 open Real Filter Topology TailInward
 
 /-- Rescale the two coefficients to a common exponent c = 1/K. -/
-private lemma power_bounds_false {β K J U V : ℝ}
+private lemma power_bounds_false {β θ K J U V : ℝ}
     (hb : 0 < β) (hb' : β < 1) (hK : 0 < K) (hK' : K ≤ 1)
+    (htheta : 0 < θ) (htheta' : θ ≤ β) (hmix : K*(1-θ) ≤ 1-β)
     (hprod : K*J ≤ 1) (hu : 0 < U) (hv' : V < 1)
-    (hlo : exp (-(J/β)*log (1+β*U)) ≤ 1-V)
+    (hlo : exp (-(J/θ)*log (1+θ*U)) ≤ 1-V)
     (hhi : log (1+U) ≤ K/β * (-log (1-β*V))) : False := by
   let c := 1/K
   have hc : 1 ≤ c := (le_div_iff₀ hK).mpr (by rw [one_mul]; exact hK')
   have hJ : J ≤ c := (le_div_iff₀ hK).mpr (by rw [mul_comm]; exact hprod)
-  have hl : 0 ≤ log (1+β*U) :=
-    log_nonneg (le_add_of_nonneg_right (mul_pos hb hu).le)
-  have hlo' : exp (-(c/β)*log (1+β*U)) ≤ 1-V :=
+  have hl : 0 ≤ log (1+θ*U) :=
+    log_nonneg (le_add_of_nonneg_right (mul_pos htheta hu).le)
+  have hlo' : exp (-(c/θ)*log (1+θ*U)) ≤ 1-V :=
     (exp_le_exp.mpr (mul_le_mul_of_nonneg_right
-      (neg_le_neg (div_le_div_of_nonneg_right hJ hb.le)) hl)).trans hlo
+      (neg_le_neg (div_le_div_of_nonneg_right hJ htheta.le)) hl)).trans hlo
   have hid : (β*c)*(K/β) = 1 := by
     calc
       _ = (β*(K/β))*c := by ring
@@ -514,7 +545,13 @@ private lemma power_bounds_false {β K J U V : ℝ}
   have hlog : log (1-β*V) ≤ -(β*c)*log (1+U) := by linarith only [ht]
   have hhi' := exp_le_exp.mpr hlog
   rw [exp_log (H_den hb.le hb' hv'.le)] at hhi'
-  have hface := power_face hb hb' hc hu
+  have hmix' : 1+β*c ≤ θ+c := by
+    have hm : 1-θ ≤ (1-β)*c := by
+      unfold c
+      rw [← mul_div_assoc, mul_one]
+      exact (le_div_iff₀ hK).mpr (by rw [mul_comm]; exact hmix)
+    linarith only [hm]
+  have hface := interpolated_face hb htheta (htheta'.trans_lt hb') hc hmix' hu
   have hF : (1-exp (-(β*c)*log (1+U)))/β ≤ V :=
     (div_le_iff₀ hb).mpr (by linarith only [hhi'])
   exact hface.not_ge (hF.trans (by linarith only [hlo']))
@@ -524,8 +561,9 @@ variable (w : LogRates a b β γ p d)
 include w
 
 /-- Positivity of the lower limit is a consequence of the descent estimate. -/
-theorem power_attracts
-    (hprod : ((1-a)*d/a+β*(1-p)/γ)*((1-a)*d/a+β/min a γ) ≤ 1) :
+theorem interpolated_attracts {θ : ℝ} (htheta : 0 < θ) (hn : β*(1-p) ≤ θ)
+    (htheta' : θ ≤ β) (hmix : ((1-a)*d/a+β*(1-p)/γ)*(1-θ) ≤ 1-β)
+    (hprod : ((1-a)*d/a+β*(1-p)/γ)*((1-a)*d/a+θ/min a γ) ≤ 1) :
     Attracts (Recip.Orbit a b β γ p) unitState := by
   apply w.attracts_of_y
   intro x o
@@ -537,18 +575,26 @@ theorem power_attracts
     by_contra! h
     have hu := sub_pos.mpr h
     have hv : 0 < 1-m := sub_pos.mpr (lt_of_not_ge (w.oneSideHigh o hM hu))
-    have hl := w.power_low o hM hu
+    have hl := w.interpolated_low htheta hn o hM hu
     have hmpos : 0 < m := (exp_pos _).trans_le hl
     have hv' : 1-m < 1 := sub_lt_self _ hmpos
     have hh := w.power_high o hM hm hu hv hv'
     have hK : 0 < (1-a)*d/a+β*(1-p)/γ := add_pos_of_pos_of_nonneg
       (div_pos (mul_pos (sub_pos.mpr w.ha') w.hd) w.ha)
       (div_nonneg (mul_nonneg w.hβ (sub_nonneg.mpr w.hp')) w.hg.le)
-    exact power_bounds_false w.hβp w.hβ' hK w.hsmall hprod hu hv'
+    exact power_bounds_false w.hβp w.hβ' hK w.hsmall htheta htheta' hmix hprod hu hv'
       (hl.trans hm.le) hh
   have hinf : 1 ≤ m := le_of_not_gt (fun h => w.oneSideLow o hm (sub_pos.mpr h) hsup)
   exact tendsto_of_le_liminf_of_limsup_le hinf hsup (bounded_y o w.ha w.ha' w.hb)
     (lower_bounded_y o)
+
+#print axioms interpolated_attracts
+
+theorem power_attracts
+    (hprod : ((1-a)*d/a+β*(1-p)/γ)*((1-a)*d/a+β/min a γ) ≤ 1) :
+    Attracts (Recip.Orbit a b β γ p) unitState := by
+  exact w.interpolated_attracts w.hβp (mul_le_of_le_one_right w.hβ (sub_le_self 1 w.hp))
+    le_rfl (mul_le_of_le_one_left (sub_pos.mpr w.hβ').le w.hsmall) hprod
 
 #print axioms power_attracts
 end ReducedModel.Asymmetric.LogRates
@@ -910,16 +956,54 @@ def powerCondition (a b β γ p : ℝ) : Prop :=
 
 variable {l δ μ τ h γ p : ℝ}
 
-/-- Transfer the comparison to the original variables for every positive
-γ and nonnegative p. The high-power theorem covers p ≥ 1. -/
-theorem global_power (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
+/-- The same upper comparison with an adjustable denominator during descent. -/
+def interpolatedCondition (a b β γ p : ℝ) : Prop :=
+  a < 1 ∧ γ ≤ 1 ∧ (1-a)*(b/a)/a+β*(1-p)/γ ≤ 1 ∧
+    ∃ θ : ℝ, β*(1-p) ≤ θ ∧ θ ≤ β ∧
+      ((1-a)*(b/a)/a+β*(1-p)/γ)*(1-θ) ≤ 1-β ∧
+      ((1-a)*(b/a)/a+β*(1-p)/γ)*((1-a)*(b/a)/a+θ/min a γ) ≤ 1
+
+/-- Eliminate the auxiliary coefficient when the upper coefficient is positive. -/
+theorem interpolation_iff {K T B β σ : ℝ} (hs : 0 < σ) (hK : 0 < K)
+    (hK' : K ≤ 1) (hb : B ≤ β) (hb' : β < 1) :
+    (∃ θ : ℝ, B ≤ θ ∧ θ ≤ β ∧ K*(1-θ) ≤ 1-β ∧ K*(T+θ/σ) ≤ 1) ↔
+      K*(T+B/σ) ≤ 1 ∧ K*(1+σ*T) ≤ 1-β+σ := by
+  have he (t : ℝ) : K*(T+t/σ) ≤ 1 ↔ K*t ≤ σ*(1-K*T) := by
+    rw [mul_add, ← mul_div_assoc, ← le_sub_iff_add_le', div_le_iff₀ hs, mul_comm _ σ]
+  constructor
+  · rintro ⟨θ,hbθ,_,hm,hp⟩
+    exact ⟨(he B).mpr ((mul_le_mul_of_nonneg_left hbθ hK.le).trans ((he θ).mp hp)),
+      by linarith only [hm, (he θ).mp hp]⟩
+  rintro ⟨hp,hm⟩
+  by_cases h : K*(1-B) ≤ 1-β
+  · exact ⟨B,le_rfl,hb,h,hp⟩
+  let θ := 1-(1-β)/K
+  have hid : K*θ = K-(1-β) := by
+    unfold θ
+    rw [mul_sub, mul_one, mul_div_cancel₀ _ hK.ne']
+  refine ⟨θ, ?_, ?_, by linarith only [hid], (he θ).mpr ?_⟩
+  · apply le_of_mul_le_mul_left _ hK
+    linarith only [lt_of_not_ge h, hid]
+  · apply le_of_mul_le_mul_left _ hK
+    linarith only [hid, mul_le_of_le_one_left (sub_pos.mpr hb').le hK']
+  linarith only [hm,hid]
+
+#print axioms interpolation_iff
+
+lemma power_to_interpolated {a b β γ p : ℝ} (hβ : 0 ≤ β) (hβ' : β < 1)
+    (hp : 0 ≤ p) (hc : powerCondition a b β γ p) : interpolatedCondition a b β γ p :=
+  ⟨hc.1,hc.2.1,hc.2.2.1,β,mul_le_of_le_one_right hβ (sub_le_self 1 hp),le_rfl,
+    mul_le_of_le_one_left (sub_pos.mpr hβ').le hc.2.2.1,hc.2.2.2⟩
+
+/-- A sufficient condition with a freely chosen downward coefficient. -/
+theorem stability_interpolated (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
     (hτ : 0 < τ) (hh : 0 ≤ h) (hγ : 0 < γ) (hp : 0 ≤ p)
     (hr : 1 < l*τ/(δ*μ))
-    (hbound : powerCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+    (hbound : interpolatedCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
       (1-1/(1+h*bridgeQ l δ μ τ h)) γ p) :
     Stable (Forward l δ μ τ h γ p) (center l δ μ τ h) ∧
     Attracts (Forward l δ μ τ h γ p) (center l δ μ τ h) := by
-  rcases le_total 1 p with hp₁ | hp₁
+  rcases le_or_gt 1 p with hp₁ | hp₁
   · exact global_high_power hl hδ hμ hτ hh hγ hr hp₁
   rcases hh.eq_or_lt with h0 | hpos
   · exact stability_uniform hl hδ hμ hτ hh hγ hp hr (Or.inr (Or.inl h0.symm))
@@ -935,7 +1019,16 @@ theorem global_power (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
   have ha := div_pos hδ hμ
   have hb := div_pos hq hv
   have w : Asymmetric.LogRates (δ/μ) (z/v) (1-1/(1+h*z)) γ p ((z/v)/(δ/μ)) :=
-    ⟨ha,hbound.1,hb,hβ,hβ',hγ,hp,hp₁,div_pos hb ha,rfl,hbound.2.1,hβp,hbound.2.2.1⟩
+    ⟨ha,hbound.1,hb,hβ,hβ',hγ,hp,hp₁.le,div_pos hb ha,rfl,hbound.2.1,hβp,hbound.2.2.1⟩
+  obtain ⟨θ,hlow,hupp,hmix,hprod⟩ := hbound.2.2.2
+  have hθ := (mul_pos hβp (sub_pos.mpr hp₁)).trans_le hlow
+  have hs : Stable (Recip.Orbit (δ/μ) (z/v) (1-1/(1+h*z)) γ p) unitState := by
+    rcases w.hsmall.eq_or_lt with he | hlt
+    · rw [he,one_mul] at hmix
+      have heq : θ = 1-1/(1+h*z) := by linarith only [hupp,hmix]
+      rw [heq] at hprod
+      exact w.power_stable hprod
+    exact w.stable hlt
   have hu : recover v z unitState = (v,1,z) := by simp [recover,unitState]
   have hn : normalize v z (v,1,z) = unitState := by
     simp [normalize,unitState,show v ≠ 0 from hv.ne',hz.ne']
@@ -943,7 +1036,7 @@ theorem global_power (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
   · intro ε hε
     obtain ⟨η,hη,hrec⟩ := Metric.continuousAt_iff.mp
       ((recover_cont v z).continuousAt (x := unitState)) ε hε
-    obtain ⟨d,hd,hstable⟩ := w.power_stable hbound.2.2.2 η hη
+    obtain ⟨d,hd,hstable⟩ := hs η hη
     obtain ⟨d',hd',hnorm⟩ := Metric.continuousAt_iff.mp
       ((normalize_cont v z).continuousAt (x := (v,1,z))) d hd
     refine ⟨d',hd',?_⟩
@@ -959,13 +1052,34 @@ theorem global_power (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
     simpa only [hu, recover_scaled hμ hv' hz] using hrec h₁
   · intro x hx
     have ht : Tendsto (fun t : ℝ => μ*t) atTop atTop := tendsto_id.const_mul_atTop hμ
-    have h₁ := (w.power_attracts hbound.2.2.2 _ (Recip.scaled_orbit hx hγ hμ hv hq hh he₁ he₂)).comp ht
+    have h₁ := (w.interpolated_attracts hθ hlow hupp hmix hprod _
+      (Recip.scaled_orbit hx hγ hμ hv hq hh he₁ he₂)).comp ht
     have h₂ := (recover_cont v z).continuousAt.tendsto.comp h₁
     have hv' : 0 < v := hv
     change Tendsto x atTop (𝓝 (v,1,z))
     change Tendsto (fun t => recover v z (scaled μ v z x (μ*t))) atTop
       (𝓝 (recover v z unitState)) at h₂
     simpa only [hu, recover_scaled hμ hv' hz] using h₂
+
+#check stability_interpolated
+#print axioms stability_interpolated
+#print axioms power_to_interpolated
+
+/-- Transfer the comparison to the original variables for every positive
+γ and nonnegative p. The high-power theorem covers p ≥ 1. -/
+theorem global_power (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
+    (hτ : 0 < τ) (hh : 0 ≤ h) (hγ : 0 < γ) (hp : 0 ≤ p)
+    (hr : 1 < l*τ/(δ*μ))
+    (hbound : powerCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+      (1-1/(1+h*bridgeQ l δ μ τ h)) γ p) :
+    Stable (Forward l δ μ τ h γ p) (center l δ μ τ h) ∧
+    Attracts (Forward l δ μ τ h γ p) (center l δ μ τ h) := by
+  apply stability_interpolated hl hδ hμ hτ hh hγ hp hr
+  obtain ⟨_,hq,_,_⟩ := bridge_equilibrium hl hδ hμ hτ hh hr
+  have hpos : 0 < 1+h*bridgeQ l δ μ τ h := by positivity
+  exact power_to_interpolated
+    (sub_nonneg.mpr ((div_le_one hpos).mpr (le_add_of_nonneg_right (mul_nonneg hh hq.le))))
+    (sub_lt_self _ (div_pos one_pos hpos)) hp hbound
 
 #check global_power
 #print axioms global_power
@@ -1150,4 +1264,208 @@ theorem power_double_facts :
 
 #print axioms power_double_endpoint
 #print axioms power_double_facts
+end ReducedModel
+
+namespace ReducedModel
+
+/-- Both interpolation constraints bind at θ = 41/450. -/
+theorem interpolated_example :
+    let sol := Forward (23/225) (1/10) 1 (500/409) (40950/409) (1/10) (8/13)
+    Stable sol (1,1,1/450) ∧ Attracts sol (1,1,1/450) := by
+  have hc : interpolatedCondition (1/10) (1/450) (91/500) (1/10) (8/13) := by
+    refine ⟨by norm_num, by norm_num, by norm_num, 41/450, ?_⟩
+    norm_num [min_def]
+  have h := stability_interpolated (l := 23/225) (δ := 1/10) (μ := 1)
+    (τ := 500/409) (h := 40950/409) (γ := 1/10) (p := 8/13)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num [bridgeV,bridgeQ] at hc ⊢; exact hc)
+  have he : center (23/225) (1/10) 1 (500/409) (40950/409) =
+      (1,1,1/450) := by norm_num [center,bridgeQ,bridgeV]
+  rw [he] at h
+  exact h
+
+theorem interpolated_separation :
+    let a : ℝ := 1/10
+    let b : ℝ := 1/450
+    let β : ℝ := 91/500
+    let γ : ℝ := 1/10
+    let p : ℝ := 8/13
+    let θ : ℝ := 41/450
+    let T := (1-a)*(b/a)/a
+    let K := T+β*(1-p)/γ
+    K = 9/10 ∧ K*(1-θ) = 1-β ∧ K*(T+θ/min a γ) = 1 ∧
+    β*(1-p) < θ ∧ θ < β ∧
+    ¬ (1 ≤ p+γ ∨ (40950:ℝ)/409 = 0 ∨
+      min (1/(1+γ)) (Slower.cutoff b γ) ≤ a ∨ boxCondition a b β γ ∨
+      quarterCondition a b β γ ∨ squareCondition a b β ∨ wideCondition a b β ∨
+      logCondition a b β γ p ∨ powerCondition a b β γ p) := by
+  intro a b β γ p θ T K
+  have hs := square_separation (a := a) (b := b) (γ := γ)
+    (h := 40950/409) (p := p) (β := β)
+    (by norm_num [a]) (by norm_num [b]) (by norm_num [γ]) (by norm_num [γ])
+    (by norm_num [p,γ]) (by norm_num)
+  have h₁ : ¬squareCondition a b β := by norm_num [squareCondition,a,b,β]
+  have h₂ : ¬wideCondition a b β := by norm_num [wideCondition,a,b,β]
+  have h₃ : ¬logCondition a b β γ p := by norm_num [logCondition,a,b,β,γ,p]
+  have h₄ : ¬powerCondition a b β γ p := by norm_num [powerCondition,a,b,β,γ,p,min_def]
+  refine ⟨?_,?_,?_,?_,?_,by tauto⟩ <;> norm_num [K,T,θ,a,b,β,γ,p,min_def]
+
+#print axioms interpolated_example
+#print axioms interpolated_separation
+end ReducedModel
+
+namespace ReducedModel
+noncomputable section
+
+/-- Two scalar inequalities with no auxiliary coefficient to choose. -/
+def envelopeCondition (a b β γ p : ℝ) : Prop :=
+  let T := (1-a)*(b/a)/a
+  let K := T+β*(1-p)/γ
+  let σ := min a γ
+  a < 1 ∧ γ ≤ 1 ∧ K*(T+β*(1-p)/σ) ≤ 1 ∧ K*(1+σ*T) ≤ 1-β+σ
+
+theorem envelope_iff {a b β γ p : ℝ} (ha : 0 < a) (hb : 0 < b) (hβ : 0 ≤ β)
+    (hβ' : β < 1) (hg : 0 < γ) (hp : 0 ≤ p) (hp' : p ≤ 1) :
+    envelopeCondition a b β γ p ↔ interpolatedCondition a b β γ p := by
+  let T := (1-a)*(b/a)/a
+  let B := β*(1-p)
+  let K := T+B/γ
+  let σ := min a γ
+  have hs : 0 < σ := lt_min ha hg
+  have hB : 0 ≤ B := mul_nonneg hβ (sub_nonneg.mpr hp')
+  have hB' : B ≤ β := mul_le_of_le_one_right hβ (sub_le_self 1 hp)
+  have hk (ha' : a < 1) : 0 < K := add_pos_of_pos_of_nonneg
+    (div_pos (mul_pos (sub_pos.mpr ha') (div_pos hb ha)) ha) (div_nonneg hB hg.le)
+  constructor
+  · rintro ⟨ha',hg',h₁,h₂⟩
+    change K*(T+B/σ) ≤ 1 at h₁
+    have hu : K ≤ T+B/σ := add_le_add le_rfl
+      (div_le_div_of_nonneg_left hB hs (min_le_right _ _))
+    have hK : K ≤ 1 := by
+      by_contra! h
+      have hh := mul_lt_mul_of_pos_left (h.trans_le hu) (hk ha')
+      linarith only [h₁,hh,h]
+    exact ⟨ha',hg',hK,(interpolation_iff hs (hk ha') hK hB' hβ').mpr ⟨h₁,h₂⟩⟩
+  rintro ⟨ha',hg',hK,hex⟩
+  exact ⟨ha',hg',(interpolation_iff hs (hk ha') hK hB' hβ').mp hex⟩
+
+#print axioms envelope_iff
+
+variable {l δ μ τ h γ p : ℝ}
+
+theorem stability_envelope (hl : 0 < l) (hδ : 0 < δ) (hμ : 0 < μ)
+    (hτ : 0 < τ) (hh : 0 ≤ h) (hγ : 0 < γ) (hp : 0 ≤ p)
+    (hr : 1 < l*τ/(δ*μ)) (hc : 1 ≤ p+γ ∨ h = 0 ∨
+      min (1/(1+γ)) (Slower.cutoff (bridgeQ l δ μ τ h / bridgeV l δ μ τ h) γ) ≤ δ/μ ∨
+      boxCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+        (1-1/(1+h*bridgeQ l δ μ τ h)) γ ∨
+      quarterCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+        (1-1/(1+h*bridgeQ l δ μ τ h)) γ ∨
+      squareCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+        (1-1/(1+h*bridgeQ l δ μ τ h)) ∨
+      wideCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+        (1-1/(1+h*bridgeQ l δ μ τ h)) ∨
+      logCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+        (1-1/(1+h*bridgeQ l δ μ τ h)) γ p ∨
+      powerCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+        (1-1/(1+h*bridgeQ l δ μ τ h)) γ p ∨
+      envelopeCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+        (1-1/(1+h*bridgeQ l δ μ τ h)) γ p) :
+    Stable (Forward l δ μ τ h γ p) (center l δ μ τ h) ∧
+    Attracts (Forward l δ μ τ h γ p) (center l δ μ τ h) := by
+  by_cases hs : envelopeCondition (δ/μ) (bridgeQ l δ μ τ h / bridgeV l δ μ τ h)
+      (1-1/(1+h*bridgeQ l δ μ τ h)) γ p
+  · rcases le_total 1 p with hp₁ | hp₁
+    · exact global_high_power hl hδ hμ hτ hh hγ hr hp₁
+    obtain ⟨hv,hq,_,_⟩ := bridge_equilibrium hl hδ hμ hτ hh hr
+    have hpos : 0 < 1+h*bridgeQ l δ μ τ h := by positivity
+    apply stability_interpolated hl hδ hμ hτ hh hγ hp hr
+    exact (envelope_iff (div_pos hδ hμ) (div_pos hq hv)
+      (sub_nonneg.mpr ((div_le_one hpos).mpr (le_add_of_nonneg_right (mul_nonneg hh hq.le))))
+      (sub_lt_self _ (div_pos one_pos hpos)) hγ hp hp₁).mp hs
+  exact stability_power hl hδ hμ hτ hh hγ hp hr (by tauto)
+
+#check stability_envelope
+#print axioms stability_envelope
+
+theorem envelope_example :
+    envelopeCondition (1/10) (1/450) (91/500) (1/10) (8/13) := by
+  norm_num [envelopeCondition,min_def]
+
+#print axioms envelope_example
+end
+end ReducedModel
+
+namespace ReducedModel
+
+/-- All points of a closed segment satisfy the new test alone among the
+ten alternatives, with the first scalar inequality sharp at the upper end. -/
+theorem envelope_segment {γ : ℝ} (hl : 1/10 ≤ γ) (hu : γ ≤ 41/315) :
+    let p := 1-(50/13)*γ
+    let a : ℝ := 1/10
+    let b : ℝ := 1/450
+    let β : ℝ := 91/500
+    let T := (1-a)*(b/a)/a
+    let K := T+β*(1-p)/γ
+    0 ≤ p ∧ K = 9/10 ∧ K*(1+min a γ*T) = 1-β+min a γ ∧
+    (K*(T+β*(1-p)/min a γ) = 1 ↔ γ = 41/315) ∧
+    envelopeCondition a b β γ p ∧
+    ¬ (1 ≤ p+γ ∨ (40950:ℝ)/409 = 0 ∨
+      min (1/(1+γ)) (Slower.cutoff b γ) ≤ a ∨ boxCondition a b β γ ∨
+      quarterCondition a b β γ ∨ squareCondition a b β ∨ wideCondition a b β ∨
+      logCondition a b β γ p ∨ powerCondition a b β γ p) := by
+  intro p a b β T K
+  have hg : 0 < γ := by linarith only [hl]
+  have hmin : min a γ = a := min_eq_left hl
+  have hk : K = 9/10 := by
+    unfold K T a b β p
+    field_simp
+    ring
+  have hp : 0 ≤ p := by unfold p; linarith only [hu]
+  have h₀ : K*(1+min a γ*T) = 1-β+min a γ := by
+    rw [hk,hmin]
+    norm_num [T,a,b,β]
+  have h₁ : K*(T+β*(1-p)/min a γ) ≤ 1 := by
+    rw [hk,hmin]
+    unfold T a b β p
+    linarith only [hu]
+  have hs := square_separation (a := a) (b := b) (γ := γ)
+    (h := 40950/409) (p := p) (β := β)
+    (by norm_num [a]) (by norm_num [b]) hg (by linarith only [hu])
+    (by unfold p; linarith only [hg]) (by norm_num)
+  have h₂ : ¬squareCondition a b β := by norm_num [squareCondition,a,b,β]
+  have h₃ : ¬wideCondition a b β := by norm_num [wideCondition,a,b,β]
+  have h₄ : ¬logCondition a b β γ p := by
+    intro he
+    have ht : K ≤ 1-β := he.2.2
+    rw [hk] at ht
+    norm_num [β] at ht
+  have h₅ : ¬powerCondition a b β γ p := by
+    intro he
+    have ht : K*(T+β/min a γ) ≤ 1 := he.2.2.2
+    rw [hk,hmin] at ht
+    norm_num [T,a,b,β] at ht
+  refine ⟨hp,hk,h₀,?_,⟨by norm_num [a],by linarith only [hu],h₁,h₀.le⟩,by tauto⟩
+  rw [hk,hmin]
+  unfold T a b β p
+  constructor <;> intro he <;> linarith only [he]
+
+theorem stability_envelope_segment {γ : ℝ} (hl : 1/10 ≤ γ) (hu : γ ≤ 41/315) :
+    let sol := Forward (23/225) (1/10) 1 (500/409) (40950/409) γ (1-(50/13)*γ)
+    Stable sol (1,1,1/450) ∧ Attracts sol (1,1,1/450) := by
+  obtain ⟨hp,_,_,_,hc,_⟩ := envelope_segment hl hu
+  have h := stability_envelope (l := 23/225) (δ := 1/10) (μ := 1)
+    (τ := 500/409) (h := 40950/409) (γ := γ) (p := 1-(50/13)*γ)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by linarith only [hl]) hp (by norm_num) (by
+      right; right; right; right; right; right; right; right; right
+      norm_num [bridgeQ,bridgeV] at hc ⊢
+      exact hc)
+  have he : center (23/225) (1/10) 1 (500/409) (40950/409) =
+      (1,1,1/450) := by norm_num [center,bridgeQ,bridgeV]
+  rw [he] at h
+  exact h
+
+#print axioms envelope_segment
+#print axioms stability_envelope_segment
 end ReducedModel

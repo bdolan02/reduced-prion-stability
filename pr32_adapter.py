@@ -45,6 +45,8 @@ LOG = BOX.replace("boxCondition", "logCondition") + " P.p"
 
 
 POWER = LOG.replace("logCondition", "powerCondition")
+INTERPOLATED = LOG.replace("logCondition", "interpolatedCondition")
+ENVELOPE = LOG.replace("logCondition", "envelopeCondition")
 
 
 def comparison(name, theorem, restriction, *, include_basic=True, args="hc"):
@@ -105,6 +107,9 @@ PROOF = "\n".join([
                f"{UNIFORM} ∨ {BOX} ∨ {QUARTER} ∨ {SQUARE} ∨ {WIDE} ∨ {LOG} ∨ {POWER}"),
     comparison("power_threshold", "stability_power_threshold",
                "(1-min (P.delta/P.mu) P.gamma)*R0 P ≤ 1", include_basic=False),
+    comparison("interpolated", "stability_interpolated", INTERPOLATED, include_basic=False),
+    comparison("envelope", "stability_envelope",
+               f"{UNIFORM} ∨ {BOX} ∨ {QUARTER} ∨ {SQUARE} ∨ {WIDE} ∨ {LOG} ∨ {POWER} ∨ {ENVELOPE}"),
     "end Bio.prion_general_incidence_global_stability\n",
 ])
 
