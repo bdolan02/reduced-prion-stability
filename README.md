@@ -4,6 +4,8 @@ When does every positive solution of the autonomous moment equations converge to
 
 **Uniform rate bound.** For $R_0>1$, the [one-fourteenth theorem](uniform-rates/strip/FOURTEENTH.md) proves Lyapunov stability and convergence of every positive solution whenever $a=\delta/\mu\ge1/14$, including equality. It covers every $b=Q_\ast/V_\ast>0$, $p\ge0$, $\gamma>0$ and admissible saturation. A sharper estimate on the past and 138 matched profile pairs cover the new interval. See the [full replay](uniform-rates/strip/REPLAY.md). The five uniform bounds from $1/10$ through $1/14$ are computer-assisted written proofs without Lean verification.
 
+**Positive exponents at equal rates.** Under $R_0>1$, the [positive-exponent theorem](positive-exponent/PROOF.md) gives Lyapunov stability and convergence of every positive solution for $a=b>0$, $\beta=1/2$, $p\ge1/2$ and $0<\gamma\le b/4$. In particular it covers $p=1/2$ and $\gamma=b/4$ all the way down to arbitrarily small positive $b$. The proof keeps the sign of a difference inside the energy integral and bounds the remaining error on compact limit sets. This is a written proof with [exact checks](positive-exponent/VERIFICATION.md). The unrestricted problem remains open.
+
 **Unequal rates with $p=0$.** Under $R_0>1$, the [unequal-rate theorem](unequal-rates/PROOF.md) proves Lyapunov stability and convergence for every $b>0$ with $3/4\le a/b\le5/4$, $0\le\beta\le2/3$ and $0<\gamma\le b/4$. Here $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. A choice of the logarithmic coefficient cancels the dependence of the energy derivative on $x$ in the small-rate argument. This is a written proof with [exact checks](unequal-rates/VERIFICATION.md). The unrestricted problem remains open.
 
 **Equal rates with $p=0$.** For $R_0>1$, the [equal-rate theorem](equal-rates/PROOF.md) proves Lyapunov stability and convergence for every $a=b>0$ when $0\le\beta\le1/2$ and $0<\gamma\le b/4$. Here $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. In particular the endpoint $\beta=1/2$, $\gamma=b/4$ holds even as $b$ tends to zero. The proof gives explicit estimates through $b=3/20$ and includes the complementary rates. It is a written argument with [exact supporting checks](equal-rates/VERIFICATION.md). The unrestricted problem remains open.
@@ -205,6 +207,8 @@ Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 These supplements are separate from the main note submitted in [Left to Solve biology PR 245](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/245). They are written mathematical arguments. The pull request is a contribution for human review.
 
 ## Reproduce the calculations
+
+Run `python3 -I -B positive-exponent/verify.py` to reproduce the [positive-exponent algebra and coefficient checks](positive-exponent/VERIFICATION.md).
 
 Run `python3 -I -B unequal-rates/verify.py` to reproduce the [unequal-rate algebra and coefficient checks](unequal-rates/VERIFICATION.md).
 

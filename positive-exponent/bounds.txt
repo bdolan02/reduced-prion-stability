@@ -1,0 +1,34 @@
+PASS degree 14 Taylor bounds with geometric tails for logs and e
+low excursion d squared 13/128 <= 64/625 margin 67/80000
+comparison rate 213/100 <= 175/82 margin 17/4100
+negative logarithm 4981/10000 < 1/2 margin 19/10000
+exponential bound 898359897607108515349708854692225047469393/726378162979711309420953600000000000000000 < 31/25 margin 2349024487733508332273609307774952530607/726378162979711309420953600000000000000000
+lower M 22/25 <= 143/160 margin 11/800
+upper C, squared comparison 13/8 < 1024/625 margin 67/5000
+lower yhat 83/100 <= 71/85 margin 9/1700
+upper yhat 27/17 <= 8/5 margin 1/85
+R 1280/1411 <= 91/100 margin 401/141100
+R at negative v 10/17 <= 3/5 margin 1/85
+C_v 13/50 <= 13/50 margin 0
+graph lower tail denominator 54/17 <= 16/5 margin 2/85
+PASS (7) coefficients 7/20 51/400 1/4
+very small h -3/200 < 0 margin 3/200
+convex comparison at 1/10 -9/100 <= 1/20 margin 7/50
+p C_v / (b rho) 57/50 < 1000/873 margin 239/43650
+A below 1 89/100 <= 89/100 margin 0
+A above 1 253/200 <= 253/200 margin 0
+additional gain above 1 11/50 < 550/2483 margin 187/124150
+sum above 1 253/200 < 34/25 margin 19/200
+coefficient on d 73/100 < 11/15 margin 1/300
+first term factor 191/166 < 29/25 margin 39/4150
+net factor 159/200 < 1 margin 41/200
+cubic cost on L 637/78125 <= 9/1000 margin 529/625000
+cubic cost on T 12544/78125 <= 161/1000 margin 273/625000
+secant 64/83 <= 39/50 margin 37/4150
+log secant 361/415 < 87/100 margin 1/8300
+log yhat 2000/1411 <= 71/50 margin 181/70550
+G delta / b left 21/100 <= 211/1000 margin 1/1000
+square completion on T 2555787/140000000 <= 19/1000 margin 104213/140000000
+L retained 11/100 <= 237/2000 margin 17/2000
+T retained 7/100 <= 7/100 margin 0
+PASS (9) lower bounds on Y^2, L and T 7/20 11/100 7/100
