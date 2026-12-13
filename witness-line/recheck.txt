@@ -1,0 +1,39 @@
+Taprooted chart data, SHA256 a1068d06904870fb14d74c3111c4a2c57fc0c7313d5c20a466dc4f6a558c09dc
+27 cyclic seams, 243 polynomial endpoints matched
+row  ceil(10^6 * (e0/b0, e1/b1, e2/b2, D1, D2))  crossing test
+00       2  629608  524382   83403   66838 down
+01       2  492419  407729   36097   24519 below
+02       2  339664  276490   52261   29963 below
+03       2  178108  141492   81800   53668 below
+04       3  290468  254763   77309   53609 below
+05       4  211551  221290   44812   32186 below
+06       4   84460  139186   18984   13886 below
+07       4   33717  105018    9905    7727 below
+08       4   27605  104631    6144    6801 below
+09       3   27469   87101    6660    7241 below
+10       2   17759   45054    6311    6388 below
+11       2   34240   86083    7789    7188 below
+12       2   48565  118707    9440    8759 below
+13       2   60790  144420   10924   10341 below
+14       2   70848  164874   12216   11636 below
+15       2   82583  183881   18401   16372 below
+16       2   97945  202720   36406   29356 H>0
+17       2  112083  218438   53094   40904 above
+18       2  143502  243395   85355   60806 above
+19       2  182350  273223  111068   78510 above
+20       1  269927  334930  187708  132367 above
+21       2  437293  449719  373051  261088 above
+22       2  612927  561003  504070  340154 above
+23       2  856276  721311  703716  477612 above
+24       2  890077  736434  532302  364805 above
+25       2  811311  671526  308673  215649 above
+26       1  687677  574770  146470  107554 above
+min determinant lower bound >= 55183/1000000000000
+max e0/b0 row 06 ceiling in millionths 4 ceiling in trillionths 3974514
+max e1/b1 row 24 ceiling in millionths 890077 ceiling in trillionths 890076108331
+max e2/b2 row 24 ceiling in millionths 736434 ceiling in trillionths 736433917389
+max D1 row 23 ceiling in millionths 703716 ceiling in trillionths 703715855630
+max D2 row 23 ceiling in millionths 477612 ceiling in trillionths 477611250487
+exact period enclosure endpoints 1975542314572421875/1073913386967296 1975542314572421875/1073570261032704
+outward rounded in millionths 1839573226 1840161177
+PASS

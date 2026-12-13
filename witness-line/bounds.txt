@@ -1,0 +1,41 @@
+PASS equilibrium, normalized parameters, comparison points and endpoints
+crude v bound 526849/525312 < 1003/1000 margin 4867/65664000
+tanh slope 49/100 < 2999471/6000000 margin 59471/6000000
+comparison distance squared 32/15625 <= 529/250000 margin 17/250000
+J barrier 1001/65664000 < 49/3125000 margin 89411/205200000000
+C growth factor 5397/2500 <= 54/25 margin 3/2500
+excursion rate 99 <= 3282575/32832 margin 32207/32832
+lower excursion 803429419/704000000 < 23/20 margin 6170581/704000000
+log excess 1/1024 <= 1/1000 margin 3/128000
+absolute exponent 4604/64125 < 9/125 margin 13/64125
+negative u square 94213/81920 <= 1151/1000 margin 1923/2048000
+positive square by Taylor 9/16 <= 2/3 margin 5/48
+PASS logarithms and exponential endpoints including both chord bounds
+K lower 256 < 13183843/51300 margin 51043/51300
+K upper 26316387/50000 < 527 margin 33613/50000
+R lower 499/500 <= 16367/16384 margin 1971/2048000
+cost on G squared 1/420249600 <= 1/1000 margin 2101243/2101248000
+cost on K*T 590463/25000000 <= 1/40 margin 34537/25000000
+xi 6851/4014080 <= 1/500 margin 29429/100352000
+coefficient on exp(s) 9/8192 < 11/10000 margin 7/5120000
+kernel remainder through 0 -3920121/4096000 < -9/10 margin 233721/4096000
+kernel remainder through 12 -762093/4096000 < 0 margin 762093/4096000
+kernel remainder through 16 290583/4096000 < 2/25 margin 37097/4096000
+constant part 257531/256500 <= 101/100 margin 767/128250
+sqrt part 51301/23750 <= 11/5 margin 949/23750
+reverse decay 23/25 < 14471/15625 margin 96/15625
+reverse slope 7/5 < 223053/156250 margin 4303/156250
+reverse peak 1337/575 < 117/50 margin 17/1150
+reverse at c=9 -67/100 < 0 margin 67/100
+reverse near 276939/3200000 <= 9/100 margin 11061/3200000
+reverse far 10800621/2560000000 <= 1/200 margin 1999379/2560000000
+exponential cost 19968/6412375 <= 1/250 margin 11363/12824750
+d/D 134919/263419 <= 513/1000 margin 214947/263419000
+d + D 194/125 <= 194/125 margin 0
+forward peak 110899/49900 < 23/10 margin 3871/49900
+forward nonnegative v 1780082030727/2504833984375 <= 18/25 margin 23398438023/2504833984375
+negative v cubic 32783/40960 <= 81/100 margin 1973/204800
+forward negative v 1038336/1282475 < 41/50 margin 26587/2564950
+integral total 103/125 <= 103/125 margin 0
+final dissipation on K*T 3/20 <= 151/1000 margin 1/1000
+PASS rational estimates

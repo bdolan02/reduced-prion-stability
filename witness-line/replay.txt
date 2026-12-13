@@ -1,0 +1,6 @@
+identities.txt matched 15 lines
+bounds.txt matched 41 lines
+tube.txt matched 34 lines
+recheck.txt matched 39 lines
+Both implementations agree on all 135 rounded chart bounds.
+All four exact checks passed.

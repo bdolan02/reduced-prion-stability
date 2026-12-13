@@ -1,0 +1,15 @@
+PASS D times log y derivative expanded terms 4
+PASS D times S derivative expanded terms 12
+PASS D times derivative of S+a*u expanded terms 8
+PASS characteristic polynomial expanded terms 10
+PASS Hurwitz difference expanded terms 9
+PASS rescaled x numerator expanded terms 3
+PASS rescaled H after multiplying by 1+m*K expanded terms 8
+PASS rescaled log W numerator after dividing by gamma expanded terms 5
+PASS potential partial u expanded terms 14
+PASS mixed cost expanded terms 18
+PASS D times r derivative expanded terms 10
+PASS B partial u expanded terms 3
+PASS B partial v expanded terms 3
+PASS kernel in equation (5) expanded terms 33
+PASS negative energy derivative times b*D in equation (6) expanded terms 37
