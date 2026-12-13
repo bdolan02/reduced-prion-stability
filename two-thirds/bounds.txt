@@ -1,0 +1,64 @@
+PASS exponential and logarithm bounds by rational Taylor enclosures
+upper log 173/700 <= 1/4 margin 1/350
+upper log squared 29929/35000 <= 43/50 margin 171/35000
+positive u in (2) 109/5040 < 3/40 margin 269/5040
+negative u through one in (2) 109/10080 < 3/160 margin 1/126
+at p=1/t in (2) 61/2520 < 1/40 margin 1/1260
+negative tail after 16 in (2) 109/120 < 34/35 margin 53/840
+maximum curvature bound 405741/410000 < 1 margin 4259/410000
+absorb beta p term 43/400 < 99/400 margin 7/50
+upper barrier at 29/20 31/48 < 524919/800000 margin 24757/2400000
+upper barrier at 7/5 9/16 < 27022/46875 margin 10477/750000
+excursion through ratio 1 827/1300 <= 16/25 margin 1/260
+excursion through ratio 5/4 66/95 <= 7/10 margin 1/190
+exponent in (4) 89/300 <= 3/10 margin 1/300
+q slope 47/160 <= 3/10 margin 1/160
+m minus ell C 119/200 < 25/42 margin 1/4200
+yhat lower 16/25 <= 25/39 margin 1/975
+yhat upper 74/39 <= 19/10 margin 1/390
+R 725/357 <= 21/10 margin 247/3570
+Q0 and negative-v R 35/39 <= 9/10 margin 1/390
+C over positive v 30/37 <= 41/50 margin 17/1850
+L gain at 3/4 83/500 <= 93/560 margin 1/14000
+L gain at 1 1/5 <= 1/5 margin 0
+L gain at 5/4 1/5 <= 25/112 margin 13/560
+mixed term at negative v 9/28 <= 13/14 margin 17/28
+mixed secant 145/96 <= 38/25 margin 23/2400
+mixed log bound 135/112 <= 121/100 margin 13/2800
+reverse gain 21/50 <= 713/1680 margin 37/8400
+reverse coefficient 200/357 <= 281/500 margin 317/178500
+reverse cost divided by ell squared 61510619/1881600000 <= 1/25 margin 13753381/1881600000
+A_s at s<=0 25/24 <= 6/5 margin 19/120
+A_s at s>=0 6/5 <= 6/5 margin 0
+absorption of both errors in (8) 327417/59500 < 14 margin 505583/59500
+no tail for ell<=1 9/10 <= 13/14 margin 1/35
+no tail through three 155/168 <= 13/14 margin 1/168
+tail intercept 11/56 <= 197/1000 margin 1/1750
+tail triangle 38809/1700000 <= 23/1000 margin 291/1700000
+negative v L reserve 1/100 < 49/1500 margin 17/750
+reverse T reserve 1/100 < 219/1600 margin 203/1600
+local intercept 145/168 <= 13/14 margin 11/168
+local M 49/50 < 1377/1400 margin 1/280
+nearby comparison on negative u 19/20 <= 571/600 margin 1/600
+tail secant bound at ell C=0 38809/1700000 <= 23/1000 margin 291/1700000
+tail secant bound at ell C=1/3 6713281/15300000 <= 1319/3000 margin 13619/15300000
+large negative u slope factor 163/100 <= 131/80 margin 3/400
+large negative u after reserve 13/200 < 329471/5000000 margin 4471/5000000
+product term at positive v 5/168 <= 10543/14000 margin 30379/42000
+forward mixed gain 14/25 <= 241/420 margin 29/2100
+mixed cost 78125/14017536 <= 3/500 margin 747527/1752192000
+nonnegative v, integral 441/1000 <= 9/20 margin 9/1000
+nonnegative v, M cost 887/800 <= 111/100 margin 1/800
+nonnegative v, correction 505161/3200000 < 4/25 margin 6839/3200000
+negative s absorption 119/156 < 14 margin 2065/156
+negative s through five 55/56 < 1 margin 1/56
+negative s beyond five, gap 3/10 < 17/56 margin 1/280
+negative s beyond five 207/250 < 1 margin 43/250
+negative segment (12) 57/500 <= 57/500 margin 0
+negative u and v, T reserve 1/100 < 27/400 margin 23/400
+positive segment Y squared (13) 3/10 <= 3/10 margin 0
+positive segment mixed (13) 57/250 <= 57/250 margin 0
+chord loss 2/75 <= 27/1000 margin 1/3000
+Y squared after reserve 309/500 <= 433/700 margin 1/1750
+last Cauchy comparison 28988/39375 < 103/125 margin 3457/39375
+PASS endpoint arithmetic and 1/100 reserve on every branch
