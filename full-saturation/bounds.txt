@@ -1,0 +1,59 @@
+PASS exponential and logarithm bounds by rational Taylor enclosures
+upper log 167/700 <= 6/25 margin 1/700
+upper log squared 27889/35000 <= 81/100 margin 461/35000
+positive u in (2) 43/2240 < 3/40 margin 25/448
+negative u through one in (2) 43/4480 < 3/160 margin 41/4480
+at p=1/t in (2) 47/2240 < 1/40 margin 9/2240
+negative tail after 18 in (2) 43/40 < 1269/1120 margin 13/224
+concavity threshold 3/4 <= 1 margin 1/4
+maximum curvature bound 405741/410000 < 1 margin 4259/410000
+absorb beta p term 81/800 < 33/100 margin 183/800
+square root at barrier 2809/10000 < 2/7 margin 337/70000
+upper barrier 14/25 < 27022/46875 margin 772/46875
+excursion 7/10 <= 7/10 margin 0
+exponent in (4) 47/200 < 6/25 margin 1/200
+lower tangent for M 22/25 <= 22/25 margin 0
+upper chord for M 142/125 <= 57/50 margin 1/250
+absolute q slope 57/200 <= 57/200 margin 0
+curvature at positive v 4/5 < 1 margin 1/5
+f1 lower 227/250 <= 229/252 margin 23/31500
+absolute log w below one 1/2 <= 3/5 margin 1/10
+centered log width 3/4 <= 3/4 margin 0
+logarithm cost b|N|/|G| 115/504 <= 23/100 margin 23/12600
+scalar factor in (7) 69/100 <= 489/700 margin 3/350
+coefficient of r squared 1/2 <= 1/2 margin 0
+k C_v 7/45 <= 39/250 margin 1/2250
+log derivative loss 325/681 <= 12/25 margin 47/17025
+reverse q loss 282/625 < 19/25 margin 193/625
+relative entropy on h>w 2/21 <= 3/4 margin 55/84
+absorb logarithmic correction 7/4 <= 227/125 margin 33/500
+reverse p term 16375/8172 <= 21/10 margin 3931/40860
+larger theta term 561/200 <= 281/100 margin 1/200
+both reverse p costs 491/100 < 14 margin 909/100
+negative-v correction relative to k 1/4 < 69/100 margin 11/25
+reverse triangle 10/11 <= 91/100 margin 1/1100
+reverse strict margin 9/100 <= 9/100 margin 0
+reverse square reserve 3/20 < 69/100 margin 27/50
+Taylor quadratic coefficient 9/16 < 2/3 margin 5/48
+forward p term including lower segment 4375/8172 < 14 margin 110033/8172
+short M chord 1031/1000 <= 26/25 margin 9/1000
+short q slope 13/50 <= 13/50 margin 0
+v>=0 product delta 217/1500 <= 29/200 margin 1/3000
+v>=0 product square 31/3600 <= 9/1000 margin 7/18000
+v>=0 C term 26/125 <= 26/125 margin 0
+v>=0 d term 2366/15625 <= 19/125 margin 9/15625
+v>=0 correction 13/100 <= 13/100 margin 0
+v>=0 delta remains 29/200 < 69/100 margin 109/200
+v>=0 after square reserve 3/20 < 191/1000 margin 41/1000
+v<0 rho zeta T0 squared 8/5 <= 8/5 margin 0
+v<0 rho zeta T0 200/271 < 37/50 margin 27/13550
+v<0 product square 17/750 <= 23/1000 margin 1/3000
+v<0 absorb T0 57/50 <= 57/50 margin 0
+v<0 T0 coefficient 57/50 < 2 margin 43/50
+v<0 T0 squared cost 57/500 <= 57/500 margin 0
+v<0 strict margin 11/1000 <= 11/1000 margin 0
+v<0 alpha plus two 7/3 <= 7/3 margin 0
+v<0 X terms 583737/2000000 <= 293/1000 margin 2263/2000000
+v<0 delta remains 34/125 < 69/100 margin 209/500
+v<0 after square reserve 3/20 < 187/500 margin 28/125
+PASS endpoint arithmetic, 3/20 square reserve and strict graph margins

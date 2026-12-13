@@ -1,0 +1,34 @@
+PASS characteristic polynomial expanded terms 10
+PASS Hurwitz lower bound gap expanded terms 3
+PASS implicit derivative times w expanded terms 12
+PASS R quotient numerator expanded terms 2
+PASS second derivative numerator expanded terms 4
+PASS graph curvature comparison expanded terms 3
+PASS D S prime expanded terms 9
+PASS upper comparison slack expanded terms 2
+PASS excursion comparison slack expanded terms 4
+PASS D times derivative of S+b Phi expanded terms 12
+PASS maximum comparison at the critical point expanded terms 3
+PASS centered form of r expanded terms 10
+PASS D u prime expanded terms 4
+PASS D r prime expanded terms 22
+PASS r partial v expanded terms 4
+PASS zeta partial v expanded terms 6
+PASS J partial v expanded terms 6
+PASS H partial v expanded terms 18
+PASS D minus twice k expanded terms 1
+PASS signed integral kernel (5) expanded terms 80
+PASS diagonal J expanded terms 10
+PASS energy derivative before splitting expanded terms 102
+PASS full dissipation (6) expanded terms 102
+PASS sign of correction in (6) expanded terms 2
+PASS normalized kernel multiplier times w expanded terms 4
+PASS reversed A_s identity times w f1 expanded terms 21
+PASS smaller theta comparison expanded terms 3
+PASS larger theta comparison expanded terms 3
+PASS forward majorant times w f1 expanded terms 16
+PASS product derivative expanded terms 6
+PASS square derivative expanded terms 3
+PASS mixed correction slack expanded terms 3
+PASS negative-v exponential difference expanded terms 2
+PASS negative-v square bound slack expanded terms 3

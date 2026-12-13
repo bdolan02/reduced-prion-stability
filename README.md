@@ -4,6 +4,8 @@ When does every positive solution of the autonomous moment equations converge to
 
 **Uniform rate bound.** For $R_0>1$, the [one-fourteenth theorem](uniform-rates/strip/FOURTEENTH.md) proves Lyapunov stability and convergence of every positive solution whenever $a=\delta/\mu\ge1/14$, including equality. It covers every $b=Q_\ast/V_\ast>0$, $p\ge0$, $\gamma>0$ and admissible saturation. A sharper estimate on the past and 138 matched profile pairs cover the new interval. See the [full replay](uniform-rates/strip/REPLAY.md). The five uniform bounds from $1/10$ through $1/14$ are computer-assisted written proofs without Lean verification.
 
+**Full saturation range at equal rates.** The [equal-rate theorem](full-saturation/PROOF.md) proves Lyapunov stability and convergence of every positive solution for $a=b>0$, $0\le\beta<1$, every $p\ge0$ and $0<\gamma\le b/4$. Here $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. Since $R_0=2/(1-\beta)$, this covers every finite $R_0\ge2$ compatible with those conditions. Centering the logarithm at a moving reference point controls the energy even as $\beta$ tends to one. The argument uses the earlier computer-assisted theorem for $a\ge1/14$. See the [checks and dependencies](full-saturation/VERIFICATION.md). The unrestricted problem remains open.
+
 **Saturation through two thirds.** For $R_0>1$, the [two-thirds theorem](two-thirds/PROOF.md) proves Lyapunov stability and convergence of every positive solution for $b>0$, $3/4\le a/b\le5/4$, $0\le\beta\le2/3$, every $p\ge0$ and $0<\gamma\le b/4$. Here $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. The proof extends the saturation range at positive incidence exponents by sharpening a maximum estimate and adjusting the energy on each side of $z=1$. It uses the earlier computer-assisted theorem for $a\ge1/14$. See the [checks and dependencies](two-thirds/VERIFICATION.md). The unrestricted problem remains open.
 
 **Unequal rates and all incidence exponents.** For $R_0>1$, the [rate interval theorem](rate-interval/PROOF.md) proves Lyapunov stability and convergence of every positive solution for $b>0$, $3/4\le a/b\le5/4$, $0\le\beta\le1/2$, every $p\ge0$ and $0<\gamma\le b/4$. Here $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. A sharper bound on the delayed variable extends the equal-rate argument to both endpoints. This written proof uses the earlier computer-assisted theorem for $a\ge1/14$. See the [checks and dependencies](rate-interval/VERIFICATION.md). The unrestricted problem remains open.
@@ -215,6 +217,8 @@ Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 These supplements are separate from the main note submitted in [Left to Solve biology PR 245](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/245). They are written mathematical arguments. The pull request is a contribution for human review.
 
 ## Reproduce the calculations
+
+Run `python3 -I -B full-saturation/verify.py` to reproduce the [full-saturation algebra and coefficient checks](full-saturation/VERIFICATION.md).
 
 Run `python3 -I -B two-thirds/verify.py` to reproduce the [two-thirds algebra and coefficient checks](two-thirds/VERIFICATION.md).
 
