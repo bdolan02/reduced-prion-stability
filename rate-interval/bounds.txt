@@ -1,0 +1,94 @@
+PASS exponential and logarithm bounds by rational Taylor enclosures
+upper log 173/700 <= 1/4 margin 1/350
+upper log squared 29929/35000 <= 43/50 margin 171/35000
+positive u in (2) 31/1680 < 3/20 margin 221/1680
+negative u up to six in (2) 31/3360 < 3/280 margin 1/672
+negative tail in (2) 31/40 < 117/140 margin 17/280
+absorb beta p term 43/400 < 111/400 margin 17/100
+upper barrier at 3/2 31/48 < 19477/30000 margin 17/5000
+upper barrier at 29/20 9/16 < 2313/4000 margin 63/4000
+excursion through ratio 1 3/5 <= 3/5 margin 0
+excursion through ratio 5/4 1693/2500 <= 17/25 margin 7/2500
+exponent in (4) 17/60 <= 29/100 margin 1/150
+lower M 17/20 <= 171/200 margin 1/200
+upper M 117/100 <= 6/5 margin 3/100
+m minus ell C 77/125 < 69/112 margin 1/14000
+yhat lower 33/50 <= 69/104 margin 9/2600
+R for negative v 35/52 <= 337/500 margin 3/3250
+R at C up to 1/4 35/23 <= 153/100 margin 19/2300
+p R squared through p=.4 23409/25000 < 1 margin 1591/25000
+R at C up to 3/20 91/83 <= 11/10 margin 3/830
+p R squared through p=.6 363/500 < 1 margin 137/500
+R at C up to 1/10 14/15 <= 47/50 margin 1/150
+p R squared through p=1 2209/2500 < 1 margin 291/2500
+C over positive v 50/81 <= 31/50 margin 11/4050
+global L gain at 3/4 43/200 <= 4833/22400 margin 17/22400
+local L gain at 3/4 57/200 <= 135/448 margin 183/11200
+global L gain at 5/4 43/200 <= 31/128 margin 87/3200
+local L gain at 5/4 19/40 <= 215/448 margin 11/2240
+mixed secant 25/22 <= 57/50 margin 1/275
+mixed log bound 263/231 <= 57/50 margin 17/11550
+reverse gain 27/125 <= 121/560 margin 1/14000
+reverse coefficient 125/154 <= 203/250 margin 3/9625
+reverse cost divided by ell squared 3467443/46080000 <= 2/25 margin 218957/46080000
+absorption for h up to one 2725/924 <= 4 margin 971/924
+first part for h at least one 8625/2464 <= 351/100 margin 591/61600
+1 over yhat coefficient 625/616 <= 51/50 margin 83/15400
+second part constant 23/64 <= 9/25 margin 1/1600
+second part linear term 8119/3200 <= 127/50 margin 9/3200
+second part in units of ell d_s 254/75 <= 17/5 margin 1/75
+reversed (9) p,beta,ell=('1/10', '0', '3/4') -589/1000 < 0 margin 589/1000
+reversed (9) p,beta,ell=('1/10', '0', '5/4') -339/1000 < 0 margin 339/1000
+reversed (9) p,beta,ell=('1/10', '1/2', '3/4') -953/2000 < 0 margin 953/2000
+reversed (9) p,beta,ell=('1/10', '1/2', '5/4') -303/2000 < 0 margin 303/2000
+reversed (9) p,beta,ell=('1', '0', '3/4') -53/200 < 0 margin 53/200
+reversed (9) p,beta,ell=('1', '0', '5/4') -3/200 < 0 margin 3/200
+reversed (9) p,beta,ell=('1', '1/2', '3/4') -503/200 < 0 margin 503/200
+reversed (9) p,beta,ell=('1', '1/2', '5/4') -753/200 < 0 margin 753/200
+no tail through six 25/28 <= 13/14 margin 1/28
+tail intercept 17/140 <= 61/500 margin 1/1750
+tail triangle 3721/425000 <= 9/1000 margin 13/53125
+curvature for small p 1/2 < 689319/1329409 margin 49229/2658818
+triangle intercept through 1 311/500 <= 137/200 margin 63/1000
+triangle slope through 1 63/50 <= 13/10 margin 1/25
+local K through 1 91/1000 <= 19/100 margin 99/1000
+triangle intercept through 5/4 1369/2000 <= 137/200 margin 1/2000
+triangle slope through 5/4 63/50 <= 253/200 margin 1/200
+local K through 5/4 557/2000 <= 19/64 margin 147/8000
+triangle dominance 3843/6250 <= 137/200 margin 1753/25000
+cost (10) 18769/114240 <= 33/200 margin 403/571200
+large negative u, quadratic gain 54/125 <= 109/252 margin 17/31500
+large negative u, log loss 15/512 <= 3/100 margin 9/12800
+large negative u after reserve 0 < 169959/5000000 margin 169959/5000000
+local M 49/50 <= 2753/2800 margin 9/2800
+local correction a(1-1/e)+ka 536231432894833/5971774153087792 <= 91/1000 margin 900001879519509/746471769135974000
+C_v v over C 123/100 <= 123/100 margin 0
+local T cost 2337/20000 <= 117/1000 margin 3/20000
+local L cost 57/400 <= 143/1000 margin 1/2000
+local L reserve 1/100 < 453/3200 margin 421/3200
+local T reserve 1/100 < 17307/320000 margin 14107/320000
+product cost at positive v 5/112 <= 112099/140000 margin 105849/140000
+forward mixed gain 14/25 <= 1591/2800 margin 23/2800
+nonnegative v, cost on Y squared 2523/8000 <= 17/50 margin 197/8000
+negative segment triangle 17/980 <= 9/250 margin 457/24500
+Forward estimate on 3/4 through 1
+mixed cost 25/10816 <= 3/1000 margin 931/1352000
+yhat upper 20/13 <= 77/50 margin 1/650
+tail constant (12) 154/125 <= 154/125 margin 0
+negative segment (13) 2079/25000 <= 21/250 margin 21/25000
+negative u and v, T reserve 1/100 < 777/4000 margin 737/4000
+positive segment Y squared (14) 39/200 <= 39/200 margin 0
+positive segment mixed (14) 2079/12500 <= 167/1000 margin 17/25000
+Y squared after reserve 723/1000 <= 1013/1400 margin 1/1750
+final square gap after reserve 7/125 < 63701/1125000 margin 701/1125000
+Forward estimate on 1 through 5/4
+mixed cost 78125/11075584 <= 1/125 margin 1309959/1384448000
+yhat upper 87/52 <= 837/500 margin 3/3250
+tail constant (12) 837/625 <= 67/50 margin 1/1250
+negative segment (13) 81/800 <= 51/500 margin 3/4000
+negative u and v, T reserve 1/100 < 39/100 margin 19/50
+positive segment Y squared (14) 21/100 <= 21/100 margin 0
+positive segment mixed (14) 1809/10000 <= 181/1000 margin 1/10000
+Y squared after reserve 177/250 <= 124/175 margin 1/1750
+final square gap after reserve 253/1000 < 506231/2000000 margin 231/2000000
+PASS endpoint arithmetic and 1/100 reserve on every branch

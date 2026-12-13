@@ -4,6 +4,8 @@ When does every positive solution of the autonomous moment equations converge to
 
 **Uniform rate bound.** For $R_0>1$, the [one-fourteenth theorem](uniform-rates/strip/FOURTEENTH.md) proves Lyapunov stability and convergence of every positive solution whenever $a=\delta/\mu\ge1/14$, including equality. It covers every $b=Q_\ast/V_\ast>0$, $p\ge0$, $\gamma>0$ and admissible saturation. A sharper estimate on the past and 138 matched profile pairs cover the new interval. See the [full replay](uniform-rates/strip/REPLAY.md). The five uniform bounds from $1/10$ through $1/14$ are computer-assisted written proofs without Lean verification.
 
+**Unequal rates and all incidence exponents.** For $R_0>1$, the [rate interval theorem](rate-interval/PROOF.md) proves Lyapunov stability and convergence of every positive solution for $b>0$, $3/4\le a/b\le5/4$, $0\le\beta\le1/2$, every $p\ge0$ and $0<\gamma\le b/4$. Here $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. A sharper bound on the delayed variable extends the equal-rate argument to both endpoints. This written proof uses the earlier computer-assisted theorem for $a\ge1/14$. See the [checks and dependencies](rate-interval/VERIFICATION.md). The unrestricted problem remains open.
+
 **Variable saturation at equal rates.** For $R_0>1$ the [variable-saturation theorem](variable-saturation/PROOF.md) gives Lyapunov stability and convergence of every positive solution for $a=b>0$, $0\le\beta\le1/2$, every $p\ge0$ and $0<\gamma\le b/4$. Here $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. With $a=b$, the saturation interval is equivalent to $2\le R_0\le4$. The proof gives a common small-rate estimate and uses the earlier computer-assisted theorem for larger rates. See the [checks and dependencies](variable-saturation/VERIFICATION.md). The unrestricted question remains open.
 
 **Every incidence exponent at equal rates and half saturation.** Under $R_0>1$ the [all-exponent theorem](all-exponents/PROOF.md) proves Lyapunov stability and convergence for every $p\ge0$ when $a=b>0$, $\beta=1/2$ and $0<\gamma\le b/4$. Here $a=\delta/\mu$, $b=Q_\ast/V_\ast$ and $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. These conditions imply $R_0=4$. A product derivative controls the interval $0<p<1/2$ even as $p$ and $b$ tend to zero together. The proof combines [new exact checks](all-exponents/VERIFICATION.md) with the two earlier theorems above and below, including the computer-assisted bound for $a\ge1/14$. The unrestricted problem remains open.
@@ -211,6 +213,8 @@ Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 These supplements are separate from the main note submitted in [Left to Solve biology PR 245](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/245). They are written mathematical arguments. The pull request is a contribution for human review.
 
 ## Reproduce the calculations
+
+Run `python3 -I -B rate-interval/verify.py` to reproduce the [rate-interval algebra and coefficient checks](rate-interval/VERIFICATION.md).
 
 Run `python3 -I -B variable-saturation/verify.py` to reproduce the [variable-saturation algebra and coefficient checks](variable-saturation/VERIFICATION.md).
 
