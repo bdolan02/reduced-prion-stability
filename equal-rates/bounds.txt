@@ -1,0 +1,17 @@
+PASS rational exponential comparisons
+PASS state bounds and slopes 8/5 13/10 13/20 4/5 29/20 7/20
+(6) positive u 117/2000 <= 3/50 slack 3/2000
+(6) all u 819/2000 <= 21/50 slack 21/2000
+(7) constant plus correction -43/3200
+(8) large y 49/250 <= 1/5 slack 1/250
+(9) upper order 21/125 <= 17/100 slack 1/500
+(10) moderate u 16/5 <= 16/5 slack 0
+(10) negative u below -1 12/5 <= 16/5 slack 4/5
+(11) reversed order 12/25 <= 12/25 slack 0
+(12) nonpositive u 29841/130000 <= 23/100 slack 59/130000
+(12) positive u 29841/41600 <= 18/25 slack 111/41600
+(13) u <= v 9/10 <= 19/20 slack 1/20
+(13) v < u <= 0 13/20 <= 19/20 slack 3/10
+(13) v < u and u > 0 19/20 <= 19/20 slack 0
+Residual weights for G^2 and K T 7/20 1/20
+PASS 3/20 matching point, strict square numerator remainder 2

@@ -1,0 +1,16 @@
+PASS characteristic polynomial expanded terms 8
+PASS zero saturation after multiplying by x expanded terms 3
+PASS B_u expanded terms 4
+PASS B_v expanded terms 2
+PASS D S prime expanded terms 9
+PASS upper estimate for D times the z combination expanded terms 7
+PASS D r prime expanded terms 21
+PASS kernel (5) expanded terms 32
+PASS scaled dissipation (4) expanded terms 69
+PASS D E0 prime expanded terms 8
+PASS x D times entropy derivative expanded terms 11
+PASS b x D times (14) expanded terms 23
+PASS x below D expanded terms 7
+PASS 3/20 square completion expanded terms 3
+PASS upper side expanded terms 5
+PASS complete trajectory filter expanded terms 5

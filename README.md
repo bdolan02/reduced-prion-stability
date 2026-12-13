@@ -4,6 +4,8 @@ When does every positive solution of the autonomous moment equations converge to
 
 **Uniform rate bound.** For $R_0>1$, the [one-fourteenth theorem](uniform-rates/strip/FOURTEENTH.md) proves Lyapunov stability and convergence of every positive solution whenever $a=\delta/\mu\ge1/14$, including equality. It covers every $b=Q_\ast/V_\ast>0$, $p\ge0$, $\gamma>0$ and admissible saturation. A sharper estimate on the past and 138 matched profile pairs cover the new interval. See the [full replay](uniform-rates/strip/REPLAY.md). The five uniform bounds from $1/10$ through $1/14$ are computer-assisted written proofs without Lean verification.
 
+**Equal rates with $p=0$.** For $R_0>1$, the [equal-rate theorem](equal-rates/PROOF.md) proves Lyapunov stability and convergence for every $a=b>0$ when $0\le\beta\le1/2$ and $0<\gamma\le b/4$. Here $\beta=\omega M_p Q_\ast/(1+\omega M_p Q_\ast)$. In particular the endpoint $\beta=1/2$, $\gamma=b/4$ holds even as $b$ tends to zero. The proof gives explicit estimates through $b=3/20$ and includes the complementary rates. It is a written argument with [exact supporting checks](equal-rates/VERIFICATION.md). The unrestricted problem remains open.
+
 **Simultaneous small rates.** For $R_0>1$ the [proportional bound](simultaneous/analysis/LINEAR.md) gives Lyapunov stability and convergence for $0<a\le b$ and $0<\gamma\le a/200$, for every $p\ge0$ and admissible saturation. This covers the whole line $a=b$, $\gamma=b/200$, even as $b$ tends to zero. The [extension through ratio two](simultaneous/analysis/TWO.md) covers $1\le a/b\le2$, $0<a\le10^{-10}$ and $0<\gamma\le b/200$. See the [other ranges and proof guide](simultaneous/README.md), including the stronger bound $\gamma\le a/16$ when $p=0$ and $a\le b$. These are written proofs with [supporting checks](simultaneous/CHECKS.md). The unrestricted problem remains open.
 
 **Small exponents for every positive rate.** The [fourth-power](uniform-rates/POLYNOMIAL.md) and [cubic](uniform-rates/CUBIC.md) arguments give stability and convergence for $\gamma\le\max(10^{-7}b^4,10^{-9}b^3)$, without a positive lower bound on $a$. The constants are conservative. At a fixed positive exponent floor, [three uniform bounds](uniform-rates/UNIFORM_RATES.md) also cover small coupling and neighborhoods of both saturation endpoints for all $a>0$.
@@ -201,6 +203,8 @@ Write $b=Q_*/V_*$, $\alpha=(1+hQ_*)^{-1}$ and $\beta=1-\alpha$ as in Section 1.
 These supplements are separate from the main note submitted in [Left to Solve biology PR 245](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/245). They are written mathematical arguments. The pull request is a contribution for human review.
 
 ## Reproduce the calculations
+
+Run `python3 -I -B equal-rates/verify.py` to reproduce the [equal-rate algebra and coefficient checks](equal-rates/VERIFICATION.md).
 
 Run `python3 -I -B uniform-rates/check_short.py` for the ten supplementary checks and `python3 -I -B uniform-rates/strip/verify.py` for the [one-fourteenth replay](uniform-rates/strip/REPLAY.md). The latter compiles two C++ files and checks all four output tables.
 
