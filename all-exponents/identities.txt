@@ -1,0 +1,23 @@
+PASS characteristic polynomial expanded terms 10
+PASS Hurwitz lower bound gap expanded terms 3
+PASS graph differentiated with factor m-C expanded terms 15
+PASS implicit graph derivative, times m yhat expanded terms 15
+PASS R quotient rule numerator expanded terms 2
+PASS second derivative graph numerator expanded terms 4
+PASS D S prime expanded terms 6
+PASS excursion comparison slack expanded terms 4
+PASS integrated S identity expanded terms 6
+PASS D u prime expanded terms 3
+PASS D r prime expanded terms 7
+PASS signed integral kernel (3) expanded terms 24
+PASS diagonal piece of J expanded terms 6
+PASS energy derivative before splitting expanded terms 33
+PASS full dissipation (3) expanded terms 33
+PASS scalar splitting (3) expanded terms 16
+PASS K0 decomposition after rho dstar substitution expanded terms 8
+PASS derivative of product expanded terms 3
+PASS comparison slack expanded terms 11
+PASS below the diagonal before (5) expanded terms 13
+PASS above the diagonal before (8) expanded terms 11
+PASS positive segment expansion expanded terms 4
+PASS final square completion expanded terms 2

@@ -1,0 +1,52 @@
+PASS log and exp bounds by rational Taylor enclosure
+upper log 11/50 <= 11/50 margin 0
+negative log 447/700 < 16/25 margin 1/700
+yhat lower 33/50 <= 69/104 margin 9/2600
+yhat upper 20/13 <= 77/50 margin 1/650
+R 91/69 < 33/25 margin 2/1725
+p R^2 1089/1250 < 1 margin 161/1250
+product derivative cost 198/625 <= 8/25 margin 2/625
+power secant 325/264 <= 31/25 margin 59/6600
+log graph 700/429 <= 41/25 margin 89/10725
+log secant 260/231 <= 113/100 margin 103/23100
+forward gain 0 < 93/1400 margin 93/1400
+reverse gain 9/25 <= 509/1400 margin 1/280
+reverse cost 677443/20160000 <= 7/200 margin 28157/20160000
+sharp forward gain 59/100 <= 417/700 margin 1/175
+forward cost 729/330400 <= 3/1000 margin 1311/1652000
+lower M 223/250 <= 357/400 margin 1/2000
+L coefficient 1/4 <= 351/1400 margin 1/1400
+local L coefficient 39/100 <= 11/28 margin 1/350
+negative v, small h -11/700 < 0 margin 11/700
+negative v, h above 1/10 41/70 <= 59/100 margin 3/700
+chord up to one 6889/1650 <= 1681/400 margin 361/13200
+chord above one 89557/13200 <= 68121/10000 margin 2267/82500
+absorption up to one 9513/4000 <= 475/166 margin 160421/332000
+absorption above one 3703/800 <= 19/4 margin 97/800
+baseline in (6) -829/2800 <= -37/125 margin 1/14000
+p above cut 169/640 < 37/125 margin 511/16000
+graph curvature below cut 43/100 < 156961/358801 margin 267657/35880100
+triangle intercept 1033/2000 <= 13/25 margin 7/2000
+triangle slope 31/25 <= 251/200 margin 3/200
+linear cost (7) 2197/22072 <= 1/10 margin 51/110360
+large negative u, Y terms 17/100 < 6867/40000 margin 67/40000
+large negative u, logarithmic loss 27/1600 <= 17/1000 margin 1/8000
+linear cost, slope 1/10 < 281/2000 margin 81/2000
+local K coefficient 13/56 <= 117/500 margin 13/7000
+C_v v / C 793/625 <= 127/100 margin 3/2500
+C / v 625/964 <= 13/20 margin 2/1205
+local T cost 14859/100000 <= 3/20 margin 141/100000
+local u^2 cost 1521/16000 <= 12/125 margin 3/3200
+local T before I 4/25 < 7549/45000 margin 349/45000
+positive v integrand, squared comparison 6889/6600 <= 168921/160000 margin 63193/5280000
+positive v cost 300391/640000 <= 12/25 margin 6809/640000
+second moment of C_v 127/100 <= 127/100 margin 0
+negative segment near zero 8429/140000 < 1/16 margin 321/140000
+integrated negative segment 89/400 <= 223/1000 margin 1/2000
+negative segment cost 34279/250000 <= 69/500 margin 221/250000
+integrated positive segment 79/160 <= 247/500 margin 1/4000
+positive segment Y^2 cost 17983/100000 <= 9/50 margin 17/100000
+positive segment mixed cost 18669/125000 <= 3/20 margin 81/125000
+remaining Y^2 187/250 <= 131/175 margin 1/1750
+final square 25921/31250 < 67133/62500 margin 15291/62500
+PASS endpoint comparisons for (B) and both orientations in (4)
