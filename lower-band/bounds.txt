@@ -1,0 +1,13 @@
+ok compact bounds and parameter conversion
+ok transfer and negative H cutoff
+ok gap and cutoff 28 30 C 25 J 113/100
+ok gap and cutoff 26 28 C 27 J 61/50
+ok gap and cutoff 24 26 C 29 J 33/25
+ok gap and cutoff 22 24 C 31 J 36/25
+ok gap and cutoff 20 22 C 34 J 79/50
+ok gap and cutoff 18 20 C 38 J 7/4
+ok gap and cutoff 16 18 C 42 J 2
+ok reverse barrier at -25/4
+ok reverse barrier at -23/4
+ok reverse barrier at -21/4
+ok Taylor tails and majorant margins

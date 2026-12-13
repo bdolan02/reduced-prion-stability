@@ -1,0 +1,112 @@
+maximum [-1,2] x [-18,-5.5] leaves 2459 steps 493269 depth 15 codes 79 2213 5 0 0 0 0 0 0 162
+PASS root 0, 28 <= 40000 gamma <= 30, 2459 leaves, 493269 step attempts
+maximum [2,3] x [-18,-5.5] leaves 3953 steps 972765 depth 19 codes 0 3735 4 0 0 0 0 0 0 214
+PASS root 1, 28 <= 40000 gamma <= 30, 3953 leaves, 972765 step attempts
+maximum [3,4] x [-18,-5.5] leaves 13873 steps 4261950 depth 18 codes 0 13573 22 0 278 0 0 0 0 0
+PASS root 2, 28 <= 40000 gamma <= 30, 13873 leaves, 4261950 step attempts
+maximum [4,10] x [-18,-5.5] leaves 9978 steps 3662288 depth 18 codes 2 4276 353 2704 237 625 1502 279 0 0
+PASS root 3, 28 <= 40000 gamma <= 30, 9978 leaves, 3662288 step attempts
+boundary [-258,-18] x [-52,-20] leaves 3155 steps 723109 depth 17 codes 0 1408 0 516 0 0 470 247 514 0
+PASS root 4, 28 <= 40000 gamma <= 30, 3155 leaves, 723109 step attempts
+boundary [-258,-18] x [-20,-5] leaves 6340 steps 1636758 depth 18 codes 0 897 0 0 48 779 295 0 4321 0
+PASS root 5, 28 <= 40000 gamma <= 30, 6340 leaves, 1636758 step attempts
+boundary [-258,-18] x [-5,10] leaves 19890 steps 4291622 depth 22 codes 0 1280 0 0 1367 148 25 0 17070 0
+PASS root 6, 28 <= 40000 gamma <= 30, 19890 leaves, 4291622 step attempts
+boundary [-258,-18] x [10,128] leaves 1099 steps 16570 depth 16 codes 0 0 0 0 14 88 165 832 0 0
+PASS root 7, 28 <= 40000 gamma <= 30, 1099 leaves, 16570 step attempts
+maximum [-1,2] x [-18,-5.5] leaves 2499 steps 494460 depth 15 codes 88 2242 6 0 0 0 0 0 0 163
+PASS root 0, 26 <= 40000 gamma <= 28, 2499 leaves, 494460 step attempts
+maximum [2,3] x [-18,-5.5] leaves 3546 steps 865252 depth 17 codes 0 3348 5 0 0 0 0 0 0 193
+PASS root 1, 26 <= 40000 gamma <= 28, 3546 leaves, 865252 step attempts
+maximum [3,4] x [-18,-5.5] leaves 11345 steps 3521151 depth 17 codes 0 11084 24 0 237 0 0 0 0 0
+PASS root 2, 26 <= 40000 gamma <= 28, 11345 leaves, 3521151 step attempts
+maximum [4,10] x [-18,-5.5] leaves 12004 steps 4461504 depth 18 codes 2 5047 372 3245 282 849 1910 297 0 0
+PASS root 3, 26 <= 40000 gamma <= 28, 12004 leaves, 4461504 step attempts
+boundary [-258,-18] x [-52,-20] leaves 3459 steps 815972 depth 17 codes 0 1557 0 555 0 0 526 255 566 0
+PASS root 4, 26 <= 40000 gamma <= 28, 3459 leaves, 815972 step attempts
+boundary [-258,-18] x [-20,-5] leaves 6843 steps 1795445 depth 18 codes 0 961 0 0 31 845 325 0 4681 0
+PASS root 5, 26 <= 40000 gamma <= 28, 6843 leaves, 1795445 step attempts
+boundary [-258,-18] x [-5,10] leaves 20038 steps 4358720 depth 22 codes 0 1304 0 0 1537 191 25 0 16981 0
+PASS root 6, 26 <= 40000 gamma <= 28, 20038 leaves, 4358720 step attempts
+boundary [-258,-18] x [10,128] leaves 1121 steps 19855 depth 17 codes 0 0 0 0 17 107 165 832 0 0
+PASS root 7, 26 <= 40000 gamma <= 28, 1121 leaves, 19855 step attempts
+maximum [-1,2] x [-18,-5.5] leaves 2559 steps 500764 depth 15 codes 88 2281 6 0 0 0 0 0 0 184
+PASS root 0, 24 <= 40000 gamma <= 26, 2559 leaves, 500764 step attempts
+maximum [2,3] x [-18,-5.5] leaves 3244 steps 794031 depth 16 codes 0 3050 7 0 0 0 0 0 0 187
+PASS root 1, 24 <= 40000 gamma <= 26, 3244 leaves, 794031 step attempts
+maximum [3,4] x [-18,-5.5] leaves 9834 steps 3048989 depth 17 codes 0 9595 24 0 215 0 0 0 0 0
+PASS root 2, 24 <= 40000 gamma <= 26, 9834 leaves, 3048989 step attempts
+maximum [4,10] x [-18,-5.5] leaves 13747 steps 5224724 depth 18 codes 2 5983 397 3634 327 944 2149 311 0 0
+PASS root 3, 24 <= 40000 gamma <= 26, 13747 leaves, 5224724 step attempts
+boundary [-258,-18] x [-52,-20] leaves 3743 steps 919979 depth 17 codes 0 1684 0 594 0 0 564 256 645 0
+PASS root 4, 24 <= 40000 gamma <= 26, 3743 leaves, 919979 step attempts
+boundary [-258,-18] x [-20,-5] leaves 7206 steps 1923865 depth 17 codes 0 1010 0 0 15 877 371 0 4933 0
+PASS root 5, 24 <= 40000 gamma <= 26, 7206 leaves, 1923865 step attempts
+boundary [-258,-18] x [-5,10] leaves 20705 steps 4552896 depth 22 codes 0 1337 0 0 1739 272 25 0 17332 0
+PASS root 6, 24 <= 40000 gamma <= 26, 20705 leaves, 4552896 step attempts
+boundary [-258,-18] x [10,128] leaves 1150 steps 23738 depth 17 codes 0 0 0 0 24 129 165 832 0 0
+PASS root 7, 24 <= 40000 gamma <= 26, 1150 leaves, 23738 step attempts
+maximum [-1,2] x [-18,-5.5] leaves 2702 steps 525311 depth 15 codes 87 2427 6 0 0 0 0 0 0 182
+PASS root 0, 22 <= 40000 gamma <= 24, 2702 leaves, 525311 step attempts
+maximum [2,3] x [-18,-5.5] leaves 3131 steps 769239 depth 16 codes 0 2958 10 0 0 0 0 0 0 163
+PASS root 1, 22 <= 40000 gamma <= 24, 3131 leaves, 769239 step attempts
+maximum [3,4] x [-18,-5.5] leaves 8616 steps 2685279 depth 17 codes 0 8388 25 0 203 0 0 0 0 0
+PASS root 2, 22 <= 40000 gamma <= 24, 8616 leaves, 2685279 step attempts
+maximum [4,10] x [-18,-5.5] leaves 16019 steps 6330156 depth 19 codes 2 7524 425 4048 404 1168 2111 337 0 0
+PASS root 3, 22 <= 40000 gamma <= 24, 16019 leaves, 6330156 step attempts
+boundary [-258,-18] x [-52,-20] leaves 3969 steps 1016423 depth 17 codes 0 1780 0 597 0 0 624 248 720 0
+PASS root 4, 22 <= 40000 gamma <= 24, 3969 leaves, 1016423 step attempts
+boundary [-258,-18] x [-20,-5] leaves 7663 steps 2082886 depth 17 codes 0 1057 0 0 3 933 428 0 5242 0
+PASS root 5, 22 <= 40000 gamma <= 24, 7663 leaves, 2082886 step attempts
+boundary [-258,-18] x [-5,10] leaves 22225 steps 4956971 depth 22 codes 0 1374 0 0 2079 381 25 0 18366 0
+PASS root 6, 22 <= 40000 gamma <= 24, 22225 leaves, 4956971 step attempts
+boundary [-258,-18] x [10,128] leaves 1173 steps 27115 depth 17 codes 0 0 0 0 26 150 165 832 0 0
+PASS root 7, 22 <= 40000 gamma <= 24, 1173 leaves, 27115 step attempts
+maximum [-1,2] x [-18,-5.5] leaves 2983 steps 574353 depth 15 codes 87 2686 7 0 0 0 0 0 0 203
+PASS root 0, 20 <= 40000 gamma <= 22, 2983 leaves, 574353 step attempts
+maximum [2,3] x [-18,-5.5] leaves 3013 steps 747745 depth 15 codes 0 2842 12 0 0 0 0 0 0 159
+PASS root 1, 20 <= 40000 gamma <= 22, 3013 leaves, 747745 step attempts
+maximum [3,4] x [-18,-5.5] leaves 7960 steps 2488447 depth 17 codes 0 7764 27 0 169 0 0 0 0 0
+PASS root 2, 20 <= 40000 gamma <= 22, 7960 leaves, 2488447 step attempts
+maximum [4,10] x [-18,-5.5] leaves 20395 steps 8236050 depth 19 codes 2 9434 496 5028 608 1509 2910 408 0 0
+PASS root 3, 20 <= 40000 gamma <= 22, 20395 leaves, 8236050 step attempts
+boundary [-258,-18] x [-52,-20] leaves 4375 steps 1162754 depth 17 codes 0 1991 0 647 0 0 679 274 784 0
+PASS root 4, 20 <= 40000 gamma <= 22, 4375 leaves, 1162754 step attempts
+boundary [-258,-18] x [-20,-5] leaves 8262 steps 2289538 depth 17 codes 0 1122 0 0 0 1049 499 0 5592 0
+PASS root 5, 20 <= 40000 gamma <= 22, 8262 leaves, 2289538 step attempts
+boundary [-258,-18] x [-5,10] leaves 24475 steps 5570284 depth 21 codes 0 1478 0 0 2399 555 25 0 20018 0
+PASS root 6, 20 <= 40000 gamma <= 22, 24475 leaves, 5570284 step attempts
+boundary [-258,-18] x [10,128] leaves 1223 steps 33742 depth 17 codes 0 0 0 0 33 193 165 832 0 0
+PASS root 7, 20 <= 40000 gamma <= 22, 1223 leaves, 33742 step attempts
+maximum [-1,2] x [-18,-5.5] leaves 3483 steps 675051 depth 15 codes 86 3142 9 0 0 0 0 0 0 246
+PASS root 0, 18 <= 40000 gamma <= 20, 3483 leaves, 675051 step attempts
+maximum [2,3] x [-18,-5.5] leaves 2989 steps 749283 depth 14 codes 0 2819 14 0 0 0 0 0 0 156
+PASS root 1, 18 <= 40000 gamma <= 20, 2989 leaves, 749283 step attempts
+maximum [3,4] x [-18,-5.5] leaves 7564 steps 2390009 depth 16 codes 0 7390 28 0 146 0 0 0 0 0
+PASS root 2, 18 <= 40000 gamma <= 20, 7564 leaves, 2390009 step attempts
+maximum [4,10] x [-18,-5.5] leaves 25433 steps 10494787 depth 19 codes 2 11568 650 6554 769 1839 3589 462 0 0
+PASS root 3, 18 <= 40000 gamma <= 20, 25433 leaves, 10494787 step attempts
+boundary [-258,-18] x [-52,-20] leaves 4828 steps 1311188 depth 17 codes 0 2228 0 725 0 0 762 311 802 0
+PASS root 4, 18 <= 40000 gamma <= 20, 4828 leaves, 1311188 step attempts
+boundary [-258,-18] x [-20,-5] leaves 9134 steps 2583861 depth 18 codes 0 1231 0 0 0 1197 613 0 6093 0
+PASS root 5, 18 <= 40000 gamma <= 20, 9134 leaves, 2583861 step attempts
+boundary [-258,-18] x [-5,10] leaves 27342 steps 6303316 depth 21 codes 0 1597 0 0 2903 846 25 0 21971 0
+PASS root 6, 18 <= 40000 gamma <= 20, 27342 leaves, 6303316 step attempts
+boundary [-258,-18] x [10,128] leaves 1330 steps 48728 depth 18 codes 0 0 0 0 52 281 165 832 0 0
+PASS root 7, 18 <= 40000 gamma <= 20, 1330 leaves, 48728 step attempts
+maximum [-1,2] x [-18,-5.5] leaves 4294 steps 832631 depth 15 codes 93 3913 10 0 0 0 0 0 0 278
+PASS root 0, 16 <= 40000 gamma <= 18, 4294 leaves, 832631 step attempts
+maximum [2,3] x [-18,-5.5] leaves 3308 steps 850574 depth 14 codes 0 3150 17 0 0 0 0 0 0 141
+PASS root 1, 16 <= 40000 gamma <= 18, 3308 leaves, 850574 step attempts
+maximum [3,4] x [-18,-5.5] leaves 7934 steps 2541505 depth 16 codes 0 7781 34 0 119 0 0 0 0 0
+PASS root 2, 16 <= 40000 gamma <= 18, 7934 leaves, 2541505 step attempts
+maximum [4,10] x [-18,-5.5] leaves 31652 steps 13399418 depth 19 codes 2 14930 920 7467 1032 2528 4285 488 0 0
+PASS root 3, 16 <= 40000 gamma <= 18, 31652 leaves, 13399418 step attempts
+boundary [-258,-18] x [-52,-20] leaves 5311 steps 1483948 depth 17 codes 0 2506 0 824 0 0 811 337 833 0
+PASS root 4, 16 <= 40000 gamma <= 18, 5311 leaves, 1483948 step attempts
+boundary [-258,-18] x [-20,-5] leaves 10412 steps 3019876 depth 18 codes 0 1405 0 0 0 1417 763 0 6827 0
+PASS root 5, 16 <= 40000 gamma <= 18, 10412 leaves, 3019876 step attempts
+boundary [-258,-18] x [-5,10] leaves 30983 steps 7205908 depth 21 codes 0 1793 0 0 3323 1381 25 0 24461 0
+PASS root 6, 16 <= 40000 gamma <= 18, 30983 leaves, 7205908 step attempts
+boundary [-258,-18] x [10,128] leaves 1515 steps 75259 depth 18 codes 0 0 0 0 67 451 165 832 0 0
+PASS root 7, 16 <= 40000 gamma <= 18, 1515 leaves, 75259 step attempts
