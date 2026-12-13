@@ -1,0 +1,6 @@
+general drift accepted, expanded monomials 35
+general kernel accepted, expanded monomials 26
+SIGN drift accepted, expanded monomials 23
+SIGN kernel accepted, expanded monomials 17
+LARGER_RATIO drift accepted, expanded monomials 35
+LARGER_RATIO kernel accepted, expanded monomials 31

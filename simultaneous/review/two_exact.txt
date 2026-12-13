@@ -1,0 +1,8 @@
+exact identity for -D Eprime, free k, monomials 184
+kernel identity by first variations, free k, monomials 65
+past entry: initial log < 1.46, increase < 4e-9, x increase < .007
+charges on U, negative A bound and positive E bound 469971593/2000000000 9208303/25000000
+negative s, bracket before and after subtraction 1995000000009/5000000000000 -167999999991/5000000000000
+u<v coefficients on U and V 2671839/25000000 769205511/6250000000
+u>v and y<=4 coefficients on U and V 4473567/50000000 14222217/25000000
+large y, last G^2 estimate 54621/3125000

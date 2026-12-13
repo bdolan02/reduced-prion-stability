@@ -1,0 +1,9 @@
+Exact polynomial identities (3), (4) and adjusted integrand verified
+State bounds and square cost verified
+Negative log ratio, lag cost at most 29/500
+Nonnegative log ratio, lag cost at most 11/500
+Retained dissipation at least 1/400
+Integrated state and square estimates verified
+Negative-ratio cost at most 57/1000
+Nonnegative-ratio cost at most 1/20
+Retained integrated dissipation at least 1/400

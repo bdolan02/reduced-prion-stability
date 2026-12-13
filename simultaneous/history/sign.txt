@@ -1,0 +1,4 @@
+Section 1 bounds accepted
+Section 3 bounds accepted
+Section 4 bounds accepted
+Guaranteed multipliers of G^2 and K*T 93/125 53/1000

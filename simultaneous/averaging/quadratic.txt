@@ -1,0 +1,5 @@
+Polynomial derivative identity verified, 24 nonzero monomials
+State bounds and square cost verified
+Negative log ratio, lag cost at most 29/500
+Nonnegative log ratio, lag cost at most 11/500
+Retained dissipation at least 1/400

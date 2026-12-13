@@ -1,0 +1,4 @@
+Extended state estimates verified
+Square costs and retained dissipation verified
+Negative log ratio, cost at most 13/1000
+Nonnegative log ratio, retained dissipation at least 1/1000

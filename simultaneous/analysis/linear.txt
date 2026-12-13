@@ -1,0 +1,6 @@
+minimum eta M, range of eta M - lambda 99/160 -1/100 101/160
+opposite limited residual 3242121/62500000 3205707/12500000 remaining U and V1 67/1000 1/50
+same or zero limited residual 1648371/62500000 655707/12500000 remaining U and V1 27/500 157/1000
+n 600 A exact 1/3 B rational lower bound 121683/25600
+n 1000 A exact 1/5 B rational lower bound 1008409/128000
+n 100000 A exact 1/500 B rational lower bound 10000840009/12800000

@@ -1,0 +1,4 @@
+scalar floors for opposite logarithms 91/200 6331/22400
+scalar floors for like logarithms 767/4480 47281/224000
+uniform G^2, U, V1 residual floors, sign branch 0 4/5 4257879/62500000 294293/12500000
+uniform G^2, U, V1 residual floors, sign branch 1 4/5 4226629/62500000 1969293/12500000

@@ -1,0 +1,5 @@
+drift identity after multiplying by bD, monomials 112
+residual by first variations, monomials 38
+lower coefficients before residual, G^2, U 6463/7000 31/250
+residual upper coefficients, u<v, u>v with y<=3 35343/1000000 3242121/62500000 3205707/12500000
+two parts of (11), upper coefficients 2411127/5000000000 632043/100000000

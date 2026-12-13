@@ -1,0 +1,8 @@
+identity for -D Eprime, expanded monomials 94
+identity for K, expanded monomials 22
+graph and scalar identities hold
+scalar lower coefficients 8/35 1719/7000 153/700 Delta loss below 9063/448000
+u<v, l>2, cost/L below 10662593/176000000
+u>v, cost coefficients below 833813/50000000 3210909/62500000
+net lower coefficients 203/1000 177/1000 16/125
+independent split L, Y^2, T upper coefficients 4753904159/39600000000 101031/6250000 24240147/500000000

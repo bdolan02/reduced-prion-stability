@@ -1,0 +1,22 @@
+ALL
+Pointwise tests at the earlier obstruction states
+A 600 -E'/b 0.33333333, lower 0.33333333
+B 600 -E'/b 4.9447126, lower 4.8084774
+A 1000 -E'/b 0.2, lower 0.2
+B 1000 -E'/b 8.0698208, lower 7.9334305
+A 100000 -E'/b 0.002, lower 0.002
+B 100000 -E'/b 781.50748, lower 781.37086
+Potential differentiated numerically at 128 points, tolerance 1e-5 max(1,|drift|)
+Admissible scalar stress comparisons 11608
+Floating point probes only. No claims about reachability or a universal sign.
+LINEAR
+Pointwise tests at the earlier obstruction states
+A 600 -E'/b 0.33333333, lower 0.33333333
+B 600 -E'/b 4.9447126, lower 4.7597404
+A 1000 -E'/b 0.2, lower 0.2
+B 1000 -E'/b 8.0698208, lower 7.8846936
+A 100000 -E'/b 0.002, lower 0.002
+B 100000 -E'/b 781.50748, lower 781.32212
+Potential differentiated numerically at 128 points, tolerance 1e-5 max(1,|drift|)
+Admissible scalar stress comparisons 11574
+Floating point probes only. No claims about reachability or a universal sign.

@@ -1,0 +1,6 @@
+SIGN identities for (2), (3), expanded monomials 23 17
+INTEGRATED (3) and kernel identities, expanded monomials 18 16
+QUADRATIC (2) identity, expanded monomials 49
+coefficient checks hold, shared negative-ratio quadratic cost below 18271/408000
+LARGER_RATIO (2) and kernel expanded monomials 35 31
+additional LARGER_RATIO and EXTENDED coefficient checks hold

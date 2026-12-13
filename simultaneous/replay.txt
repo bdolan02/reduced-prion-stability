@@ -1,0 +1,15 @@
+Matched review/shift_exact.txt
+Matched review/all_exact.txt
+Matched analysis/linear.txt
+Matched review/proportional_exact.txt
+Matched analysis/two.txt
+Matched review/two_exact.txt
+Matched history/identity.txt
+Matched history/sign.txt
+Matched history/ratio.txt
+Matched averaging/quadratic.txt
+Matched averaging/integrated.txt
+Matched averaging/extended.txt
+Matched review/companions_exact.txt
+Matched analysis/stress.txt
+All 13 exact transcripts and one floating-point diagnostic matched.
