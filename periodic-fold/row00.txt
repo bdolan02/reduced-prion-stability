@@ -1,0 +1,3 @@
+PASS row 00 start-seed containment at gamma=1/640
+Residual at left < -1e-13, right > 1e-13, H,y minor > 3/1000
+0.126131387 < s < 0.126131388 and |xi|, |eta| < 1e-5

@@ -1,0 +1,13 @@
+Equilibrium, normalized parameters, trajectory and kernel bounds passed
+Reversed integral and forward exponential charge passed
+v slice 1 degree 16, origin order 2, variations 6 -> 6, positive roots 0
+v slice 2 degree 16, origin order 0, variations 7 -> 7, positive roots 0
+v slice 3 degree 16, origin order 0, variations 7 -> 7, positive roots 0
+v slice 4 degree 16, origin order 0, variations 7 -> 7, positive roots 0
+v slice 5 degree 16, origin order 0, variations 7 -> 7, positive roots 0
+v slice 6 degree 16, origin order 0, variations 7 -> 7, positive roots 0
+v slice 7 degree 16, origin order 0, variations 7 -> 7, positive roots 0
+v slice 8 degree 16, origin order 0, variations 7 -> 7, positive roots 0
+negative v cubic degree 8, origin order 1, variations 3 -> 3, positive roots 0
+negative v mixed degree 8, origin order 1, variations 3 -> 3, positive roots 0
+Negative tail and total dissipation constants passed

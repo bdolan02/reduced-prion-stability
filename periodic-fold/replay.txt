@@ -1,0 +1,11 @@
+energy.txt matched 18 lines
+sturm.txt matched 13 lines
+joins.txt matched 13 lines
+row00.txt matched 3 lines
+point.txt matched 94 lines
+Rejected displaced center
+Rejected doubled period
+disk.txt matched 60 lines
+chain.txt matched 178 lines
+Rejected one-unit mismatch at a join
+All exact checks passed.

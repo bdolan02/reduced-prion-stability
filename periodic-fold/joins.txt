@@ -1,0 +1,13 @@
+stable 45 closed pieces, 44 exact full joins, 6 10
+saddle 66 closed pieces, 65 exact full joins, 11/2 10
+turn 63 closed pieces, 62 exact full joins, -243/50 -93/25
+Central rows [151, 152, 153] tight rows [146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158]
+start stable included on rows [45]
+stable stable included on rows [25, 26]
+return saddle included on rows [111]
+saddle saddle included on rows [91, 92]
+left stable included on rows [1]
+left turn included on rows [112]
+right saddle included on rows [46]
+right turn included on rows [174]
+fold turn included on rows [152]

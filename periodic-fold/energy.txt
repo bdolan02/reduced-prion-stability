@@ -1,0 +1,18 @@
+PASS D times r derivative
+PASS mixed derivative
+PASS negative energy derivative times bD
+PASS characteristic polynomial
+PASS Hurwitz difference
+PASS parameter interpolation
+PASS parameters, trajectory bounds, kernel, reversed and exponential costs
+PASS v slice 1 degree 16 nonnegative coefficients 289
+PASS v slice 2 degree 16 nonnegative coefficients 289
+PASS v slice 3 degree 16 nonnegative coefficients 289
+PASS v slice 4 degree 16 nonnegative coefficients 289
+PASS v slice 5 degree 16 nonnegative coefficients 289
+PASS v slice 6 degree 16 nonnegative coefficients 289
+PASS v slice 7 degree 16 nonnegative coefficients 289
+PASS v slice 8 degree 16 nonnegative coefficients 289
+PASS signed cubic degree 8 nonnegative coefficients 153
+PASS mixed term degree 8 nonnegative coefficients 153
+PASS negative v and final dissipation through gamma=1/131328
