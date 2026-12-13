@@ -1,0 +1,109 @@
+positive log 173/700 <= 1/4 margin 1/350
+positive log squared 29929/35000 <= 43/50 margin 171/35000
+positive clip 43/1680 < 3/40 margin 83/1680
+short negative clip 43/3360 < 3/160 margin 1/168
+middle negative clip 29/1120 < 27/1000 margin 31/28000
+long negative clip 43/40 < 247/224 margin 31/1120
+absorb beta p 43/400 < 111/400 margin 17/100
+upper z comparison 31/48 < 524919/800000 margin 24757/2400000
+positive clip 53/2240 < 3/40 margin 23/448
+short negative clip 53/4480 < 3/160 margin 31/4480
+middle negative clip 53/2240 < 27/1000 margin 187/56000
+long negative clip 53/40 < 297/224 margin 1/1120
+absorb beta p 43/400 < 33/100 margin 89/400
+upper z comparison 9/16 < 27022/46875 margin 10477/750000
+low excursion 563/700 <= 81/100 margin 1/175
+PASS rational Taylor enclosures for all exponential and logarithm tests
+positive clip using common cap 53/1680 < 3/40 margin 73/1680
+short clip using common cap 53/3360 < 3/160 margin 1/336
+barrier curvature 405741/410000 < 1 margin 4259/410000
+excursion for lower ratios 37/50 <= 37/50 margin 0
+exponent 33/100 <= 33/100 margin 0
+slope 3/10 <= 3/10 margin 0
+reverse M 83/100 <= 167/200 margin 1/200
+short slope 209/800 <= 131/500 margin 3/4000
+lower ratios graph feedback 9/10 <= 9/10 margin 0
+logarithm width 152/175 <= 87/100 margin 1/700
+R 7/2 <= 7/2 margin 0
+linear scalar 63/100 <= 203/320 margin 7/1600
+linear upper graph scalar 9/10 <= 29/32 margin 1/160
+weighted scalar 7/50 <= 787/5600 margin 3/5600
+weighted scalar v<=0 33/50 <= 1501/2240 margin 113/11200
+weighted upper graph scalar 9/10 <= 101/112 margin 1/560
+logarithmic derivative loss 53/80 < 7/10 margin 3/80
+negative exponential 7/10 < 5/7 margin 1/70
+p threshold 169893/15625 < 7268/625 margin 11807/15625
+retained damping 9/20 < 306/625 margin 99/2500
+E1 bound 9/34 < 7/25 margin 13/850
+E1 for v<=0 1/16 <= 1/16 margin 0
+E1/rho if pR>=1 9/64 <= 9/64 margin 0
+E1/rho if pR<1 25/324 <= 9/64 margin 329/5184
+reverse short 2/25 < 1/10 margin 1/50
+reverse long 119/2500 < 1/10 margin 131/2500
+reverse short 3/112 < 1/10 margin 41/560
+reverse long 201/3200 < 1/10 margin 119/3200
+relative entropy 181/100 <= 29/16 margin 1/400
+m/f1 208/203 <= 41/40 margin 3/8120
+k/(w f1) 10/29 <= 69/200 margin 1/5800
+reverse first p term 917/320 <= 29/10 margin 11/320
+reverse theta cost 15729/4000 <= 197/50 margin 31/4000
+lower ratio absorption 114/175 < 5/6 margin 191/1050
+upper ratio absorption 1 0 <= 181/525 margin 181/525
+upper ratio absorption 5/4 3/8 <= 2323/5250 margin 1417/21000
+linear triangle 125/83 <= 151/100 margin 33/8300
+negative diagonal cost 128/225 <= 57/100 margin 1/900
+weighted pR 1/5 <= 1/5 margin 0
+weighted chord 1339/1250 <= 27/25 margin 11/1250
+positive F circle 3/4 <= 5301/7000 margin 51/7000
+A1 H1 7/72 < 6/25 margin 257/1800
+V1 from 0 6/25 <= 7550/11449 margin 120056/286225
+damping from 0 4/5 <= 828337/1030410 margin 4009/1030410
+V1 from 1/50 6/25 <= 21430925/48940563 margin 242129747/1223514075
+damping from 1/50 33/50 <= 3457841196739/5215693680036 margin 387084197881/130392342000900
+V1 from 1/25 6/25 <= 5871850/20403289 margin 24376516/510082225
+damping from 1/25 57/100 <= 1561966695907/2693478987468 margin 166772956564/16834243671675
+V1 from 3/50 6/25 <= 16438562/67683529 margin 4862876/1692088225
+damping from 3/50 59/100 <= 215714031125251/364704032524788 margin 3366574597663/2279400203279925
+damping above graph 0 < 107/500 margin 107/500
+weighted p cost 6907/1000 <= 21/2 margin 3593/1000
+below graph C=0 -29/112 <= 0 margin 29/112
+above graph C=0 -22/625 <= 0 margin 22/625
+below graph C=2/5 53/112 <= 119/250 margin 39/14000
+above graph C=2/5 1787/2500 <= 179/250 margin 3/2500
+reverse exponent 73/350 < 21/100 margin 1/700
+weighted triangle 3172064/3826125 <= 21/25 margin 41881/3826125
+weighted upper segment 129059/200000 < 13/20 margin 941/200000
+reverse strict graph margin 9/100 <= 9/100 margin 0
+Taylor quadratic coefficient 9/16 < 2/3 margin 5/48
+linear k cost 187/4060 < 1/10 margin 219/4060
+linear A2 coefficient 3/2 <= 3/2 margin 0
+weighted forward width 3/10 <= 3/10 margin 0
+weighted F circle 11/20 < 981/1750 margin 37/3500
+linear positive product 63/200 <= 63/200 margin 0
+linear positive square 9/512 <= 9/500 margin 27/64000
+weighted positive product 91/400 <= 57/250 margin 1/2000
+weighted positive square 1079/8000 <= 27/200 margin 1/8000
+linear negative product 1/2 <= 1/2 margin 0
+linear negative square 5/64 <= 79/1000 margin 7/8000
+weighted negative product 1403/1600 <= 877/1000 margin 1/8000
+weighted negative square 1037/3200 <= 13/40 margin 3/3200
+v>=0 kernel 497669/3125000 <= 4/25 margin 2331/3125000
+v>=0 correction 209/875 <= 6/25 margin 1/875
+v>=0 square reserve 1/10 < 103/1000 margin 3/1000
+v>=0 product reserve 63/200 < 9/10 margin 117/200
+negative T squared 9/5 <= 9/5 margin 0
+negative T 5/6 < 21/25 margin 1/150
+negative T contribution 27/20 <= 27/20 margin 0
+negative coefficient 73/50 <= 41/28 margin 3/700
+weighted intercept 75/112 < 13/14 margin 29/112
+alpha contribution 11583/80000 <= 29/200 margin 17/80000
+forward strict graph margin 3/200 <= 3/200 margin 0
+remaining X terms 861/2500 <= 69/200 margin 3/5000
+forward curvature 3897/80000 < 1/16 margin 1103/80000
+forward high y 1/80 < 7/250 margin 31/2000
+forward low y 21/25000 < 16/15625 margin 23/125000
+v<0 above graph product 877/1000 < 9/10 margin 23/1000
+v<0 above graph square reserve 1/10 < 23/100 margin 13/100
+v<0 below graph product 1/25 < 63/100 margin 59/100
+reverse and lower graph reserve 1/10 < 7/50 margin 1/25
+PASS endpoint bounds, square reserve and strictness coefficients

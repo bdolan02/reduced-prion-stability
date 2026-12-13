@@ -1,0 +1,54 @@
+PASS characteristic polynomial expanded terms 12
+PASS Hurwitz lower bound gap expanded terms 4
+PASS implicit derivative times w expanded terms 12
+PASS R quotient rule numerator expanded terms 2
+PASS second derivative graph numerator expanded terms 4
+PASS D S prime expanded terms 12
+PASS upper comparison slack expanded terms 2
+PASS excursion comparison slack expanded terms 4
+PASS D times derivative of S+a Phi expanded terms 12
+PASS maximum comparison at the critical point expanded terms 3
+Linear shift
+PASS r+J expanded terms 4
+PASS D r prime expanded terms 24
+PASS N partial u expanded terms 2
+PASS J partial expanded terms 6
+PASS centered r expanded terms 10
+PASS r partial v expanded terms 4
+PASS zeta partial u expanded terms 0
+PASS H partial v expanded terms 18
+PASS general kernel expanded terms 82
+PASS linear kernel (8) expanded terms 82
+PASS energy before cancellation expanded terms 133
+PASS dissipation (10) before dropping terms expanded terms 133
+PASS diagonal sign expanded terms 2
+Weighted shift
+PASS r+J expanded terms 4
+PASS D r prime expanded terms 31
+PASS N partial u expanded terms 3
+PASS J partial expanded terms 8
+PASS centered r expanded terms 11
+PASS r partial v expanded terms 6
+PASS zeta partial u expanded terms 2
+PASS H partial v expanded terms 32
+PASS general kernel expanded terms 106
+PASS weighted kernel (9) expanded terms 106
+PASS energy before cancellation expanded terms 132
+PASS dissipation (10) before dropping terms expanded terms 132
+PASS diagonal sign expanded terms 2
+PASS B times w expanded terms 2
+PASS normalized multiplier times w expanded terms 4
+PASS curvature prefactor slack expanded terms 3
+PASS shift identity (12) times w f1 expanded terms 25
+PASS smaller theta bound expanded terms 3
+PASS larger theta bound expanded terms 3
+PASS linear majorant (16) times w f1 expanded terms 23
+PASS weighted damping numerator expanded terms 4
+PASS damping comparison at theta=1 expanded terms 10
+PASS product derivative expanded terms 6
+PASS square derivative expanded terms 3
+PASS weighted forward comparison slack (18) expanded terms 12
+PASS weighted constant term expanded terms 6
+PASS positive v correction slack expanded terms 6
+PASS negative v difference (19) expanded terms 2
+PASS negative v square bound slack expanded terms 3
