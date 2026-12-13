@@ -1,0 +1,15 @@
+PASS all exponential bounds from degree 14 with geometric tail
+3.1 H(Z), lambda=3/4 2/3 <= 2/3 margin 0
+3.1 H(Z), lambda=5/4 53/90 <= 2/3 margin 7/90
+(5) R 26/15 < 7/4 margin 1/60
+(5) exponent radius 139/360 < 39/100 margin 7/1800
+(9) mixed cubic 47089/72000 <= 2/3 margin 911/72000
+(9) positive v cubic 47089/300000 <= 1/6 margin 2911/300000
+(10) G^2 charge 7533/9800 <= 4/5 margin 307/9800
+(11) mixed average 73/240 < 1/3 margin 7/240
+5.3 N0 91/96 < 1 margin 5/96
+5.3 lower tail -29/216 < 0 margin 29/216
+5.3 reversed segment 6877/10800 < 2/3 margin 323/10800
+(12) largest KT charge 1079/1200 < 9/10 margin 1/1200
+PASS rate overlaps at b=1/6 and b=1/lambda
+Retained at least 1/5 of G^2 and 1/10 of KT in (12).

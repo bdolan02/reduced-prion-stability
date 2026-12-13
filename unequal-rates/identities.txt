@@ -1,0 +1,20 @@
+PASS characteristic polynomial expanded terms 10
+PASS zero saturation times x expanded terms 6
+PASS D S prime expanded terms 12
+PASS D times the derivative of S+a u expanded terms 8
+PASS square in the upper estimate on z expanded terms 4
+PASS low excursion remainder, eta = 1/4 expanded terms 4
+PASS shift defined in two ways expanded terms 11
+PASS D r prime expanded terms 20
+PASS integral kernel (6) expanded terms 39
+PASS logarithmic splitting expanded terms 4
+PASS dissipation (7) expanded terms 59
+PASS independence of x expanded terms 0
+PASS D E0 prime expanded terms 8
+PASS x D times entropy derivative expanded terms 17
+PASS b x D times (13) expanded terms 29
+PASS x below D expanded terms 7
+PASS 1/6 overlap, t = sqrt(x) expanded terms 3
+PASS x at least one expanded terms 5
+PASS filter residual derivative times lambda expanded terms 6
+PASS filter identity expanded terms 6
