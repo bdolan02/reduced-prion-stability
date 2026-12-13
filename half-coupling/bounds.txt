@@ -1,0 +1,57 @@
+PASS Taylor enclosures for the exponential and logarithm comparisons
+positive logarithm 39/100 <= 2/5 margin 1/100
+concavity exponent 39/40 <= 1 margin 1/40
+barrier curvature 3159/3200 < 1 margin 41/3200
+barrier root 256/625 < 71/171 margin 599/106875
+barrier at 1.71 11/10 < 13987/12500 margin 237/12500
+C as multiple of c 6/5 <= 6/5 margin 0
+deficit derivative 254/271 < 1 margin 17/271
+deficit at 1 1477/4000 < 37/100 margin 3/4000
+deficit at 1.355 3852/6775 < 57/100 margin 39/27100
+negative logarithm 39/50 <= 39/50 margin 0
+negative logarithm intercept 29/50 <= 29/50 margin 0
+exponent span 59/100 <= 59/100 margin 0
+M lower bound 7/10 <= 141/200 margin 1/200
+M upper bound 281/200 <= 281/200 margin 0
+q slope 281/400 <= 141/200 margin 1/400
+q derivative 181/200 <= 181/200 margin 0
+absolute bq 81/100 <= 81/100 margin 0
+short exponent 1/5 <= 1/5 margin 0
+short M 1111/1000 <= 1111/1000 margin 0
+short q slope 1111/2000 <= 139/250 margin 1/2000
+short bq 111/500 <= 111/500 margin 0
+coefficient of r squared 1/2 <= 1/2 margin 0
+graph gap 79/100 < 681/860 margin 2/1075
+twice f intercept 13/8 <= 13/8 margin 0
+twice f slope 6/43 <= 7/50 margin 1/2150
+loss in B 1008213/5842840 <= 9/50 margin 217491/29214200
+bounded h above graph 213/860 <= 29/50 margin 1429/4300
+short entropy 3/20 <= 29/50 margin 43/100
+long entropy cutoff 1/2 < 17/27 margin 7/54
+entropy intercept -9/200 <= -9/200 margin 0
+entropy slope 67/158 <= 43/100 margin 47/7900
+minimum D 43/100 < 1/2 margin 7/100
+general scalar 23/50 <= 801/1720 margin 49/8600
+nonpositive v scalar 3/5 <= 4817/8000 margin 17/8000
+reverse cost on GN 4/9 < 3/5 margin 7/45
+reverse intercept 61/40 <= 61/40 margin 0
+reverse Z/B 171/335 <= 511/1000 margin 37/67000
+reverse triangle 19285943/64000000 < 151/500 margin 42057/64000000
+reverse diagonal 151/500 < 1/3 margin 47/1500
+quadratic exponential inequality 9/16 <= 2/3 margin 5/48
+D plus d 221/100 <= 221/100 margin 0
+forward above zero shift 6327/172000 <= 37/1000 margin 37/172000
+forward above zero constant 7923/125000 <= 8/125 margin 77/125000
+forward above zero slope 730159911/3125000000 <= 117/500 margin 1090089/3125000000
+forward above zero diagonal 1111/36000 <= 31/1000 margin 1/7200
+forward above zero total 183/500 <= 183/500 margin 0
+T bound 5/18 <= 7/25 margin 1/450
+negative v absorption 3/2 < 2 margin 1/2
+negative v T squared 141/500 <= 141/500 margin 0
+forward diagonal 141/500 < 1/3 margin 77/1500
+negative v X squared 433857/1000000 <= 87/200 margin 1143/1000000
+negative v shift 81/1600 <= 51/1000 margin 3/8000
+negative v total 243/500 <= 243/500 margin 0
+common G squared reserve 1/10 < 38/125 margin 51/250
+complementary gamma at b below one 1/2 < 1 margin 1/2
+Taprooted normalized witness outside this theorem a/b 513 gamma/b 65664/5 beta 256/513

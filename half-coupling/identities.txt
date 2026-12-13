@@ -1,0 +1,40 @@
+PASS characteristic polynomial expanded terms 8
+PASS Hurwitz lower bound gap expanded terms 3
+PASS log y derivative expanded terms 2
+PASS D S prime expanded terms 9
+PASS comparison for b below one expanded terms 2
+PASS comparison for b above one expanded terms 2
+PASS beta zero entropy times x expanded terms 3
+PASS D times derivative of S+bu expanded terms 8
+PASS value at the critical point expanded terms 3
+PASS low excursion slack expanded terms 4
+PASS integrated deficit expanded terms 3
+PASS D u prime expanded terms 3
+PASS r partial v expanded terms 6
+PASS D r prime expanded terms 21
+PASS J partial u expanded terms 2
+PASS J partial v expanded terms 4
+PASS Z derivative expanded terms 9
+PASS H partial v expanded terms 27
+PASS kernel (7) first line times b expanded terms 65
+PASS kernel (7) second line times b expanded terms 65
+PASS minus bD E prime before cancellation expanded terms 58
+PASS dissipation (6) times b squared D expanded terms 58
+PASS diagonal sign expanded terms 2
+PASS twice f after clearing w expanded terms 5
+PASS positive graph integral expanded terms 3
+PASS distance to graph beyond three C expanded terms 4
+PASS forward cross term expanded terms 3
+PASS T identity (13) expanded terms 4
+PASS alpha times one plus beta expanded terms 2
+PASS T and X squares expanded terms 3
+PASS triangle integral after clearing the slope expanded terms 2
+PASS D E0 prime expanded terms 6
+PASS x D times derivative of entropy(x)/b expanded terms 5
+PASS equation (14) times b x expanded terms 15
+PASS x below D rearrangement expanded terms 4
+PASS logarithmic square gap expanded terms 3
+PASS high x tangent slack expanded terms 8
+PASS high D square expanded terms 5
+PASS sum filter expanded terms 3
+PASS bounded filter identity expanded terms 4
