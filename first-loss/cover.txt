@@ -1,0 +1,9 @@
+maximum [-1,2] x [-18,-5.5] leaves 8110 steps 2208749 depth 21 codes 239 7865 6 0 0 0 0 0 0
+maximum [2,3] x [-18,-5.5] leaves 16895 steps 7477330 depth 23 codes 0 16891 4 0 0 0 0 0 0
+maximum [3,4] x [-18,-5.5] leaves 17032 steps 11032772 depth 19 codes 0 16709 23 0 300 0 0 0 0
+maximum [4,10] x [-18,-5.5] leaves 12023 steps 13441944 depth 18 codes 2 5025 358 3790 171 595 1788 294 0
+boundary [-200,-18] x [-52,-20] leaves 2840 steps 2784785 depth 17 codes 0 1284 0 377 0 0 466 221 492
+boundary [-200,-18] x [-20,-5] leaves 5346 steps 4415960 depth 17 codes 0 817 0 0 45 609 247 0 3628
+boundary [-200,-18] x [-5,10] leaves 18775 steps 9243844 depth 22 codes 0 1262 0 0 1030 134 2 0 16347
+boundary [-200,-18] x [10,128] leaves 1081 steps 78477 depth 16 codes 0 0 0 0 11 83 165 822 0
+PASS 30 <= 40000 gamma <= 32, 82102 leaves, 50683861 step attempts

@@ -1,0 +1,6 @@
+ok compact bounds and parameter conversion
+ok transfer and negative H cutoff
+ok reverse barrier at -25/4
+ok reverse barrier at -23/4
+ok reverse barrier at -21/4
+ok Taylor tails and majorant margins
