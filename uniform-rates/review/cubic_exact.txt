@@ -1,0 +1,4 @@
+large A margin 53/5000
+fixed loss 806 q^2 coefficient 3/8800000
+mixed-form pivots 12 27 29/6 3/58
+small A margins, R^2 and b^3 q^2 12457/1000000 7/100000000

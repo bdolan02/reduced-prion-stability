@@ -1,0 +1,4 @@
+Low rows 120 high rows 136
+Common cells 192 matched pairs 138
+Rows used 120 136
+Covered every positive lambda and every gamma in (0,1]

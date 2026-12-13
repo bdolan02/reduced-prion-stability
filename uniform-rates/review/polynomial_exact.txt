@@ -1,0 +1,4 @@
+maximum z comparison, drop/b <= 83985191/195312500000 mean excess/b <= 3985191/80000000
+frozen derivative identity checked on tensor grid of 27 points
+upper coefficient integral 291 whole derivative 4677/16
+completed square cost 72000 strict R^2 margin 53/5000

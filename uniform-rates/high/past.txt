@@ -1,0 +1,5 @@
+B chord coefficient times 10^6 below 819280
+2 < log(141/8) < 23/8
+(720/119 * 23/8)^2 < 16 * 19
+verified: 1/(200n) fits the log-squared condition at all integers n >= 19
+Section 4 finite exclusion loss less than 0.032

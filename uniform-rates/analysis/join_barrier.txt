@@ -1,0 +1,5 @@
+lambda 3 n >= 19 eta >= 1 h 0 3/2 slack >= 881/48000
+lambda 3 n >= 19 eta >= 1 h 3/2 9/5 slack >= 114193/60000000
+lambda 3 n >= 22 eta >= 0 h 0 9/5 slack >= 1707017/30000000
+lambda 5/2 n >= 21 eta >= 0 h 0 3/2 slack >= 833/80000
+This is a pointwise obstruction only.

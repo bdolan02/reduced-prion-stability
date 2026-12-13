@@ -1,0 +1,3 @@
+frozen_identities 1620
+scale_estimates 16
+Exact samples only. Continuous comparison and uniform constants use the written proof.

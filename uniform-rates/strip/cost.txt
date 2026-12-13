@@ -1,0 +1,7 @@
+D <= x correction accepted
+direct 6219
+infeasible 407
+lag impossible 380
+lag sign 1137
+rows 136
+segments 3920

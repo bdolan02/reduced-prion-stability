@@ -1,0 +1,6 @@
+chord upper 204819948566607965024304740266621/250000000000000000000000000000000
+square margin at 19 20044/14161
+low 120 high 136 positive-area matching pairs 138
+matching normalized area 1
+other pairs with unequal constants touching on boundary only 824
+D >= 1 comparison loss below 62309121/1996000000

@@ -1,0 +1,11 @@
+barrier_derivatives 2880
+boundary_hurwitz 864
+boundary_identity 3456
+fast_differentiations 648
+local_matrix 648
+long_lag_bounds 384
+mixed_absorption 1944
+short_lag_bounds 1920
+small_saturation_identity 1980
+small_saturation_sign 720
+Exact sampled algebra passed. No trajectory or universal-inequality certification.

@@ -1,0 +1,2 @@
+rows 120 knots 5592 decreasing c intervals 20
+minimum eta 209/595 covered cells 150
