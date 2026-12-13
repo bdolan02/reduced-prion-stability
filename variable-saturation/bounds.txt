@@ -1,0 +1,55 @@
+PASS log and exp bounds by rational Taylor enclosure
+upper log 11/50 <= 11/50 margin 0
+negative log 447/700 < 16/25 margin 1/700
+yhat lower 33/50 <= 69/104 margin 9/2600
+yhat upper 20/13 <= 77/50 margin 1/650
+R 91/69 < 33/25 margin 2/1725
+p R^2 at p up to half 1089/1250 < 1 margin 161/1250
+product derivative cost 198/625 <= 8/25 margin 2/625
+power secant 325/264 <= 31/25 margin 59/6600
+log graph 700/429 <= 41/25 margin 89/10725
+log secant 260/231 <= 113/100 margin 103/23100
+forward gain 0 < 93/1400 margin 93/1400
+reverse gain 9/25 <= 509/1400 margin 1/280
+reverse cost 677443/20160000 <= 7/200 margin 28157/20160000
+sharp forward gain 59/100 <= 417/700 margin 1/175
+forward cost 729/330400 <= 3/1000 margin 1311/1652000
+lower M 223/250 <= 357/400 margin 1/2000
+L coefficient 1/4 <= 351/1400 margin 1/1400
+local L coefficient 39/100 <= 11/28 margin 1/350
+m-C 77/125 < 69/112 margin 1/14000
+dstar upper for p at least half, squared 13/32 < 256/625 margin 67/20000
+R for p at least half, v nonnegative 56/69 < 41/50 margin 29/3450
+negative v, small h -11/700 < 0 margin 11/700
+negative v, h above 1/10 41/70 <= 59/100 margin 3/700
+absorption for h up to one 2265/616 <= 4 margin 199/616
+constant in (8) -19/175 <= -27/250 margin 1/1750
+nearby constant in (8) -11/28 <= -49/125 margin 3/3500
+first part for h at least one 37375/9856 <= 19/5 margin 389/49280
+1/yhat coefficient 625/616 <= 51/50 margin 83/15400
+second part constant 23/64 <= 9/25 margin 1/1600
+second part linear term 2553/1280 <= 2 margin 7/1280
+baseline for h at least one below cut -223/500 <= -223/500 margin 0
+graph curvature below cut 43/100 < 156961/358801 margin 267657/35880100
+triangle intercept 517/1000 <= 13/25 margin 3/1000
+triangle slope 31/25 <= 251/200 margin 3/200
+linear cost (10) 2197/22072 <= 1/10 margin 51/110360
+large negative u, logarithmic loss 27/1600 <= 17/1000 margin 1/8000
+large negative u, Y^2 reserve 1/100 <= 701/2268 margin 8479/28350
+large negative u, L reserve 1/100 <= 9/140 margin 19/350
+local K coefficient 233/1000 <= 117/500 margin 1/1000
+C_v v / C 793/625 <= 127/100 margin 3/2500
+C / v 625/964 <= 13/20 margin 2/1205
+local T cost 14859/100000 <= 3/20 margin 141/100000
+local u^2 cost 1521/16000 <= 12/125 margin 3/3200
+local T reserve 1/100 < 799/45000 margin 349/45000
+nonnegative v, cost on Y^2 26019/100000 <= 261/1000 margin 81/100000
+negative s near zero 19629/70000 < 29/100 margin 671/70000
+negative segment at beta=0 36421/156250 <= 6/25 margin 1079/156250
+negative segment at beta=1/2 18319/156250 <= 7/50 margin 1778/78125
+positive segment Y^2 cost 2359/12500 <= 19/100 margin 4/3125
+positive segment mixed cost 11319/78125 <= 3/20 margin 1599/312500
+remaining Y^2 73/100 <= 517/700 margin 3/350
+reserve on T, worst beta 69/200 <= 347/1000 margin 1/500
+final square after 1/100 reserve 19321/10000 < 1242/625 margin 551/10000
+PASS endpoint arithmetic and reserve in (6) on all branches
