@@ -1,0 +1,4 @@
+PASS characteristic polynomial and Hurwitz identity
+PASS sum equation and frozen energy derivative
+PASS limiting kernel, fast block and extremum condition
+PASS central normalization and kernel slope
