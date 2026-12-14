@@ -1,0 +1,7 @@
+PASS positive derivative, separation and crossover bounds
+Derivative lower estimate above 400 b by at least 1425733/630374400000
+PASS characteristic polynomial, root and frequency identities
+0.000061127833464826276821 < w(g) < 0.000061127833464826276822
+0.000050013149848970877183 < rho(g) < 0.000050013149848970877184
+0.000122308964178812110218 < gamma_c < 0.000122308964178812110219
+PASS strict signs at six rational endpoints

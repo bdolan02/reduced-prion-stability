@@ -1,0 +1,12 @@
+ok exponent endpoints and overlaps
+ok weighted Young remainder .5806 .000006689 24.379
+ok trap j face margin times 10^12 at least 1057549452960
+ok trap q face margin times 10^12 at least 1542231562
+ok trap determinant margin times 10^12 at least 185671374
+ok trap entry margin times 10^12 at least 1057461903109
+ok Taylor increment bounds and energy ceilings
+ok panel 15/2 71/8 cutoff slack with guard 805481439/3200
+ok panel 25/4 15/2 cutoff slack with guard 287043587/1280
+ok panel 5 25/4 cutoff slack with guard 113768361/640
+ok panel 4 5 cutoff slack with guard 21979007/200
+ok 280 speed tests, 43 unused cells and 245 primitive bounds
