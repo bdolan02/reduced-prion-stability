@@ -1,0 +1,4 @@
+PASS exact endpoints, period, precision and scaled cutoffs
+PASS both branches of the return inequality and separation of marks
+PASS peak gain, section projection and rescaled duration
+PASS decision constants, linear section coordinate and secant enclosures

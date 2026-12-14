@@ -1,0 +1,5 @@
+PASS endpoints, dyadic precision, maximum, crossing and energy bounds
+PASS height, integrated comparison, boundary extent and speed constants
+PASS all 15 height rows of the negative X table
+PASS seven step widths and order-13 majorant, maximum loss exponent 49
+PASS inherited exponential and force remainders

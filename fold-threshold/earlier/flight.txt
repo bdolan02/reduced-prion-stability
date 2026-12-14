@@ -1,0 +1,17 @@
+00 gamma floor 19/2560000   H below 31   -x below 1368, 872, 596
+01 gamma floor 3/320000   H below 29   -x below 1212, 764, 512
+02 gamma floor 1/80000   H below 28   -x below 1044, 652, 428
+03 gamma floor 3/160000   H below 25   -x below 848, 524, 332
+04 gamma floor 1/40000   H below 24   -x below 736, 452, 280
+05 gamma floor 3/80000   H below 22   -x below 600, 364, 220
+06 gamma floor 1/20000   H below 21   -x below 520, 316, 188
+07 gamma floor 3/40000   H below 20   -x below 428, 256, 148
+08 gamma floor 1/10000   H below 19   -x below 372, 224, 128
+09 gamma floor 3/20000   H below 18   -x below 304, 184, 104
+10 gamma floor 1/5000   H below 17   -x below 268, 160, 88
+11 gamma floor 3/10000   H below 16   -x below 220, 136, 76
+12 gamma floor 1/2500   H below 16   -x below 196, 120, 64
+13 gamma floor 1/2000   H below 15   -x below 176, 108, 60
+14 gamma floor 3/5000   H below 15   -x below 160, 100, 56
+15 gamma floor 7/10000   H below 15   -x below 152, 96, 52
+PASS 64 upper bounds at the contact and all exponent joins

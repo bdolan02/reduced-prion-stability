@@ -1,0 +1,4 @@
+PASS exponent joins and r gap < 9/25000
+PASS graph, window and elapsed time bounds
+PASS both output slopes for each input sign
+PASS forward invariance and second strict comparison

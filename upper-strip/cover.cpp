@@ -1,0 +1,141 @@
+// Finite cover for the extremum and small-K tests in EXTENSION.md.
+#include "dynamic.hpp"
+#include "exit_check.hpp"
+#include <iostream>
+#include <array>
+#include <string>
+using U=uint64_t;
+constexpr int limit=38;
+struct Tile {
+    double u,v,g,dx,dy,dg;
+};
+struct Cover {
+    bool tail;
+    string& tree;
+    array<U,11> counts{};
+    U leaves=0,steps=0,weight=0;
+    int level=0;
+    double tmax=0, last=0;
+    int stop=0;
+    Tile current{};
+    void dump(){
+        auto [u,v,g,dx,dy,dg]=current;
+        cerr.precision(17);
+        cerr<<"box "<<u-dx<<" "<<u+dx<<" "<<v-dy<<" "<<v+dy<<" "<<g-dg<<" "<<g+dg<<" local time "<<last<<" max "<<tmax<<" guard "<<stop<<endl;
+    }
+    int test(Tile t,int& axis){
+        auto [u,v,g,dx,dy,dg]=t;
+        T A(u),B(v); A.c[1]=dx;B.c[2]=dy;
+        parameter=T(g);parameter.c[10]=dg;
+        Box w;
+        T upper;
+        double M;
+        if(tail){
+            w={A,B,T(-18)};
+            T e=ex(A),X=B-e*m,p=X*m;
+            upper=X*X*(T(.5)-p.div(3)+p*p*.5)-A-T(1)+e-X.div(500);
+            upper.check();
+            M=peak_upper(upper.hi());
+        }else{
+            T K=ex(B)*32768.,E=ex(A);
+            w={A,K+E*m,B};M=min(8.53125,u+dx);
+            if(u-dx>=8.53125||w.H.lo()>128 || (K+E*128-T(128)).hi()<0 ||
+               (K*(force(A-B)+T(m))+E-T(1)).hi()<0)return 1;
+        }
+        Criteria criteria(M);
+        if(int j=criteria.barrier(w))return j;
+        double time=0;stop=1;
+        for(int i=0;i<10000;i++){
+            if(++steps>100000000)throw runtime_error("root effort limit");
+            time+=step(w,.33);last=time;tmax=max(time,tmax);stop=2;
+            if(tail){
+                if(i%3==0&&gained(A,B,w.H))return 2;
+                if(w.x.lo()>0&&(ex(w.x)-w.x-T(1)-upper).lo()>0)return 9;
+            }else{
+                if((w.x-A).lo()>0)return 2;
+                if(M<=3&&w.y.hi()<-18)return 10;
+            }
+            if(w.H.lo()>128||w.H.hi()<-128)return 3;
+            if(int j=criteria.barrier(w))return j;
+            // Effort limits cause subdivision. None is a success test.
+            if(time>350){stop=3;return 0;}
+            if(w.x.r>max(.45,-w.x.c[0]*.35)){stop=4;return 0;}
+            if(w.y.r>.75){stop=5;return 0;}
+            if(w.H.r>10){stop=6;return 0;}
+            stop=1;
+            if(i%4==0){
+                auto influence=[&](int j){
+                    return abs(w.x.c[j])+.6*abs(w.y.c[j])+.1*abs(w.H.c[j]);
+                };
+                double a=influence(1),b=influence(2),c=influence(10);
+                if(a+b+c>.15)axis=(c>1.1*max(a,b))?2:((a>b)?0:1);
+            }
+        }
+        return 0;
+    }
+    void visit(Tile t,int depth=0){
+        auto [u,v,g,dx,dy,dg]=t;
+        current=t;last=0;stop=0;
+        int axis=(tail?dx>=dy*3:dx*2>=dy)?0:1,code=0;
+        if(dx<=(tail?4.:.25)&&dy<=(tail?4.:.5)){
+            try{code=test(t,axis);}catch(Bad&){}
+        }
+        if(code){
+            tree+=char('A'+code-1);
+            ++counts.at(code);++leaves;weight+=U(1)<<(limit-depth);
+            level=max(level,depth);return;
+        }
+        if(depth>=limit){
+            cerr.precision(15);
+            cerr<<"unresolved box "<<u<<" "<<v<<" "<<g<<" +/- "<<dx<<" "<<dy<<" "<<dg<<endl;
+            throw runtime_error("incomplete cover");
+        }
+        if(axis!=2){
+            if(dx>dy*(tail?64.:8.))axis=0;
+            if(dy>dx*(tail?8.:64.))axis=1;
+            if(dx<(tail?.02:.0005)*dg&&dy<(tail?.01:.004)*dg)axis=2;
+        }
+        tree+=char('0'+axis);
+        for(int sign:{-1,1}){
+            if(axis==0)visit({u+sign*dx/2,v,g,dx/2,dy,dg},depth+1);
+            if(axis==1)visit({u,v+sign*dy/2,g,dx,dy/2,dg},depth+1);
+            if(axis==2)visit({u,v,g+sign*dg/2,dx,dy,dg/2},depth+1);
+        }
+    }
+};
+
+// First seven rectangles are maxima, last three are crossings.
+// Bisection goes to the low child first. The second line is the full tree.
+constexpr double edges[]={32,32.5};
+constexpr double rectangles[10][4]={
+    {-.625,1,-18,-5.5},{1,2,-18,-5.5},{2,3,-18,-5.5},
+    {3,4,-18,-5.5},{4,5,-18,-5.5},{5,6,-18,-5.5},
+    {6,9,-18,-5.5},{-160,-18,-52,-8},{-160,-18,-8,9},
+    {-160,-18,9,128}
+};
+int main(int argc,char**argv){
+    if(argc!=3)return 1;
+    for(int j:{1,2})
+        if(argv[j][0]<'0'||argv[j][0]>'9'||argv[j][1])return 1;
+    int band=argv[1][0]-'0',root=argv[2][0]-'0';
+    if(band!=0||fegetround()!=FE_TONEAREST)return 1;
+    volatile double small=numeric_limits<double>::min();
+    if(!(small*.5>0 && (small*.5)*2==small))return 1;
+    auto [a,b,c,d]=rectangles[root];
+    double q=edges[band],top=edges[band+1];
+    string tree;
+    Cover z{root>=7,tree};
+    try{z.visit({(a+b)/2,(c+d)/2,(q+top)/2,(b-a)/2,(d-c)/2,(top-q)/2});}
+    catch(const runtime_error& e){
+        z.dump();cerr<<e.what()<<" steps="<<z.steps<<" leaves="<<z.leaves<<endl;
+        return 2;
+    }
+    if(z.weight!=(U(1)<<limit)||tree.size()!=2*z.leaves-1)return 2;
+    cerr.precision(17);cerr<<"tmax "<<z.tmax<<endl;
+    cout.precision(14);cout<<"PASS "<<band<<" "<<root<<" "<<a<<" "<<b<<" "<<c<<" "<<d
+        <<" "<<q<<" "<<top<<" leaves "<<z.leaves<<" steps "<<z.steps
+        <<" depth "<<z.level<<" codes";
+    for(int j=1;j<=10;j++)cout<<" "<<z.counts[j];
+    cout<<"\n"<<tree<<endl;
+    return cout.good()?0:2;
+}
