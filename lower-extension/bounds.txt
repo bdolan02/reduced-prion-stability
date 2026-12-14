@@ -1,0 +1,11 @@
+ok exponent endpoints and overlaps
+ok trap j face margin times 10^12 at least 12157997444
+ok trap q face margin times 10^12 at least 397560000
+ok trap determinant margin times 10^12 at least 33616478
+ok trap entry margin times 10^12 at least 11821946490
+ok Taylor increment bounds and energy ceilings
+ok panel 14 16 cutoff slack with guard 15888053/200
+ok panel 12 14 cutoff slack with guard 55442989/800
+ok panel 10 12 cutoff slack with guard 354235357/6400
+ok panel 71/8 10 cutoff slack with guard 281355923/6400
+ok 279 speed tests, 44 unused cells and 245 primitive bounds
