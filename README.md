@@ -10,6 +10,18 @@ Can a locally stable equilibrium lose the ability to attract every positive solu
 
 The key step is to control complete trajectories that may leave a local return section. We combine energy maxima, rigorously enclosed orbit segments and a compactness argument that excludes additional recurrent motion. The proof uses the linked [computational supplement](https://github.com/bdolan02/reduced-prion-stability/tree/c3c308d67522b100a7acfa29acf9af5ebb3504d0).
 
+## [When Can We Identify the Outcome? Phase and Finite Observations in a Reduced Prion Model](Paper-II.pdf)
+
+[Brandon R. Dolan](https://github.com/bdolan02) · Research draft · 16 December 2026 · **[Download Paper II (PDF, 43 pages)](https://github.com/bdolan02/reduced-prion-stability/raw/refs/heads/main/Paper-II.pdf)**
+
+### Abstract
+
+Can a noisy record reveal a trajectory’s destination while leaving its starting point uncertain? We study a fixed case of Gabriel’s autonomous reduction in which an equilibrium and a periodic orbit both attract solutions. The stable surface of a saddle cycle separates their basins. We observe one coordinate with bounded error and allow every positive initial state as a competing explanation. Off the surface, the waiting time grows logarithmically when the ratio of error allowance to distance from the surface is large. It stays bounded when that ratio is small. These estimates hold uniformly on compact sets of true starts as both scales shrink.
+
+We perturb the monomer coordinate in opposite directions at every phase of the saddle cycle. At two special phases, a pair initially one part per million apart gives signals within 0.1% of one another forever. With absolute log errors at most $\log(1.01)/2$, either record determines the common destination by time 48,920 for every allowed pattern of errors. We treat continuous readings and regular samples every 64 model units. For positive gaps up to one part per million we enclose each finite decision time in an interval shorter than one saddle period. Over all phases there is no finite worst-case wait. The fraction of phases still waiting decays exponentially, and we bound the average wait to within half a period.
+
+> **Publication note.** The “private draft” wording on page 32 predates this public release. The Paper II computational supplement remains unpublished.
+
 ## Research overview
 
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository studies the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
