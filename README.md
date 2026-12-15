@@ -1,5 +1,17 @@
 # Stability of the reduced prion model
 
+## [Loss and Recovery of Global Attraction in a Reduced Prion Model](Paper-I.pdf)
+
+[Brandon R. Dolan](https://github.com/bdolan02) · Research draft · 15 December 2026 · **[Download Paper I (PDF, 28 pages)](https://github.com/bdolan02/reduced-prion-stability/raw/refs/heads/main/Paper-I.pdf)**
+
+### Abstract
+
+Can a locally stable equilibrium lose the ability to attract every positive solution and later regain it without ever becoming locally unstable? We answer this question for a one-parameter family in Gabriel’s autonomous reduction. Keeping the rates and incidence exponent $p=0$ of Taprooted’s periodic example fixed, we prove that global attraction fails on exactly one closed interval of the exponent $\gamma$, from approximately $0.000829$ to $0.002130$. At each endpoint there is one nonconstant periodic orbit. Strictly inside there are exactly two, an attracting cycle and a saddle cycle. Every positive trajectory approaches the equilibrium or one of the cycles present at its parameter. Between the folds, the stable surface of the saddle separates the two attracting basins.
+
+The key step is to control complete trajectories that may leave a local return section. We combine energy maxima, rigorously enclosed orbit segments and a compactness argument that excludes additional recurrent motion. The proof uses the linked [computational supplement](https://github.com/bdolan02/reduced-prion-stability/tree/c3c308d67522b100a7acfa29acf9af5ebb3504d0).
+
+## Research overview
+
 When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository studies the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
 **Unrestricted global attraction is false.** [Taprooted's periodic-orbit proof](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/453) gives a nonconstant positive periodic solution with $p=0$, $R_0=2$, $a/b=513$ and $\gamma/b=65664/5$. We reproduced that proof locally in Lean against [the statement](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/386). The statement has since merged. See the proof PR for its review status. Earlier notes here describe the status at the time of writing. The results below study when global attraction holds and when it fails.
