@@ -1,0 +1,5 @@
+Internal horizontal seams 651
+Vertical overlaps including common corners 1560
+Normalized predictor difference <= 1042149000 / 10^12
+Endpoint at r=10 in tile 99000 -535000000 normalized distance <= 7455336 / 10^12
+PASS 693 tiles in 42 slabs

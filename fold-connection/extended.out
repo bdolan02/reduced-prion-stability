@@ -1,0 +1,8 @@
+PASS 85 closed segments and 84 exact polynomial face joins
+lower in free cube, normalized distance <= 1354786019189 / 10^15
+upper in free cube, normalized distance <= 607132995390 / 10^15
+peak in free cube, normalized distance <= 5497681361658 / 10^15
+other in free cube, normalized distance <= 6707674844712 / 10^15
+right in free cube, normalized distance <= 2843810655747 / 10^15
+power in free cube, normalized distance <= 4643047411157 / 10^15
+PASS 6 complete boxes including both earlier folds

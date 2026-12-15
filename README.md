@@ -1,8 +1,35 @@
 # Stability of the reduced prion model
 
-When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository gives partial analytical results for the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
+When does every positive solution of the autonomous moment equations converge to the endemic equilibrium? This repository studies the [Left to Solve question](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability) based on [Gabriel (2015)](https://doi.org/10.3934/mbe.2015.12.789).
 
 **Unrestricted global attraction is false.** [Taprooted's periodic-orbit proof](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/453) gives a nonconstant positive periodic solution with $p=0$, $R_0=2$, $a/b=513$ and $\gamma/b=65664/5$. We reproduced that proof locally in Lean against [the statement](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/386). The statement has since merged. See the proof PR for its review status. Earlier notes here describe the status at the time of writing. The results below study when global attraction holds and when it fails.
+
+## All cycles and all forward limits on the example line
+
+[147as001](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/453#issuecomment-7670454282) reported numerical evidence for an attracting cycle coexisting with the stable equilibrium. The count below includes a second cycle and describes its role in separating the two basins.
+
+Fix $\lambda=\mu=M_p=1$, $\delta=1/16384$, $\tau=1/8192$, $\omega=512$ and $p=0$. Vary $\gamma>0$. The equilibrium is always locally exponentially stable. It attracts **every** positive solution precisely outside one closed interval. The [endpoints](right-recovery/window.txt) are folds of periodic orbits, approximately
+$$
+       \gamma_-\approx0.000828765891437609,\qquad
+       \gamma_+\approx0.002130445601290245 .
+$$
+
+| Range | Number of cycles | Possible limits of positive solutions |
+|---|---:|---|
+| $0<\gamma<\gamma_-$ or $\gamma>\gamma_+$ | 0 | Equilibrium |
+| $\gamma=\gamma_-$ or $\gamma=\gamma_+$ | 1 | Equilibrium or the fold cycle |
+| $\gamma_-<\gamma<\gamma_+$ | 2 | Equilibrium, an attracting cycle or a saddle cycle |
+
+See [the complete count](interior-count/README.md) and [the global attraction theorem](last-gap/README.md). Convergence to a cycle is in distance, and cycles are counted up to time shift and repetitions. The classification persists with moving endpoints for sufficiently close normalized parameters. The neighborhood size is unspecified.
+
+![Cycle count and least periods at the example rates](period-fibers/count.svg)
+
+* The [witness calculation](witness-count/README.md) counts all cycles in a short interval about $\gamma=1/640$. The full proof uses [245 local pairs](interior-count/local/CHARTS.md), [two end charts](fold-seams/README.md) and [742 global domains](interior-count/CHECKS.md) to cover the remaining interior.
+* Between folds the stable set of the saddle cycle is a smooth cylinder separating the two attracting basins. The [compact global attractor](interior-count/DYNAMICS.md) is a disk throughout the closed interval. The note describes its motion after a change of time and the recurrent states and invariant probabilities in the original time.
+* The [least-period theorem](period-fibers/README.md) gives exactly two exponents for each strict intermediate least period, and one at either extreme. For example, $T=1700$ occurs at [two exponents](period-fibers/examples.txt), one on each branch. The period theorem also applies on the continued component for every fixed incidence exponent below the peak and along [fixed-power, affine and certain convex profiles](period-paths/README.md).
+* [Sampling a solution](period-fibers/SAMPLING.md) gives explicit limits and error rates. Ordinary empirical measures can fail to converge only at a fold, for slow approach and a sampling interval commensurate with its period. The finite example at spacing 1700 uses a separate check to distinguish 157,868 exponents with rational spacing-to-period ratios of denominator at most 1000.
+
+**Reading the earlier proofs.** We preserve each calculation with its original scope. The [right-fold note](right-recovery/README.md) left a possible second loss of attraction, which [the later threshold proof](last-gap/README.md) excludes. The latter left the middle cycle count open. The [interior proof](interior-count/README.md) settles it on the entire interval.
 
 **The first failure of global attraction occurs exactly at the fold.** Vary $\gamma>0$ with $\lambda=\mu=M_p=1$, $\delta=1/16384$, $\tau=1/8192$, $\omega=512$ and $p=0$ as in Taprooted’s example. The [threshold proof](fold-threshold/THEOREM.md) gives
 $$
@@ -16,6 +43,26 @@ Every positive solution converges to the equilibrium below this value. At equali
 * A [time estimate](fold-threshold/PROFILE.md) distinguishes long transients below the fold from sustained periodic orbits. At fixed $\gamma=1/640$, [a second continuation](fold-threshold/incidence/README.md) proves coexistence of two cycles for every $0\le p<p_c$ and a fold at $p_c\approx0.00706475660828$.
 
 These [computer-assisted proofs](fold-threshold/VERIFICATION.md) by bdolan02 used OpenAI Codex and separate AI reviews. They have no Lean certification or human peer review.
+
+**Global attraction returns immediately above the upper fold.** On this same line with $p=0$, write $\gamma_-=\gamma_f$. The [two thresholds](right-recovery/WINDOW.md) bound the closed failure interval $[\gamma_-,\gamma_+]$, where
+$$
+ 0.002130445601290245481065<\gamma_+<0.002130445601290245481067 .
+$$
+There is one positive cycle at $\gamma_+$. [Every positive solution converges to equilibrium](right-recovery/THEOREM.md) for $\gamma_+<\gamma\le0.0021375$. This proves recovery arbitrarily close to the exact fold. A [maximum principle](longer-recovery/README.md) then proves attraction through $1/400$. [Sharper estimates](last-gap/ESTIMATES.md) and [eight integer covers](last-gap/VALIDATION.md) extend this through $1/20$, excluding both periodic and nonperiodic obstructions. A [separate energy estimate](right-recovery/LARGE.md) with a [polynomial comparison](right-recovery/POLYNOMIAL.md) proves global attraction for every $\gamma\ge1/20$ on this line. At these rates the large-exponent result [extends to every $p\ge0$](right-recovery/INCIDENCE.md). More generally, [explicit conditions](right-recovery/REGION.md) give the same bound for $a/b\ge512$, $b\le2^{-23}$, $a+b\le514\cdot2^{-23}$ and $0\le\beta\le1/2$.
+
+* [Exactly two cycles](right-recovery/PAIR.md) occur for $0.0021302734375\le\gamma<\gamma_+$. The saddle's stable set is the common boundary of the two attracting basins.
+* [Near each endpoint](right-recovery/BOTH_ENDS.md) the compact global attractor is a disk on the side with two cycles and at the fold. It reduces to a single point on the side of global attraction. The [proof and metric estimate](right-recovery/DISK.md) concern states at a fixed parameter.
+* Both thresholds [persist](right-recovery/ROBUSTNESS.md) under small changes of the normalized parameters. Small positive $p$ restores attraction at both old endpoints. The [settling-time profile](right-recovery/TRANSITION.md) quantifies the delay for paths crossing either threshold. The [distance to the attracting disk](right-recovery/RELAXATION.md) gives a related time-dependent law at both endpoints. The [proof guide](right-recovery/README.md) includes two time scales and an [integer reconstruction](right-recovery/fixed/README.md).
+* A [sharp slope criterion](last-gap/PROFILES.md) explains which small profiles $p=P(\gamma)$ preserve one interval. If the criterion fails, even monotone real analytic profiles can give any prescribed positive number of intervals. Each trajectory uses a fixed parameter pair.
+* With either the fixed-$p$ or fixed-$p/\gamma$ convention specified, the [two locations and calibrated periods](observables/README.md) locally determine all four normalized parameters. The choice of data matters if the convention is unknown. A [separate calculation](observables/GRAPH.md) checks the derivatives in different coordinates.
+
+**The two folds belong to one disk of periodic solutions.** Keep the rates above and vary both $\gamma$ and $p$. The [fold curve and diagram](fold-connection/README.md) connect the first loss at $p=0$ to the incidence fold at $\gamma=1/640$. The curve peaks at $p\approx0.00706850636$ just before that second point, then reaches $p=0$ again at $\gamma\approx0.00213044560$.
+
+* In this [isolated component](fold-connection/surface/README.md) every fixed $p$ from zero up to, but excluding, the peak gives a closed loop as $\gamma$ varies. Between its two folds the attracting cycle has a [longer least period](fold-connection/QUANTITATIVE.md) than the saddle. Both coexist with the locally attracting equilibrium, for example throughout $0.001\le\gamma\le0.002$ and $0\le p\le0.002$.
+* The [period range and loop diagram](fold-connection/periods/README.md) show that this component has a unique shortest cycle and a unique longest one up to phase. Both have $p=0$, with least periods about $1484.08889$ and $1918.74383$ in original time units.
+* On every loop at fixed $p$ the [two period extrema](period-fibers/README.md) are unique and nondegenerate. Each strict intermediate least period gives two points on that loop.
+* [Fixing the power](fold-connection/POWER.md) $p/\gamma$ gives closed loops for every value from zero up to, but excluding, $4.75376736118\ldots$. The [geometry persists](fold-connection/ROBUSTNESS.md) under sufficiently small changes of the fixed rates.
+* The orbit counts apply to this component. The [boundary criterion](fold-connection/BOUNDARY.md) gives a general sufficient condition for recovery at a simple fold. The [checks](fold-connection/VERIFICATION.md) support computer-assisted proofs by bdolan02 with OpenAI Codex and separate AI reviews. There is no new Lean certification or external peer review.
 
 **Global attraction for every $0<\gamma\le0.0008$ on the fixed line.** Vary only $\gamma$ on the line through [Taprooted’s example](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/453). The [lower-interval proof](lower-gap/EXTENSION.md) covers $[1/131328,53/525312]$, joining the [energy theorem](periodic-fold/ENERGY.md) to the [previous interval](ten-thousand/EXTENSION.md). A [single command](lower-gap/VERIFICATION.md) checks all five primary calculations. A [second calculation](lower-gap/rescaled/README.md) covers the new segment in a different time variable. The [sharp convergence rate](lower-gap/RATE.md) is asymptotic to $257\gamma$ at zero, and the [best multiplier](lower-gap/UNIFORMITY.md) depends on the initial set. A [perturbation argument](lower-gap/ROBUSTNESS.md) extends stability through $1/1250$ to a neighborhood that includes positive $p$. Its size is unknown. This [earlier work](lower-gap/README.md) placed the first failure in $(1/1250,\gamma_f]$. The [local passage theorem](first-loss/passage/PASSAGE.md) bounds returns near the fold. Two separate AI reviewers checked the new computer-assisted argument. It has no Lean certification or human peer review.
 
@@ -243,6 +290,12 @@ These supplements are separate from the main note submitted in [Left to Solve bi
 
 ## Reproduce the calculations
 
+Start with the [verification guide for the full classification](interior-count/CHECKS.md#5-reproduction). Run `python3 -I -B interior-count/verify_all.py` for the quick checks and `python3 -I -B interior-count/verify_all.py --stage all --jobs 2` for the full route, including the [earlier line checks](last-gap/README.md#6-reproduction). The computations take hours. The new results are computer-assisted written proofs with no new Lean certification or human peer review.
+
+Use the [recovery verification guide](right-recovery/README.md) for the global classification at the upper fold, disk geometry and settling times. Run `python3 -I -B right-recovery/verify.py --scope all --jobs 2 --with-window` for the local and global calculations. Check the remaining estimates with `python3 -I -B right-recovery/relaxation.py --check`, `python3 -I -B right-recovery/large.py --check`, `python3 -I -B right-recovery/polynomial.py --check`, `python3 -I -B right-recovery/incidence.py --check`, `python3 -I -B right-recovery/region.py --check` and `python3 -I -B right-recovery/short_region.py --check`. The separate integer verifier is `python3 -I -B right-recovery/fixed/verify.py --jobs 2`.
+
+Run `python3 -I -B fold-connection/verify.py --scope all --jobs 2` to check the [connection between the folds and the disk of periodic solutions](fold-connection/VERIFICATION.md), including the separate time-change calculation at ten points.
+
 Run `python3 -I -B fold-threshold/verify_all.py --route all --jobs 2` to check both complete routes to the [exact threshold](fold-threshold/VERIFICATION.md) and the additional results. This works offline and can take hours. The shorter option `--route update` uses the earlier global exclusion through $1/1250$.
 
 Run `python3 -I -B periodic-fold/verify.py` for the [fold, continuation and improved stability checks](periodic-fold/VERIFICATION.md). The C++20 programs require GMP. The orbit comparison reads the same pinned file as the earlier chart proof. An offline option is available.
@@ -350,6 +403,6 @@ The Python checks use only the standard library. Run with assertions enabled. [E
 
 ## Scope and attribution
 
-[bdolan02](https://github.com/bdolan02) · 12–14 December 2026 · AI-assisted mathematical research with OpenAI Codex (GPT-6). The note and proof guide record contributions from Gabriel, theopavlove, Sy-Zhang and Taprooted, the hypotheses of each argument, and their limitations. Independent external review is welcome.
+[bdolan02](https://github.com/bdolan02) · 12–15 December 2026 · AI-assisted mathematical research with OpenAI Codex (GPT-6). The note and proof guide record contributions from Gabriel, theopavlove, Sy-Zhang and Taprooted, the hypotheses of each argument, and their limitations. Independent external review is welcome.
 
 The claims concern the limiting autonomous ODE only. No experimental or clinical inference is made. This repository is separate from the [official verification process](https://lefttosolve.com/biology/verify).

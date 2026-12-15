@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="554" viewBox="0 0 1152 554" role="img" aria-labelledby="title desc">
+<title id="title">Compact global attractor near either fold</title>
+<desc id="desc">Inside near either endpoint, the disk is bounded by the attracting cycle. Its interior saddle cycle sends trajectories toward the equilibrium or the attracting cycle. At the fold a single cycle bounds the disk. All other points in that disk tend to equilibrium. On the stable side only the equilibrium remains.</desc>
+<rect width="1152" height="554" fill="#ffffff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif" fill="#132d38">
+<text x="36" y="42" font-size="29" font-weight="600" fill="#132d38" text-anchor="start">The compact global attractor near either fold</text>
+<text x="36" y="76" font-size="19" font-weight="400" fill="#435e6b" text-anchor="start">Move outward from the interval of failure. At the upper fold γ increases. At the lower fold γ decreases.</text>
+<path d="M36 99H1116" fill="none" stroke="#c3cfd5" stroke-width="1.5"/>
+<text x="197" y="140" font-size="24" font-weight="600" fill="#132d38" text-anchor="middle">Two cycles</text>
+<text x="197" y="169" font-size="19" font-weight="400" fill="#435e6b" text-anchor="middle">Disk with two destinations</text>
+<circle cx="197" cy="310" r="115" fill="#fff2eb" stroke="#a84125" stroke-width="4"/>
+<circle cx="197" cy="310" r="67" fill="#edf6f4" stroke="#132d38" stroke-width="3" stroke-dasharray="8 6"/>
+<g transform="translate(197 310)">
+<g transform="rotate(0)">
+<path d="M54 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 0H103 M96 -5L103 0L96 5" stroke="#132d38" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(60)">
+<path d="M54 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 0H103 M96 -5L103 0L96 5" stroke="#132d38" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(120)">
+<path d="M54 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 0H103 M96 -5L103 0L96 5" stroke="#132d38" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(180)">
+<path d="M54 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 0H103 M96 -5L103 0L96 5" stroke="#132d38" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(240)">
+<path d="M54 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 0H103 M96 -5L103 0L96 5" stroke="#132d38" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(300)">
+<path d="M54 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 0H103 M96 -5L103 0L96 5" stroke="#132d38" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<circle cx="197" cy="310" r="8" fill="#046c60" stroke="#046c60" stroke-width="1"/>
+<text x="576" y="140" font-size="24" font-weight="600" fill="#132d38" text-anchor="middle">At the fold</text>
+<text x="576" y="169" font-size="19" font-weight="400" fill="#435e6b" text-anchor="middle">Disk with a single rim cycle</text>
+<circle cx="576" cy="310" r="115" fill="#edf6f4" stroke="#6b509d" stroke-width="4"/>
+<g transform="translate(576 310)">
+<g transform="rotate(0)">
+<path d="M97 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(60)">
+<path d="M97 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(120)">
+<path d="M97 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(180)">
+<path d="M97 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(240)">
+<path d="M97 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(300)">
+<path d="M97 0H20 M27 -5L20 0L27 5" stroke="#046c60" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<circle cx="576" cy="310" r="8" fill="#046c60" stroke="#046c60" stroke-width="1"/>
+<text x="955" y="140" font-size="24" font-weight="600" fill="#132d38" text-anchor="middle">Global attraction</text>
+<text x="955" y="169" font-size="19" font-weight="400" fill="#435e6b" text-anchor="middle">One point remains</text>
+<circle cx="955" cy="310" r="8" fill="#046c60" stroke="#046c60" stroke-width="1"/>
+<path d="M355 310H417 M410 305L417 310L410 315" stroke="#435e6b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M734 310H796 M789 305L796 310L789 315" stroke="#435e6b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="47" cy="474" r="7" fill="#046c60" stroke="#046c60" stroke-width="1"/>
+<text x="74" y="481" font-size="20" font-weight="400" fill="#132d38" text-anchor="start">Equilibrium</text>
+<path d="M265 474h30" stroke="#132d38" fill="none" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="307" y="481" font-size="20" font-weight="400" fill="#132d38" text-anchor="start">Saddle cycle</text>
+<path d="M506 474h30" stroke="#a84125" fill="none" stroke-width="4"/>
+<text x="548" y="481" font-size="20" font-weight="400" fill="#132d38" text-anchor="start">Attracting cycle</text>
+<path d="M802 474h30" stroke="#6b509d" fill="none" stroke-width="4"/>
+<text x="844" y="481" font-size="20" font-weight="400" fill="#132d38" text-anchor="start">Fold cycle</text>
+<text x="36" y="526" font-size="18" font-weight="400" fill="#435e6b" text-anchor="start">Schematic near the certified endpoints only. Arrows inside each disk indicate forward destinations.</text>
+</g></svg>

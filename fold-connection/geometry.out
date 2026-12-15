@@ -1,0 +1,9 @@
+gamma 1/1000 fold height in (0.00232849950, 0.00232849951)
+gamma 1/500 fold height in (0.00282072945, 0.00282072947)
+PASS both endpoints above 1/500
+gamma 3/2000 fold height in (0.00702187300, 0.00702187301)
+gamma 1/625 fold height in (0.00701593073, 0.00701593074)
+PASS both endpoints above 7/1000
+PASS width coefficient strictly between 0.01420387937523 and 0.01420387937525
+PASS width coefficient strictly between 0.01336 and 0.01481
+PASS projected area in (0.0000058823182858, 0.0000058823182868)

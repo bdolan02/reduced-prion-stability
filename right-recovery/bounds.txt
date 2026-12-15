@@ -1,0 +1,7 @@
+PASS exact parameter containment and fold cube
+PASS both central tests, section offsets and affine error budgets
+PASS 15 height bounds, velocity and projection constants
+PASS rescaled grid, parameter endpoints and dyadic precision
+PASS both flow tubes and exponential-increment bounds
+PASS order-13 and order-14 remainder margins, loss exponents 49 and 66
+PASS both point exponentials, cubic remainders and force series

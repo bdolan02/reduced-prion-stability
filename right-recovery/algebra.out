@@ -1,0 +1,9 @@
+PASS normalized w equation
+PASS negative derivative before expansion
+PASS TRAP (3)
+PASS H equation
+PASS first energy identity
+PASS second energy identity
+PASS coordinate identity
+PASS velocity factor
+PASS acceleration

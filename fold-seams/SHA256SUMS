@@ -1,0 +1,5 @@
+bca4579a3a298bfba52e00e9e4d42d09f675ad86de0e65f1b919c1c67d6cfce0  fold-seams/README.md
+4dbf6a487a118ec41a2803adea0d1bccdacd7a59393fcae63654f9e3dcec6286  fold-seams/bridge.cpp
+ffb6ab7d53afb90e51af2cd79e806f090b300ed2f421107198f5499fb9b577cd  fold-seams/bridge.txt
+d75c295ae006c68f8415e6afb7c2ffa28e80a8c003a827166b8a9e9a64e3ccdc  fold-seams/inputs.sha256
+fa84ccb44b25d1aef7efda98b4450a9232844a61daeb6627b6aa7926e2c9e445  fold-seams/verify.py

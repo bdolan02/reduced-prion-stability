@@ -1,0 +1,9 @@
+PASS fold-threshold first harmonic amplitude strictly between 45153410 and 45153412 times 10^-8
+PASS right-recovery first harmonic amplitude strictly between 58140908 and 58140910 times 10^-8
+denominator through 1 ratios AA AS SS 0 1 0 pairs 2
+denominator through 10 ratios AA AS SS 2 1 4 pairs 14
+denominator through 100 ratios AA AS SS 43 603 144 pairs 1580
+denominator through 1000 ratios AA AS SS 4367 60184 14383 pairs 157868
+PASS 4000 strict endpoint tests
+PASS quadratic coefficient strictly between .1577495515 and .1577495516
+PASS periods rank 16, inverse times perturbation norm at most 47733582 times 10^-8

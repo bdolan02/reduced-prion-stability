@@ -1,0 +1,5 @@
+Lower inward slope in (12.6649200694,12.6649200695)
+Upper inward slope in [24.24830654637,24.24830654638]
+lower curvature on inward [0,1/200000] between 14460 and 20127
+upper curvature on inward [0,1/200000] between -48759 and -27981
+PASS input hashes, scaling, signs and endpoint bounds

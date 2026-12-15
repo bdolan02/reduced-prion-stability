@@ -1,0 +1,10 @@
+PASS q endpoint 200 height below -4 speed coefficient 141
+PASS q endpoint 400 height below -3.375 speed coefficient 156
+PASS q endpoint 800 height below -2.375 speed coefficient 191
+PASS q endpoint 2000 height below -.125 speed coefficient 372
+PASS flight, x <= -110 y >= -15.5 strict surplus 1495223/2560000
+PASS flight, x <= -90 y >= -9 strict surplus 370047/320000
+PASS sharper h > -28 comparison using reverse X
+PASS original K < 256 and stronger K < 130, hence y < -5.52
+PASS U_*=19 contradiction for gamma >= .02
+PASS log lower bound, force and tube allowances

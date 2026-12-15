@@ -1,0 +1,5 @@
+PASS entrance, reserves and lag estimate, lambda0 2105344/15
+PASS positive lag, epsilon squared at most 400 A f squared
+PASS fraction of lambda0 A f squared left at least 177/20000
+PASS negative lag, small w and large absolute lag
+PASS negative lag, both ranges at the cut x = 3/2

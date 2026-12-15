@@ -1,0 +1,6 @@
+PASS fixed left endpoint 10907/5120000 and fold overlap
+PASS vertical contraction, clipped graph, first mark and inner slopes
+PASS two roots, reduced derivative bound 1/32 and transverse multipliers
+PASS strict descent alternative with transverse margin 1/10
+PASS capture estimates 11 -> 5/2 -> 2/5 -> 2/5
+PASS two shifted comparisons and the dyadic section interval

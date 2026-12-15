@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="766" viewBox="0 0 1260 766" role="img" aria-labelledby="title desc">
+<title id="title">How many cycles occur at a given exponent or period?</title>
+<desc id="desc">At fixed rates and p equal to zero there are no cycles outside the closed interval, one at each fold, and two at every interior exponent. A horizontal line at least period 1700 meets the attracting branch at gamma about 0.00105347 and the saddle branch at gamma about 0.00185952.</desc>
+<rect width="1260" height="766" fill="#ffffff"/><g font-family="Helvetica,Arial,sans-serif">
+<text x="47.00" y="48.00" font-size="32" font-weight="700" text-anchor="start" fill="#122e40">Cycles on the fixed-rate line</text>
+<text x="1200.00" y="47.00" font-size="23" font-weight="600" text-anchor="end" fill="#486172">p = 0</text>
+<text x="47.00" y="83.00" font-size="20" font-weight="400" text-anchor="start" fill="#486172">The equilibrium is locally stable for every γ. It attracts all positive solutions exactly outside the shaded interval.</text>
+<text x="196.75" y="126.00" font-size="19" font-weight="600" text-anchor="middle" fill="#486172">0 cycles</text>
+<path d="M115.00 144.00 L278.49 144.00" fill="none" stroke="#486172" stroke-width="4"/>
+<text x="660.20" y="126.00" font-size="19" font-weight="600" text-anchor="middle" fill="#122e40">2 cycles between the folds</text>
+<path d="M278.49 144.00 L1041.91 144.00" fill="none" stroke="#122e40" stroke-width="4"/>
+<text x="1120.95" y="126.00" font-size="19" font-weight="600" text-anchor="middle" fill="#486172">0 cycles</text>
+<path d="M1041.91 144.00 L1200.00 144.00" fill="none" stroke="#486172" stroke-width="4"/>
+<circle cx="278.49" cy="144.00" r="7" fill="#122e40" stroke="#ffffff" stroke-width="2.6"/>
+<text x="278.49" y="177.00" font-size="18" font-weight="600" text-anchor="middle" fill="#122e40">1 cycle at γ ≈ 0.000828766</text>
+<path d="M278.49 185.00 L278.49 206.00" fill="none" stroke="#cddbe0" stroke-width="1.4"/>
+<circle cx="1041.91" cy="144.00" r="7" fill="#122e40" stroke="#ffffff" stroke-width="2.6"/>
+<text x="1041.91" y="177.00" font-size="18" font-weight="600" text-anchor="middle" fill="#122e40">1 cycle at γ ≈ 0.002130446</text>
+<path d="M1041.91 185.00 L1041.91 206.00" fill="none" stroke="#cddbe0" stroke-width="1.4"/>
+<rect x="278.49" y="206" width="763.42" height="408" fill="#eff5f6"/>
+<path d="M115.00 566.00 L1200.00 566.00" fill="none" stroke="#cddbe0" stroke-width="1"/>
+<text x="99.00" y="572.00" font-size="18" font-weight="400" text-anchor="end" fill="#486172">1500</text>
+<path d="M115.00 486.00 L1200.00 486.00" fill="none" stroke="#cddbe0" stroke-width="1"/>
+<text x="99.00" y="492.00" font-size="18" font-weight="400" text-anchor="end" fill="#486172">1600</text>
+<path d="M115.00 406.00 L1200.00 406.00" fill="none" stroke="#708b99" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="99.00" y="412.00" font-size="18" font-weight="400" text-anchor="end" fill="#486172">1700</text>
+<path d="M115.00 326.00 L1200.00 326.00" fill="none" stroke="#cddbe0" stroke-width="1"/>
+<text x="99.00" y="332.00" font-size="18" font-weight="400" text-anchor="end" fill="#486172">1800</text>
+<path d="M115.00 246.00 L1200.00 246.00" fill="none" stroke="#cddbe0" stroke-width="1"/>
+<text x="99.00" y="252.00" font-size="18" font-weight="400" text-anchor="end" fill="#486172">1900</text>
+<path d="M278.49 206.00 L278.49 614.00" fill="none" stroke="#8096a1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M1041.91 206.00 L1041.91 614.00" fill="none" stroke="#8096a1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M115.00 614.00 L1200.00 614.00" fill="none" stroke="#486172" stroke-width="1.45"/>
+<path d="M144.32 614.00 L144.32 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="144.32" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0006</text>
+<path d="M261.62 614.00 L261.62 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="261.62" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0008</text>
+<path d="M378.92 614.00 L378.92 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="378.92" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0010</text>
+<path d="M496.22 614.00 L496.22 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="496.22" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0012</text>
+<path d="M613.51 614.00 L613.51 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="613.51" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0014</text>
+<path d="M730.81 614.00 L730.81 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="730.81" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0016</text>
+<path d="M848.11 614.00 L848.11 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="848.11" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0018</text>
+<path d="M965.41 614.00 L965.41 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="965.41" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0020</text>
+<path d="M1082.70 614.00 L1082.70 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="1082.70" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0022</text>
+<path d="M1200.00 614.00 L1200.00 621.00" fill="none" stroke="#486172" stroke-width="1.2"/>
+<text x="1200.00" y="644.00" font-size="17" font-weight="400" text-anchor="middle" fill="#486172">0.0024</text>
+<text x="657.50" y="681.00" font-size="20" font-weight="600" text-anchor="middle" fill="#122e40">Exponent γ</text>
+<text transform="translate(36 410) rotate(-90)" text-anchor="middle" font-size="19" font-weight="600" fill="#122e40">Least period T</text>
+<polyline points="278.49,527.63 278.57,525.15 278.81,522.57 279.22,519.91 279.82,517.15 280.60,514.29 281.59,511.35 282.79,508.30 284.22,505.16 285.89,501.92 287.80,498.58 289.98,495.14 292.43,491.60 295.17,487.97 298.20,484.24 301.55,480.41 305.22,476.49 309.23,472.47 313.59,468.37 318.31,464.17 323.40,459.88 328.88,455.51 334.75,451.05 341.03,446.52 347.72,441.91 354.83,437.23 362.38,432.47 370.36,427.65 378.78,422.77 387.64,417.84 396.95,412.84 406.71,407.80 410.28,406.00 416.90,402.71 427.54,397.59 438.60,392.42 450.09,387.23 461.98,382.01 474.28,376.76 486.96,371.50 500.00,366.23 513.39,360.96 527.10,355.68 541.10,350.41 555.38,345.16 569.89,339.92 584.62,334.71 599.52,329.54 614.56,324.41 629.71,319.33 644.94,314.31 660.20,309.36 675.46,304.49 690.69,299.70 705.84,295.02 708.82,294.11 720.89,290.44 735.79,285.98 750.51,281.65 765.03,277.45 779.30,273.40 793.30,269.51 807.01,265.78 820.40,262.22 833.44,258.83 846.12,255.63 858.42,252.62 870.32,249.80 881.80,247.17 887.11,246.00 892.87,244.75 903.50,242.53 913.70,240.51 923.45,238.69 932.76,237.07 941.62,235.65 950.04,234.43 958.02,233.40 965.57,232.57 972.68,231.91 979.38,231.44 985.65,231.14 991.53,231.01 993.17,231.00 997.00,231.04 1002.10,231.23 1006.82,231.57 1011.17,232.05 1015.18,232.67 1018.85,233.41 1022.20,234.28 1025.24,235.26 1027.97,236.35 1030.42,237.54 1032.60,238.82 1034.52,240.19 1036.18,241.64 1037.61,243.17 1038.81,244.77 1039.57,246.00 1039.80,246.43 1040.59,248.14 1041.18,249.91 1041.59,251.73 1041.83,253.59 1041.91,255.48" stroke="#05665c" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="278.49,527.63 278.57,530.07 278.81,532.52 279.22,534.97 279.82,537.42 280.60,539.87 281.59,542.30 282.79,544.72 284.22,547.12 285.89,549.49 287.80,551.82 289.98,554.12 292.43,556.37 295.17,558.57 298.20,560.71 301.55,562.77 305.22,564.76 307.78,566.00 309.23,566.65 313.59,568.45 318.31,570.14 323.40,571.72 328.88,573.16 334.75,574.46 341.03,575.61 347.72,576.60 354.83,577.42 362.38,578.04 370.36,578.48 378.78,578.70 383.30,578.73 387.64,578.70 396.95,578.48 406.71,578.01 416.90,577.29 427.54,576.31 438.60,575.06 450.09,573.54 461.98,571.73 474.28,569.64 486.96,567.25 493.15,566.00 500.00,564.56 513.39,561.58 527.10,558.29 541.10,554.71 555.38,550.83 569.89,546.66 584.62,542.21 599.52,537.47 614.56,532.47 629.71,527.21 644.94,521.70 660.20,515.95 675.46,509.99 690.69,503.83 705.84,497.48 708.82,496.20 720.89,490.96 735.79,484.29 750.51,477.49 765.03,470.59 779.30,463.59 793.30,456.52 807.01,449.41 820.40,442.26 833.44,435.11 846.12,427.96 858.42,420.84 870.32,413.77 881.80,406.75 883.02,406.00 892.87,399.82 903.50,392.97 913.70,386.23 923.45,379.60 932.76,373.11 941.62,366.75 950.04,360.53 958.02,354.48 965.57,348.58 972.68,342.85 979.38,337.28 985.65,331.89 991.53,326.68 997.00,321.65 1002.10,316.79 1006.82,312.11 1011.17,307.61 1015.18,303.28 1018.85,299.13 1022.20,295.16 1025.24,291.35 1027.97,287.70 1030.42,284.22 1032.60,280.90 1034.52,277.73 1036.18,274.72 1037.61,271.85 1038.81,269.12 1039.80,266.53 1040.59,264.08 1041.18,261.75 1041.59,259.54 1041.83,257.46 1041.91,255.48" stroke="#ad3f21" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="278.49" cy="527.63" r="5.2" fill="#122e40" stroke="#ffffff" stroke-width="2.6"/>
+<path d="M278.49 527.63 L246.49 527.63" fill="none" stroke="#122e40" stroke-width="1.4"/>
+<text x="238.49" y="533.63" font-size="18" font-weight="600" text-anchor="end" fill="#122e40">Fold</text>
+<circle cx="1041.91" cy="255.48" r="5.2" fill="#122e40" stroke="#ffffff" stroke-width="2.6"/>
+<path d="M1041.91 255.48 L1073.91 255.48" fill="none" stroke="#122e40" stroke-width="1.4"/>
+<text x="1081.91" y="261.48" font-size="18" font-weight="600" text-anchor="start" fill="#122e40">Fold</text>
+<circle cx="307.78" cy="566.00" r="5.4" fill="#ffffff" stroke="#ad3f21" stroke-width="2.6"/>
+<circle cx="493.15" cy="566.00" r="5.4" fill="#ffffff" stroke="#ad3f21" stroke-width="2.6"/>
+<circle cx="410.28" cy="406.00" r="7.4" fill="#ffffff" stroke="#05665c" stroke-width="2.6"/>
+<path d="M410.28 416.00 L410.28 442.00" fill="none" stroke="#05665c" stroke-width="1.45"/>
+<text x="418.28" y="461.00" font-size="18" font-weight="600" text-anchor="start" fill="#05665c">0.00105347</text>
+<circle cx="883.02" cy="406.00" r="7.4" fill="#ffffff" stroke="#ad3f21" stroke-width="2.6"/>
+<path d="M883.02 416.00 L883.02 442.00" fill="none" stroke="#ad3f21" stroke-width="1.45"/>
+<text x="891.02" y="461.00" font-size="18" font-weight="600" text-anchor="start" fill="#ad3f21">0.00185952</text>
+<circle cx="887.11" cy="246.00" r="4.5" fill="#ffffff" stroke="#05665c" stroke-width="2.6"/>
+<circle cx="1039.57" cy="246.00" r="4.5" fill="#ffffff" stroke="#05665c" stroke-width="2.6"/>
+<circle cx="383.30" cy="578.73" r="5.5" fill="#ad3f21" stroke="#ffffff" stroke-width="2.6"/>
+<text x="383.30" y="601.73" font-size="17" font-weight="600" text-anchor="middle" fill="#122e40">1,484.09</text>
+<circle cx="993.17" cy="231.00" r="5.5" fill="#05665c" stroke="#ffffff" stroke-width="2.6"/>
+<text x="993.17" y="213.00" font-size="17" font-weight="600" text-anchor="middle" fill="#122e40">1,918.74</text>
+<text x="625.24" y="284.00" font-size="20.2" font-weight="700" text-anchor="middle" fill="#05665c">Attracting</text>
+<text x="713.22" y="538.00" font-size="20" font-weight="700" text-anchor="middle" fill="#ad3f21">Saddle</text>
+<path d="M48.00 704.00 L1212.00 704.00" fill="none" stroke="#cddbe0" stroke-width="1.2"/>
+<circle cx="66.00" cy="733.00" r="5" fill="#ffffff" stroke="#486172" stroke-width="2.6"/>
+<text x="86.00" y="740.00" font-size="18" font-weight="400" text-anchor="start" fill="#486172">Six directly enclosed solutions at T = 1,500, 1,700 and 1,900. Curves join certified samples. Labels are rounded.</text>
+</g></svg>

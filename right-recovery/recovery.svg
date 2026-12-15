@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" role="img" aria-labelledby="title desc">
+<title id="title">Global attraction on the fixed parameter line at p = 0</title>
+<desc id="desc">Every positive solution converges below the first fold and again strictly above the second fold through gamma 0.0021375. Both folds and the entire interval between them have periodic solutions. The lower axis enlarges the short interval of proven recovery. Gray denotes no conclusion from this theorem.</desc>
+<rect width="1160" height="600" fill="#ffffff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#132d38">
+<text x="50" y="55" fill="#132d38" font-size="30" font-weight="600" text-anchor="start">Global attraction on the fixed parameter line</text>
+<text x="1110" y="53" fill="#526672" font-size="19" font-weight="400" text-anchor="end">Incidence exponent  p = 0</text>
+<rect x="50" y="86" width="24" height="8" fill="#046c60"/>
+<text x="85" y="96" fill="#132d38" font-size="18" font-weight="400" text-anchor="start">Every positive solution converges</text>
+<rect x="462" y="86" width="24" height="8" fill="#a84125"/>
+<text x="497" y="96" fill="#132d38" font-size="18" font-weight="400" text-anchor="start">Periodic solutions exist</text>
+<rect x="805" y="86" width="24" height="8" fill="#637483"/>
+<text x="840" y="96" fill="#132d38" font-size="18" font-weight="400" text-anchor="start">Outside this result</text>
+<line x1="50" y1="123" x2="1110" y2="123" stroke="#c4d1d6" stroke-width="1.2"/>
+<text x="72" y="165" fill="#132d38" font-size="23" font-weight="600" text-anchor="start">γ</text>
+<text x="446.234" y="164" fill="#a84125" font-size="19" font-weight="600" text-anchor="middle">First loss</text>
+<text x="446.234" y="190" fill="#132d38" font-size="18" font-weight="400" text-anchor="middle">≈ 0.000828765891</text>
+<text x="1019.015" y="164" fill="#a84125" font-size="19" font-weight="600" text-anchor="end">Upper fold</text>
+<text x="1019.015" y="190" fill="#132d38" font-size="18" font-weight="400" text-anchor="end">≈ 0.002130445601</text>
+<line x1="446.234" y1="202" x2="446.234" y2="223" stroke="#a84125" stroke-width="1.2"/>
+<line x1="1034.015" y1="170" x2="1034.015" y2="223" stroke="#a84125" stroke-width="1.2"/>
+<rect x="72" y="219" width="374.234" height="10" fill="#046c60"/>
+<rect x="446.234" y="219" width="587.781" height="10" fill="#a84125"/>
+<rect x="1034.015" y="219" width="3.185" height="10" fill="#046c60"/>
+<rect x="1037.2" y="219" width="50.8" height="10" fill="#637483"/>
+<circle cx="72" cy="224" r="7" fill="#ffffff" stroke="#046c60" stroke-width="2"/>
+<circle cx="446.234" cy="224" r="7" fill="#a84125" stroke="#a84125" stroke-width="2"/>
+<rect x="1032.015" y="214" width="2" height="20" fill="#a84125"/>
+<line x1="72" y1="238" x2="72" y2="248" stroke="#526672" stroke-width="1.2"/>
+<text x="72" y="271" fill="#526672" font-size="18" font-weight="400" text-anchor="middle">0</text>
+<line x1="297.778" y1="238" x2="297.778" y2="248" stroke="#526672" stroke-width="1.2"/>
+<text x="297.778" y="271" fill="#526672" font-size="18" font-weight="400" text-anchor="middle">0.0005</text>
+<line x1="523.556" y1="238" x2="523.556" y2="248" stroke="#526672" stroke-width="1.2"/>
+<text x="523.556" y="271" fill="#526672" font-size="18" font-weight="400" text-anchor="middle">0.001</text>
+<line x1="777.556" y1="238" x2="777.556" y2="248" stroke="#526672" stroke-width="1.2"/>
+<text x="777.556" y="271" fill="#526672" font-size="18" font-weight="400" text-anchor="middle">1/640</text>
+<line x1="975.111" y1="238" x2="975.111" y2="248" stroke="#526672" stroke-width="1.2"/>
+<text x="975.111" y="271" fill="#526672" font-size="18" font-weight="400" text-anchor="middle">0.002</text>
+<line x1="1032.91" y1="237" x2="1032.91" y2="285" stroke="#637483" stroke-width="1.2"/>
+<line x1="1038.329" y1="237" x2="1038.329" y2="285" stroke="#637483" stroke-width="1.2"/>
+<line x1="1032.91" y1="285" x2="1038.329" y2="285" stroke="#637483" stroke-width="1.2"/>
+<line x1="1035.62" y1="285" x2="1035.62" y2="313" stroke="#c4d1d6" stroke-width="1.2"/>
+<line x1="50" y1="313" x2="1110" y2="313" stroke="#c4d1d6" stroke-width="1.2"/>
+<text x="72" y="354" fill="#132d38" font-size="22" font-weight="600" text-anchor="start">Near the upper fold</text>
+<text x="1088" y="354" fill="#526672" font-size="17" font-weight="400" text-anchor="end">187.5× horizontal scale</text>
+<text x="279.061" y="396" fill="#a84125" font-size="18" font-weight="600" text-anchor="middle">Upper fold</text>
+<text x="279.061" y="420" fill="#132d38" font-size="18" font-weight="400" text-anchor="middle">≈ 0.002130445601</text>
+<text x="876.333" y="396" fill="#046c60" font-size="18" font-weight="600" text-anchor="middle">Verified through</text>
+<text x="876.333" y="420" fill="#132d38" font-size="18" font-weight="400" text-anchor="middle">0.0021375</text>
+<line x1="279.061" y1="431" x2="279.061" y2="461" stroke="#a84125" stroke-width="1.2"/>
+<line x1="876.333" y1="431" x2="876.333" y2="461" stroke="#046c60" stroke-width="1.2"/>
+<rect x="72" y="456" width="207.061" height="10" fill="#a84125"/>
+<rect x="279.061" y="456" width="597.272" height="10" fill="#046c60"/>
+<rect x="876.333" y="456" width="211.667" height="10" fill="#637483"/>
+<circle cx="279.061" cy="461" r="7" fill="#a84125" stroke="#a84125" stroke-width="2"/>
+<rect x="869.333" y="454" width="14" height="14" fill="#046c60"/>
+<line x1="72" y1="475" x2="72" y2="485" stroke="#526672" stroke-width="1.2"/>
+<text x="72" y="508" fill="#526672" font-size="17" font-weight="400" text-anchor="middle">0.002128</text>
+<line x1="241.333" y1="475" x2="241.333" y2="485" stroke="#526672" stroke-width="1.2"/>
+<text x="241.333" y="508" fill="#526672" font-size="17" font-weight="400" text-anchor="middle">0.002130</text>
+<line x1="410.667" y1="475" x2="410.667" y2="485" stroke="#526672" stroke-width="1.2"/>
+<text x="410.667" y="508" fill="#526672" font-size="17" font-weight="400" text-anchor="middle">0.002132</text>
+<line x1="580" y1="475" x2="580" y2="485" stroke="#526672" stroke-width="1.2"/>
+<text x="580" y="508" fill="#526672" font-size="17" font-weight="400" text-anchor="middle">0.002134</text>
+<line x1="749.333" y1="475" x2="749.333" y2="485" stroke="#526672" stroke-width="1.2"/>
+<text x="749.333" y="508" fill="#526672" font-size="17" font-weight="400" text-anchor="middle">0.002136</text>
+<line x1="918.667" y1="475" x2="918.667" y2="485" stroke="#526672" stroke-width="1.2"/>
+<text x="918.667" y="508" fill="#526672" font-size="17" font-weight="400" text-anchor="middle">0.002138</text>
+<line x1="1088" y1="475" x2="1088" y2="485" stroke="#526672" stroke-width="1.2"/>
+<text x="1088" y="508" fill="#526672" font-size="17" font-weight="400" text-anchor="middle">0.002140</text>
+<line x1="279.061" y1="531" x2="279.061" y2="543" stroke="#046c60" stroke-width="1.2"/>
+<line x1="279.061" y1="537" x2="876.333" y2="537" stroke="#046c60" stroke-width="1.2"/>
+<line x1="876.333" y1="531" x2="876.333" y2="543" stroke="#046c60" stroke-width="1.2"/>
+<text x="577.697" y="573" fill="#046c60" font-size="19" font-weight="600" text-anchor="middle">Recovery interval  ·  width ≈ 7.054399 × 10⁻⁶</text>
+</g></svg>

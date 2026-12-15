@@ -1,0 +1,5 @@
+e3114b94e0013630df354de8feb8836cde6a91e07454beb2c663fc91d4d60d3f  period-paths/README.md
+7c17e33d2fa2e7c7cf9ff0aa9b92f92a0ea2cd7a217d4e2b99980f2eb2a936f2  period-paths/band.cpp
+fc84862eab2efaf1c473e0e816118b521658769860949e85db1a13a02e407ba4  period-paths/band.txt
+ff695733e51dbd437bfe158eef2aa7c2bce422bbca4d493f1c6645911531af31  period-paths/inputs.sha256
+57c552327ea89c4738e3158eaae75af5b1207c7ebe7a6cf813864c28f06fd428  period-paths/verify.py

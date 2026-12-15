@@ -1,0 +1,4 @@
+PASS graph range, cover, inverse, contraction, sign and exit inequalities
+PASS both transverse maxima and both one-sided coefficient enclosures
+PASS lower endpoint graph and both strict interior maximum tests
+PASS lower transverse maximum and both coefficient enclosures

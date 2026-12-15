@@ -1,0 +1,15 @@
+PASS secant lower > .995
+PASS secant upper < 1.005
+PASS log slope margin > 0
+PASS inward face > 0
+PASS j face > 16.963
+PASS q face > 22.260
+PASS p1 > .431
+PASS p2 > .000413
+PASS four times determinant > .000666
+PASS j margin > 0
+PASS entry < 16.658
+PASS maximum lower bound and trap substitution
+PASS flight surplus > 0
+PASS height, speed, tube growth and two maximum domains
+PASS section projection, both exit inclusions and width joins

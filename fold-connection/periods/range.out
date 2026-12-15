@@ -1,0 +1,14 @@
+Surface input 702b45e1f15d556ca4582a5c68a34483f2b453da92e62b62412cdc358f21510c
+Witness r 322393/50000 period in units of 10^-9 1484088889057 1484088892973
+Witness r 163787/12500 period in units of 10^-9 1918743826564 1918743829762
+Tile 84 PASS face signs and stationary box, normalized distance at most 5723713 / 10^12
+Tile 673 PASS face signs and stationary box, normalized distance at most 112675717 / 10^12
+Closed tiles 693
+split 175
+empty 684
+direct 99
+adjusted 85
+depth 20
+PASS periods in units of 10^-6 and locations in units of 10^-6
+Minimum strictly between 1484088885 1484088895 gamma strictly between 1007 1008
+Maximum strictly between 1918743825 1918743835 gamma strictly between 2047 2048

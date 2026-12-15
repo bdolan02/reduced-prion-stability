@@ -1,0 +1,5 @@
+PASS energy derivative, four partial derivatives, stationary surface and cleared curvature identity
+PASS stationary rectangle, strict flight surplus 62958286881/160000000000
+PASS minimum of y gives W_max > 9.889, y+W_max > -1.001, log remainder
+PASS trap coordinates, secant, slow terms, logarithmic slope and a nonempty entry test
+PASS fixed flow 204, speed 140, 2 log 2 < 1.39, force tail including endpoint padding

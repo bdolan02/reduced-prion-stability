@@ -1,0 +1,30 @@
+Closed interval 213/100000 107/50000
+PASS secant lower > 993/1000
+PASS secant upper < 1007/1000
+PASS logarithmic slope margin > 0
+PASS inward lower-x margin > 0
+PASS j face V/gamma > 84/5
+PASS q face V/gamma > 84/5
+PASS reduced Y^2 coefficient > 21/50
+PASS reduced q^2 coefficient > 2/3125
+PASS four times final determinant > 19/20000
+PASS entry j margin > 0
+PASS entry V/gamma < 84/5
+PASS 140 exp(.61) > 257
+PASS tighter main bounds with faces above 17.005 and 18.316, entry below 16.648
+PASS log 2 lower comparison > 11356
+PASS f(8.525) > 5029
+PASS all 15 negative-X cutoff entries including Phi(-76)>5028
+PASS all clamp comparisons
+PASS f(3.375) < 497/20
+PASS height secant < 51/50
+PASS J comparison margin > 0
+PASS maximum K < 365
+PASS height ceiling -4.5, H guard 126, logarithm bound 11/8
+PASS reverse U gain > 3257/1000
+PASS contact A flight > 3715/256
+PASS speed secant times 128 < 135
+PASS speed by exponential alone < 140
+PASS near-peak loss by KG and E < 36
+PASS projected segment y speed < 7/2
+PASS scalar inequalities, no numerical integration

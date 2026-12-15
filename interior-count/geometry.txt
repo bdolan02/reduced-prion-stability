@@ -1,0 +1,4 @@
+PASS entrance radius, monotonic center and outer domain
+PASS 245 middle rows without gaps
+PASS common denominator > 3/20 and both exit margins > 1/1000000
+PASS both end rows, exponent conversion and both exit comparisons

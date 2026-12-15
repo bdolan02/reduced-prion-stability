@@ -1,0 +1,21 @@
+PASS secant lower > .993
+PASS secant upper < 1.007
+PASS log slope margin > 0
+PASS inward face > 0
+PASS j face > 16.181
+PASS q face > 18.298
+PASS p1 > .402
+PASS p2 > .000108
+PASS four times determinant > .000082
+PASS j margin > 0
+PASS entry < 15.373
+PASS maximum lower bound and trap substitution
+PASS flight surplus > 0
+PASS height, speed, tube growth and two maximum domains
+PASS maximum mark projection
+PASS all mark projections
+PASS energy slice 1 integral below 133/500 gain above 250828193/9841152000
+PASS energy slice 2 integral below 57/200 gain above 9459008941/503866982400
+PASS energy slice 3 integral below 38/125 gain above 7789063313/629833728000
+PASS energy slice 4 integral below 13/40 gain above 430278929/100773396480
+PASS strict energy gain above 1/250 on the full extra cell

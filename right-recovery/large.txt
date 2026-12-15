@@ -1,0 +1,3 @@
+PASS filter cap, logarithm, energy coefficients and four sign cases
+PASS 768 closed intervals, 24 bits, scaled margin above 38579/1000000
+PASS 1203 closed intervals, 32 bits, scaled margin above 40051/1000000

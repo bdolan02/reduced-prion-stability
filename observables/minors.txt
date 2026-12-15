@@ -1,0 +1,141 @@
+PASS both discretizations, four old slope columns at each fold
+Fixed p
+Raw gamma, gamma, mu T, mu T determinant [0.291586932096546265, 0.291586942788905014]
+Rows l u s t c d e f are r-, r+, L-, L+, X-, X+, y-, y+
+Columns in order A B S p with S = beta
+Upper to lower period ratio [1.2197612623292, 1.2197612623293]
+Ratio derivatives [-0.23398015183472770, -0.23398015183332032] [-0.10967552858781446, -0.10967552858773781] [0.38497855641642949, 0.38497855645574397] [-28.19119573696755120, -28.19119573696036855]
+Rows l u q c d e f replace the periods by the ratio
+Fixed kappa with p = kappa gamma
+Raw gamma, gamma, mu T, mu T determinant [0.000544852759752664, 0.000544852770996902]
+Rows l u s t c d e f are r-, r+, L-, L+, X-, X+, y-, y+
+Columns in order A B S k with S = beta
+Upper to lower period ratio [1.2197612623292, 1.2197612623293]
+Ratio derivatives [-0.23398015183472770, -0.23398015183332032] [-0.10967552858781446, -0.10967552858773781] [0.38497855641642949, 0.38497855645574397] [-0.03232174557517460, -0.03232174557516373]
+Rows l u q c d e f replace the periods by the ratio
+Affine incidence p = p0 + kappa gamma, rows lustcdef columns ABSpk
+size 1 valid 40 forced zero 0 signs ++++++-+---+-++-----------+-+++----+----
+uniform affine inverse bound and witness 21 s B
+uniform bounds for fixed p and fixed kappa 21 21
+minor lu AB [-10.809073394960664527, -10.809073394856972835] local inverse bound 1
+minor lu AS [162.925610753747876381, 162.925610764236547254] local inverse bound 1
+minor lu Ap [-2209.486675484392554354, -2209.486675458101025500] local inverse bound 1
+minor lu Ak [-3.628639052409673139, -3.628639052383733099] local inverse bound 2
+minor lu BS [60.879505793579591818, 60.879505797113372695] local inverse bound 1
+minor lu Bp [353.684105512952151152, 353.684105514974242743] local inverse bound 3
+minor lu Bk [-0.268476364505419578, -0.268476364502968982] local inverse bound 12
+minor lu Sp [-17775.497376734152006662, -17775.497375730232279848] local inverse bound 1
+minor lu Sk [-16.390681244425851837, -16.390681243473233950] local inverse bound 3
+minor lu pk [-173.612190330437334397, -173.612190330134918518] local inverse bound 5
+size 2 valid 268 forced zero 12 signs -+--++----+-++-++++0+-++-++++-+------++0+-++---+++-----++++0----+++++--+--+--+-+-+--+----0----+++-------+++--0+-++++----+-+++----0+-++-++++-++++-++++0-++-+--+++++++-++++0++++-++++-+++++++----+--+----0++++-++++-++++-++++0-+--+++---++++---++0++++---+++++++---+++++++-++++0-++-----++
+uniform affine inverse bound and witness 2620 lc Ak
+uniform bounds for fixed p and fixed kappa 220 2620
+size 3 valid 536 forced zero 24 signs ---+++++++---++++++++++---+--++++--++--+++----+++++-----++++++-----------++0++00---+++++++-++++0--00-++++--------++-++-+---+++++++-++++---++-++++-----+++---+--+---++0--00---+++--+----+++-----++++---------++----+++-------+++-------+++-----+-++--------+----+-+--+++-------+++--0--00++-----+--+----0++00+++--++--+++-----++-+-----+++++++----++-+----0++00-++-+-++++---+++++++---+++++++-++++++-++-++++--------++++++++++--0--00++++------+++-------+++-------++++---------++++++++++-----+-+++-------+++-------+----0--00++++------+++---+++-+----+++++++++----+-++++------
+uniform affine inverse bound and witness 16572 ltc Apk
+uniform bounds for fixed p and fixed kappa 1609 454
+minor lust ABSp [728.967330241365663872, 728.967356972262534075] local inverse bound 330
+minor lust ABSk [1.362131899381662411, 1.362131927492254444] local inverse bound 175
+minor lust ABpk [70.953718731460900594, 70.953718779025654573] local inverse bound 179
+minor lust ASpk [-1103.205659996361831166, -1103.205652091857175452] local inverse bound 218
+minor lust BSpk [-336.953251679700901605, -336.953250653218136294] local inverse bound 189
+minor lucd ABSp [111362.922400156343601923, 111362.922427535338406701] local inverse bound 14
+minor lucd ABSk [-90.885547566077459533, -90.885547536790829034] local inverse bound 78
+minor lucd ABpk [-70.755305593081176329, -70.755305571849207596] local inverse bound 18
+minor lucd ASpk [57029.320126171339185055, 57029.320133319574471677] local inverse bound 27
+minor lucd BSpk [190.681191131674866516, 190.681192361108752427] local inverse bound 1167
+minor luef ABSp [7728.899238169217779987, 7728.899240310565563153] local inverse bound 7
+minor luef ABSk [3.354460607190170831, 3.354460609647908758] local inverse bound 69
+minor luef ABpk [56.953622439065798500, 56.953622445569738246] local inverse bound 18
+minor luef ASpk [1050.464314100105388699, 1050.464314591866730367] local inverse bound 45
+minor luef BSpk [-19.045316098769893723, -19.045315888085025708] local inverse bound 436
+minor cdef ABSp [21135.972932967427660765, 21135.972933740391962550] local inverse bound 7
+minor cdef ABSk [8.754084155261356142, 8.754084156050260157] local inverse bound 73
+minor cdef ABpk [1.829493517439600304, 1.829493517964549899] local inverse bound 148
+minor cdef ASpk [3219.010118993308087808, 3219.010119154881330248] local inverse bound 46
+minor cdef BSpk [-415.985978663505161253, -415.985978635609636056] local inverse bound 91
+size 4 valid 344 forced zero 6 signs +++----+----+------+----+--+----+------+----++--++-++-++++-+-++-+++--+++++-+--+++--++++++-++++-++-++--000--+------+---------+++-++--+-+--+------+---------+-++-+++-++--+-+----+++-++++-++++++-++++-+--+++++--++++--++--++++-++++-+--++-++--++++--++--++000++++--++-+++--+++++-++++-+++-----++--------++---------+---++-----++-++++-++---++-----++-+++++++++++-
+uniform affine inverse bound and witness 3192 lsde BSpk
+uniform bounds for fixed p and fixed kappa 330 431
+minor lustc ABSpk [-17520.747692637725375314, -17520.747660546263465733] local inverse bound 179
+minor luste ABSpk [-580.351387109373437967, -580.351380151018644375] local inverse bound 193
+minor lucde ABSpk [3659.194338050245914547, 3659.194345065602462524] local inverse bound 87
+minor ludef ABSpk [-14651.050495881334633502, -14651.050493061572190903] local inverse bound 18
+size 5 valid 56 forced zero 0 signs ----+-----+-----++---+++++++++++++--+++++++--++-----++++
+uniform affine inverse bound and witness 315 stcde ABSpk
+Opposite orientations 12 of 70 and local bounds lucd=78 luce=24 lude=23 lstc=261 lstd=251 lcde=171 uscd=116 usde=295 utcd=84 utce=30 utde=22 ucde=28
+Affine incidence p = p0 + kappa gamma, rows luqcdef columns ABSpk
+size 1 valid 35 forced zero 0 signs ++++++-+----+--------+-+++----+----
+uniform affine inverse bound and witness 31 q k
+uniform bounds for fixed p and fixed kappa 10 31
+minor lu AB [-10.809073394960664527, -10.809073394856972835] local inverse bound 1
+minor lu AS [162.925610753747876381, 162.925610764236547254] local inverse bound 1
+minor lu Ap [-2209.486675484392554354, -2209.486675458101025500] local inverse bound 1
+minor lu Ak [-3.628639052409673139, -3.628639052383733099] local inverse bound 2
+minor lu BS [60.879505793579591818, 60.879505797113372695] local inverse bound 1
+minor lu Bp [353.684105512952151152, 353.684105514974242743] local inverse bound 3
+minor lu Bk [-0.268476364505419578, -0.268476364502968982] local inverse bound 12
+minor lu Sp [-17775.497376734152006662, -17775.497375730232279848] local inverse bound 1
+minor lu Sk [-16.390681244425851837, -16.390681243473233950] local inverse bound 3
+minor lu pk [-173.612190330437334397, -173.612190330134918518] local inverse bound 5
+size 2 valid 204 forced zero 6 signs -+--++-----+--++----+------++0+-++---+++-----++++0----+++++--+--++--------+++-------+++--0+-++++----+-+++----0-+--+++----+--+++---+++++-----+-+++----+-+--+++---++++---++0++++---+++++++---+++++++-++++0-++-----++
+uniform affine inverse bound and witness 2620 lc Ak
+uniform bounds for fixed p and fixed kappa 222 2620
+minor luq ABS [-0.536905002351204235, -0.536904999809766694] local inverse bound 325
+minor luq ABp [-20.360975942430706510, -20.360975934191715576] local inverse bound 116
+minor luq ABk [0.014213354573568121, 0.014213354582942804] local inverse bound 813
+minor luq ASp [416.650782005705759534, 416.650782659578364796] local inverse bound 46
+minor luq ASk [-0.033997828659273160, -0.033997827919714418] local inverse bound 5129
+minor luq Apk [9.740599043990263203, 9.740599046247611969] local inverse bound 241
+minor luq BSp [97.110209897428080077, 97.110210157561720237] local inverse bound 195
+minor luq BSk [-0.066717624612915546, -0.066717624329640465] local inverse bound 975
+minor luq Bpk [0.040651328754728836, 0.040651328977071997] local inverse bound 9296
+minor luq Spk [45.625230005613789655, 45.625230080861688325] local inverse bound 415
+size 3 valid 344 forced zero 6 signs --++-++-+++++---+--++++--++--+++----+++++-----+++++++---+--++-+--++--+++----+++++-----+++++++---+--+---++0--00---+++--+----+++-----++++---------++----+++---+--++++--++--+++----+++-+-----+++++++--++--+++-----++-+-----+++++++----++-+----0++00-++-+-++++---++++--++++---+++-+++---+++++++---+++-+----++++++++---+++++++---+++-+----+++++++++----+-++++------
+uniform affine inverse bound and witness 9296 luq Bpk
+uniform bounds for fixed p and fixed kappa 2027 5129
+minor luqc ABSp [-4996.520489407475964806, -4996.520485629070482407] local inverse bound 119
+minor luqc ABSk [3.568139312913075977, 3.568139316995618991] local inverse bound 800
+minor luqc ABpk [3.042403003941579092, 3.042403009879793697] local inverse bound 252
+minor luqc ASpk [-2452.570173708365439268, -2452.570172602568239006] local inverse bound 242
+minor luqc BSpk [-24.486232699927975693, -24.486232472981143222] local inverse bound 3646
+minor luqd ABSp [-4876.345665502574376357, -4876.345662228585870295] local inverse bound 117
+minor luqd ABSk [3.484602884304808094, 3.484602888167892471] local inverse bound 796
+minor luqd ABpk [3.055820955841580515, 3.055820959455694745] local inverse bound 87
+minor luqd ASpk [-2395.353654288080898404, -2395.353653412512226667] local inverse bound 237
+minor luqd BSpk [-24.310295808984419990, -24.310295635056345798] local inverse bound 3682
+minor luqe ABSp [-172.999480550364347143, -172.999479961566955200] local inverse bound 165
+minor luqe ABSk [0.104182234817961655, 0.104182235432812221] local inverse bound 1047
+minor luqe ABpk [-0.628884014887710696, -0.628884012845166740] local inverse bound 660
+minor luqe ASpk [-69.893189879998325634, -69.893189724300991086] local inverse bound 407
+minor luqe BSpk [2.654018130303558264, 2.654018190520349156] local inverse bound 538
+minor luqf ABSp [-249.773319412221810351, -249.773318534352445559] local inverse bound 84
+minor luqf ABSk [0.108044500778710379, 0.108044501898440368] local inverse bound 1218
+minor luqf ABpk [-2.514830841374169169, -2.514830838126776889] local inverse bound 168
+minor luqf ASpk [-68.028935446263593558, -68.028935224348783822] local inverse bound 309
+minor luqf BSpk [11.495624441908755305, 11.495624544331434790] local inverse bound 579
+minor lucd ABSp [111362.922400156343601923, 111362.922427535338406701] local inverse bound 14
+minor lucd ABSk [-90.885547566077459533, -90.885547536790829034] local inverse bound 78
+minor lucd ABpk [-70.755305593081176329, -70.755305571849207596] local inverse bound 18
+minor lucd ASpk [57029.320126171339185055, 57029.320133319574471677] local inverse bound 27
+minor lucd BSpk [190.681191131674866516, 190.681192361108752427] local inverse bound 1167
+minor luef ABSp [7728.899238169217779987, 7728.899240310565563153] local inverse bound 7
+minor luef ABSk [3.354460607190170831, 3.354460609647908758] local inverse bound 69
+minor luef ABpk [56.953622439065798500, 56.953622445569738246] local inverse bound 18
+minor luef ASpk [1050.464314100105388699, 1050.464314591866730367] local inverse bound 45
+minor luef BSpk [-19.045316098769893723, -19.045315888085025708] local inverse bound 436
+minor cdef ABSp [21135.972932967427660765, 21135.972933740391962550] local inverse bound 7
+minor cdef ABSk [8.754084155261356142, 8.754084156050260157] local inverse bound 73
+minor cdef ABpk [1.829493517439600304, 1.829493517964549899] local inverse bound 148
+minor cdef ASpk [3219.010118993308087808, 3219.010119154881330248] local inverse bound 46
+minor cdef BSpk [-415.985978663505161253, -415.985978635609636056] local inverse bound 91
+size 4 valid 175 forced zero 0 signs -++---++---+--+-+--++--++-++-++++-+-++-+++--+++++-+--++-++-++++-+-++-+-+--+++++--++-+++-++--+-+----++--++-++-++++-+-++-+++--+++++--++-+++--+++++-++++-----+----+++++-++++-++++-
+uniform affine inverse bound and witness 10518 lqdf ABSp
+uniform bounds for fixed p and fixed kappa 10518 1218
+minor luqcd ABSpk [21.249633417452910875, 21.249636942618581394] local inverse bound 6219
+minor luqef ABSpk [-13.652881102921096598, -13.652880826965962502] local inverse bound 636
+minor lucde ABSpk [3659.194338050245914547, 3659.194345065602462524] local inverse bound 87
+minor ludef ABSpk [-14651.050495881334633502, -14651.050493061572190903] local inverse bound 18
+size 5 valid 21 forced zero 0 signs +-----++--++---++---+
+uniform affine inverse bound and witness 6219 luqcd ABSpk
+Opposite orientations 16 of 35 and local bounds luqc=800 luqd=796 luqe=1047 luqf=1218 lucd=78 luce=24 lude=23 lqcd=385 lqce=205 lqde=210 lqdf=10518 lcde=171 uqcd=192 uqce=51 uqde=46 ucde=28
+PASS 2023 nonzero minors, 54 structural zeros and orientation tests

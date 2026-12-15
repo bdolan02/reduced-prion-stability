@@ -1,0 +1,5 @@
+PASS lower coefficient for p in (996.9522066820, 996.9522066827)
+PASS upper coefficient for p in (1851.3788630714, 1851.3788630738)
+PASS lower logarithmic term in (784.11560127, 784.11560128)
+PASS upper logarithmic term in (211.23895162627, 211.23895162628)
+PASS refined upper fold inside the original threshold enclosure
