@@ -1,0 +1,13 @@
+PASS published bounds mark 1 upper |u| 1660502807/500000000000 upper |v| 61501111/1000000000000
+PASS published bounds mark 2 upper |u| 1483935830089/250000000000000 upper |v| 47417066951/500000000000000
+PASS published bounds mark 1 upper |u| 1587002807/500000000000 upper |v| 69001111/1000000000000
+PASS published bounds mark 2 upper |u| 1425611330089/250000000000000 upper |v| 45747566951/500000000000000
+PASS tight one-turn bounds mark 1 upper |u| 689761101/200000000000 upper |v| 28301051/1000000000000
+PASS tight one-turn bounds mark 2 upper |u| 5973134841641/1000000000000000 upper |v| 15126320417/1000000000000000
+PASS global graph secants, full slice intercept < .00094
+PASS tight graph slopes 1.646 to 1.6998, physical slopes .989 to 1.009, intercept < .00085
+PASS initial state, bracket and transfer allowances
+PASS peak, height, speed and stationary domain constants
+PASS exact decimal rounding on charts.txt Pu, Pv, Vu, Vv, V, T
+PASS exact decimal rounding on charts.out Pu, Pv, Vu, Vv, V, T
+PASS prefix display and six-root history labels

@@ -1,0 +1,25 @@
+decision/record.out 5631594ecd67cda2bfbf04231973972796ff7b0434a53801cb64db5a38558566
+log(1.01) [0.00995033085316, 0.00995033085317]
+First sampled gap above b/1 7616 index 119 readings 120
+  Earlier maximum at 7552 [0.00852923624809, 0.00852923624811] first excess [0.01015367358924, 0.01015367358926]
+First sampled gap above b/2 6016 index 94 readings 95
+  Earlier maximum at 5952 [0.00459272656750, 0.00459272656752] first excess [0.00547128894290, 0.00547128894292]
+At 7936 the gap again falls below b [0.00885556632015, 0.00885556632017]
+results/seed.out 3e3417598c57b7f4a9edc13a4b5f8da2584727837fcdc1c9e41b371c601d8f37
+results/phase.out ebfdff8986ae2167fb9990a8803573af207c9c8e67fe912353d7734606eb02f5
+P/log(Lambda) [2978.18330327989996, 2978.18330327989997]
+tables/intervals.csv 69e110c132d43e26e828659d6083fc79e52b6a297784869c44404eb378b2304f
+Combined length per million at the largest gap [4.01374451594638, 4.01374491916335]
+PASS response zero rounding, both interior points, all 128 mesh points outside both bands
+tables/decision_examples.csv 095d184bf1616fe6a0cba41ea1b42ded55897f31dbc3697bf0dae8407d9c70ae
+PASS labels, trigger indices and rows for 2080 printed examples
+PASS worked case enclosures at the mark and both exact response zeros
+decision/lower.out 2bd0926622dacc777cf73c74a747b7dc001bc215f07f6da396a14e2944da64c1
+decision/upper.out 45ccad6ac4664ec5b05c0ed00f3895dc055a92d5a9582a96373009509836c47e
+PASS adjacent failing and deciding samples for both signs and both tests
+results/quiet.out 66ebe8bc96d370a657135c62c69908b208d7bb233eb2b707689702cfaf1dd2c9
+PASS all-time ratio bounds at the two exact zeros for d=10^-6
+tables/phase_duration.csv 40a3aa3a064bb014581add833c86a4319ef96cfd8dc49c7db526892dfec17eb4
+tables/late_fraction.csv c6a155177f67a9445105894af9be825de82ac174886f75f021bda2d72a7b80bd
+PASS phase mean and late fraction units, six plotted intervals
+PASS equilibrium by substitution

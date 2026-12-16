@@ -1,0 +1,5 @@
+n,initial_cells,splits,leaves,local_cells,elapsed_panels,clipped_panels
+6,128,13,141,2,186211,441
+7,64,36,100,1,225091,459
+8,64,38,102,2,327691,268
+9,64,36,100,1,423725,220

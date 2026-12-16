@@ -1,5 +1,10 @@
 # Stability of the reduced prion model
 
+| [Paper I · Global attraction](Paper-I.pdf) | [Paper II · Identifying the outcome](Paper-II.pdf) |
+|:---:|:---:|
+| <a href="Paper-I.pdf"><img src="previews/Paper-I.png" width="370" alt="Open Paper I, Loss and Recovery of Global Attraction in a Reduced Prion Model (PDF, 28 pages)"></a> | <a href="Paper-II.pdf"><img src="previews/Paper-II.png" width="370" alt="Open Paper II, When Can We Identify the Outcome? Phase and Finite Observations in a Reduced Prion Model (PDF, 43 pages)"></a> |
+| [28-page PDF](Paper-I.pdf) · [Abstract](#abstract) · [Supplement](https://github.com/bdolan02/reduced-prion-stability/tree/c3c308d67522b100a7acfa29acf9af5ebb3504d0) | [43-page PDF](Paper-II.pdf) · [Abstract](#abstract-1) · [Supplement](paper-ii/README.md) |
+
 ## [Loss and Recovery of Global Attraction in a Reduced Prion Model](Paper-I.pdf)
 
 [Brandon R. Dolan](https://github.com/bdolan02) · Research draft · 15 December 2026 · **[Download Paper I (PDF, 28 pages)](https://github.com/bdolan02/reduced-prion-stability/raw/refs/heads/main/Paper-I.pdf)**
@@ -14,13 +19,15 @@ The key step is to control complete trajectories that may leave a local return s
 
 [Brandon R. Dolan](https://github.com/bdolan02) · Research draft · 16 December 2026 · **[Download Paper II (PDF, 43 pages)](https://github.com/bdolan02/reduced-prion-stability/raw/refs/heads/main/Paper-II.pdf)**
 
+**[Paper II computational supplement](paper-ii/README.md)** · [Proof map](paper-ii/GUIDE.md) · [Verification](paper-ii/VERIFICATION.md)
+
 ### Abstract
 
 Can a noisy record reveal a trajectory’s destination while leaving its starting point uncertain? We study a fixed case of Gabriel’s autonomous reduction in which an equilibrium and a periodic orbit both attract solutions. The stable surface of a saddle cycle separates their basins. We observe one coordinate with bounded error and allow every positive initial state as a competing explanation. Off the surface, the waiting time grows logarithmically when the ratio of error allowance to distance from the surface is large. It stays bounded when that ratio is small. These estimates hold uniformly on compact sets of true starts as both scales shrink.
 
 We perturb the monomer coordinate in opposite directions at every phase of the saddle cycle. At two special phases, a pair initially one part per million apart gives signals within 0.1% of one another forever. With absolute log errors at most $\log(1.01)/2$, either record determines the common destination by time 48,920 for every allowed pattern of errors. We treat continuous readings and regular samples every 64 model units. For positive gaps up to one part per million we enclose each finite decision time in an interval shorter than one saddle period. Over all phases there is no finite worst-case wait. The fraction of phases still waiting decays exponentially, and we bound the average wait to within half a period.
 
-> **Publication note.** The “private draft” wording on page 32 predates this public release. The Paper II computational supplement remains unpublished.
+> **Publication note.** The “private draft” wording on page 32 predates publication. The file paths in §16.1 start in [the Paper II supplement](paper-ii/README.md).
 
 ## Research overview
 

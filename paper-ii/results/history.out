@@ -1,0 +1,8 @@
+PASS 0 - leaves 38 steps 6772 depth 6 histogram OK 70856a33823b601f61c372592599df13b95ff1f2204fd7693b0fd3951e53ecae
+PASS 1 - leaves 34 steps 5800 depth 6 histogram OK 27bba8459f1cce2cd2be2d4dbeafe5c22b7870c66f1c9cbc572bb6b011cd6519
+PASS 2 - leaves 63 steps 10061 depth 7 histogram OK 6de18a42d225305a296ba3955d7d14add146b4f623fda05229d30fa2f8dea7f0
+PASS 3 - leaves 93 steps 20578 depth 9 histogram OK 27f7c175ae887fbc5ca96479f31e76d38f9a0ec1eb6890b40079431604678a04
+PASS N - leaves 3205 steps 203184 depth 23 histogram OK 1bc5a39e41d78f7c7591eebf1ca8561ff6f4e1965aa7a78a6174f98816e970de
+PASS P - leaves 18653 steps 1021546 depth 36 histogram OK a4eba37be3ab0a43ccec8cbab81867dac9c6964d9a1aeb9de52688b820cf7ccd
+PASS all six roots; strip times >8 before projection, negative-strip panel starts and ends y < -7
+PASS maximum checks; reverse endpoint time <33, barrier endpoint time <6

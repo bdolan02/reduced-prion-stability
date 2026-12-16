@@ -1,0 +1,36 @@
+input results/seed.out 3e3417598c57b7f4a9edc13a4b5f8da2584727837fcdc1c9e41b371c601d8f37
+input results/phase.out ebfdff8986ae2167fb9990a8803573af207c9c8e67fe912353d7734606eb02f5
+input results/charts.out c42281c947085a3370eb7dfcf64763432a6521f36a1a3dc81d91b5bf39b4647c
+input decision/growth.out 786488ae15ab46903b5d703ad5adc466bacf2d534d6c79c60b48eabbeb2e5531
+PASS graph and cone, accumulated relative and clock errors below 0.004148469431 1.094462133083
+PASS trigger, overshoot, six stage boxes
+input decision/shadow.out abb74eb775367cd86057748ff11aac9c7ef1c0a23b5f44a34e2cc2b716d81d20
+PASS common prefix offsets -1592 through -2 max/m below 0.004947458898
+PASS common prefix offsets 0 through 1598 max/m below 0.004961914261
+PASS common prefix offsets 0 through 1340 max/m below 0.004899774195
+PASS common prefix offsets 0 through 1220 max/m below 0.004921448772
+PASS common prefix offsets 0 through 1170 max/m below 0.004859043844
+PASS common prefix offsets 0 through 1070 max/m below 0.004780652025
+input decision/uniform.out 74d17b39fd9671ea1d1f22042bbfbddfe5f41e0d6246ee8427619c5fe5b50e1e
+PASS upper 1 1 sign slack above 0.000022460667 time slack above 13.779020960785
+PASS upper 1 2 sign slack above 0.000011102326 time slack above 17.779020960785
+PASS upper 1 3 sign slack above 0.000002507775 time slack above 16.779020960785
+PASS upper 1 4 sign slack above 0.000010909353 time slack above 2.779020960785
+PASS upper 2 1 sign slack above 0.000011355287 time slack above 1.023776200982
+PASS upper 2 2 sign slack above 0.000005466927 time slack above 5.023776200982
+PASS upper 2 3 sign slack above 0.000006943796 time slack above 4.023776200982
+PASS upper 2 4 sign slack above 0.000037613848 time slack above 54.023776200982
+input decision/lower.cpp 4efc8a48df360a04b0e85e7fd82c7a4891d60f4c760b9a5f335b2e4ff865a211
+input decision/lower.out 2bd0926622dacc777cf73c74a747b7dc001bc215f07f6da396a14e2944da64c1
+input decision/upper.out 45ccad6ac4664ec5b05c0ed00f3895dc055a92d5a9582a96373009509836c47e
+input decision/record.out 5631594ecd67cda2bfbf04231973972796ff7b0434a53801cb64db5a38558566
+PASS exact marked decisions, 628 witness comparisons in transcript and early saddle constraints, sampled gap
+PASS possible index shift, m=1 row, m=2 row [(1, 2, 1), (1, 3, 1), (1, 3, 2), (1, 4, 2), (1, 4, 3), (1, 4, 4), (2, 1, 4), (2, 2, 4)]
+PASS strict difference bounds P-1510 and 2P+280, possible extra step counts in 2..53
+PASS late-test endpoint comparisons
+PASS twelve-reading inequality chain, marked entry and 42 full-tolerance saddle tests
+input tables/decision_examples.csv 095d184bf1616fe6a0cba41ea1b42ded55897f31dbc3697bf0dae8407d9c70ae
+PASS all 2080 example row and clock bounds from supplied D0 values
+input results/quiet.out 66ebe8bc96d370a657135c62c69908b208d7bb233eb2b707689702cfaf1dd2c9
+PASS both response-zero all-time tail comparisons from stored entry and prefix enclosures
+PASS optional sixth stage, uniqueness domain and crossing-time deviation below 3.201977219000

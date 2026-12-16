@@ -1,0 +1,10 @@
+PASS  natural-log and decimal slopes in (2978.18330,2978.18331) and (6857.52047,6857.52048)
+PASS  y < -6.4 by the reverse integral bound on both return boxes
+PASS  y < -10.25 somewhere on S, two integral bounds -392/375 -2213/2400
+PASS  speed < .055, both opposite comparison signs within 2753 S turns
+PASS  tighter-chart margins for a 22-turn comparison and grids of step up to 10^11
+PASS  P/T has rational denominator at least 26323488719 if rational
+      The arbitrary-grid corollary additionally needs the stated cycle extrema.
+PASS  grid residual < 13/2 across at most 313780 steps of size 1024
+PASS  grid residual < 1/200 across at most 581149682675 steps of size 1024
+PASS  grid visibility and finite-resolution near-equality margins

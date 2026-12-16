@@ -1,0 +1,16 @@
+seed.out 3e3417598c57b7f4a9edc13a4b5f8da2584727837fcdc1c9e41b371c601d8f37
+aseed.out 648a17ddbee9f7d328549661fb4210c801499d8b5a7e357bd72dc26314139973
+spacing.out d489605660147af7f70abd00fcaee832c0bdbc885ed06d36e717625b81268522
+charts.out c42281c947085a3370eb7dfcf64763432a6521f36a1a3dc81d91b5bf39b4647c
+PASS clocks, strict period enclosures, cycle suprema, profile derivative and level
+PASS 1024 consecutive residues, all floors, strict order, wraparound, gap sum
+greatest circular gap in model units [3.9592699336551566,3.9592699336551575]
+lower bound on full-turn margin for shifts within 2 [0.7698522248156250,0.7698522248156250]
+PASS largest gap < 3.96 < 4, hence every translate meets (250,254)
+PASS separation > 0.8195 - 2(0.055) = 0.7095 > 0.70 > log(2)
+PASS 386-point mesh, |386 P - 333 T| at most [0.7130182157374781,0.7130182157374782]
+covering radius at most [3.0962658254112714,3.0962658254112715]
+PASS strict complete-turn separation > 0.742 > log(2)
+PASS graph slope, chart coverage, secant estimates
+modes.out ccb04980c093775502b9cd3e5e381237174e507d203dc9781bf58ca60ed753bc
+PASS modal panel separations, derivative signs and determinant margins

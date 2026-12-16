@@ -1,0 +1,10 @@
+mean clock 900 1677 B [0.021199, 0.026801] ratio upper [2.3099, 2.3101] pad 8 min at [1676.50, 1676.50] log gap lower [0.010453901, 0.010453902] slope lower [0.49320292, 0.49320293]
+mean clock 900 1677 B [0.026799, 0.032401] ratio upper [2.3099, 2.3101] pad 10 min at [1676.50, 1676.50] log gap lower [0.012339372, 0.012339373] slope lower [0.46049897, 0.46049898]
+mean clock 900 1677 B [0.032399, 0.038001] ratio upper [2.3099, 2.3101] pad 12 min at [1676.50, 1676.50] log gap lower [0.013658437, 0.013658438] slope lower [0.42161845, 0.42161846]
+mean clock 882 1679 B [0.037999, 0.043101] ratio upper [2.2599, 2.2601] pad 13 min at [1678.50, 1678.50] log gap lower [0.012189251, 0.012189252] slope lower [0.32082240, 0.32082241]
+mean clock 882 1679 B [0.043099, 0.048201] ratio upper [2.2599, 2.2601] pad 14 min at [1678.50, 1678.50] log gap lower [0.012791576, 0.012791577] slope lower [0.29683472, 0.29683473]
+mean clock 882 1679 B [0.048199, 0.053301] ratio upper [2.2599, 2.2601] pad 16 min at [1678.50, 1678.50] log gap lower [0.012602538, 0.012602539] slope lower [0.26150495, 0.26150496]
+mean clock 882 1679 B [0.053299, 0.058401] ratio upper [2.2599, 2.2601] pad 17 min at [1678.50, 1678.50] log gap lower [0.012832397, 0.012832398] slope lower [0.24079545, 0.24079546]
+mean clock 882 1679 B [0.058399, 0.063501] ratio upper [2.2599, 2.2601] pad 19 min at [1678.50, 1678.50] log gap lower [0.011825215, 0.011825216] slope lower [0.20252081, 0.20252082]
+mean clock 882 1679 B [0.063499, 0.068601] ratio upper [2.2599, 2.2601] pad 20 min at [1678.50, 1678.50] log gap lower [0.011743789, 0.011743790] slope lower [0.18497307, 0.18497308]
+PASS two mean-clock windows, tiles 12

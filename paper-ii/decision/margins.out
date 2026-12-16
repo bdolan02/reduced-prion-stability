@@ -1,0 +1,21 @@
+PASS log bounds and four matched pairs of adjacent decision samples
+PASS a priori supersolution 0.226658968750 0.108658250000 0.011133184346 0.044973536250 0.096098048334
+PASS transfer from the shifted center to 896 0.076109828125 0.107276375000 0.014515628692
+PASS cone, flight clocks and relative growth sum < 0.004148469431
+PASS both index rules, six true marks and crossing identity
+PASS ambiguity for the initial segment 0.004947458898
+PASS ambiguity up to offset 1598 normalized cap 0.001029180 bound 0.004961914261
+PASS ambiguity up to offset 1340 normalized cap 0.001140170 bound 0.004899774195
+PASS ambiguity up to offset 1220 normalized cap 0.001321790 bound 0.004921448772
+PASS ambiguity up to offset 1170 normalized cap 0.001422690 bound 0.004859043844
+PASS ambiguity up to offset 1070 normalized cap 0.001767768 bound 0.004780652025
+PASS decision 1 1.02 to 1.13 last index 143 required 0.000988359333 available 0.001010820000
+PASS decision 2 1.02 to 1.13 last index 168 required 0.000999464713 available 0.001010820000
+PASS decision 1 1.13 to 1.31 last index 142 required 0.001108727674 available 0.001119830000
+PASS decision 2 1.13 to 1.31 last index 167 required 0.001114363073 available 0.001119830000
+PASS decision 1 1.31 to 1.41 last index 141 required 0.001295702225 available 0.001298210000
+PASS decision 2 1.31 to 1.41 last index 166 required 0.001291266204 available 0.001298210000
+PASS decision 1 1.41 to 1.752 last index 122 required 0.001386400647 available 0.001397310000
+PASS decision 2 1.41 to 1.752 last index 146 required 0.001359696152 available 0.001397310000
+PASS maximum bracket width 1575 below one revolution
+PASS six-reading equilibrium criterion, upper energy quotient 11.672013544045

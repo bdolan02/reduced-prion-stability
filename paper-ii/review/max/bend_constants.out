@@ -1,0 +1,18 @@
+PASS seed radius and repeated printed normal, projected graph domain, signed slab links, Taylor constants
+PASS root 1 literal bracket, panel containment, coefficient, derivatives, positive margins
+  signed threshold ratio [-3014.4877175876, -3001.0969595532] shift room 0.0009855122824124
+  width divided by d [6002.1939191064, 6028.9754351752]
+  width derivative [6002.1779573592, 6028.9914690806]
+  width at d=10^-6 [0.0060021939191064, 0.0060289754351752]
+  width derivative at d=0 [6015.584131868212, 6015.584131868214]
+PASS root 2 literal bracket, panel containment, coefficient, derivatives, positive margins
+  signed threshold ratio [177.5994904648, 177.6116298094] shift room 0.0000723883701906
+  width divided by d [355.1989809296, 355.2232596188]
+  width derivative [355.1987000360, 355.2235405348]
+  width at d=10^-6 [0.0003551989809296, 0.0003552232596188]
+  width derivative at d=0 [355.211119963762, 355.211119963764]
+PASS disjoint windows and all 512 principal sign/monotonicity panel counts
+  root 1 at d=10^-6 by observed edge brackets [0.006015583971845, 0.006015584291847]
+  root 2 at d=10^-6 by observed edge brackets [0.000355210959965, 0.000355211279967]
+  exact sum interval from decimal proposals and radii [0.0063707949318125, 0.0063707955718125]
+PASS displayed edge brackets consistent at four widths, 32 positive oriented margins, combined width and phase fraction

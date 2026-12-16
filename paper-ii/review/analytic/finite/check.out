@@ -1,0 +1,24 @@
+input file SHA256 5631594ecd67cda2bfbf04231973972796ff7b0434a53801cb64db5a38558566
+anchor 512 (-2212/100, -2169/100)
+anchor 576 (-2202/100, -2158/100)
+anchor 640 (-2166/100, -2123/100)
+anchor 704 (-2105/100, -2062/100)
+anchor 768 (-2019/100, -1976/100)
+anchor 832 (-1909/100, -1866/100)
+anchor 896 (-1774/100, -1731/100)
+anchor 960 (-1614/100, -1571/100)
+anchor 1024 (-1431/100, -1388/100)
+anchor 1088 (-1223/100, -1180/100)
+anchor 1152 (-991/100, -948/100)
+PASS all 12 hidden samples, both sides of all 11 anchors
+PASS whole interval -.032 < xdot < .06, -26 < x < -7.5, -18 < y < -13.2
+PASS whole interval .97 < v < 1.06, .978 < W < 1.022, E < .0006, D-1 < .0005
+PASS mean time <=174, central weight sum <2.22, slope denominator >2.704
+weighted error <= 0.003626986464
+sup |x-x_S| <= 0.131291688750 < 0.140
+sup |H-H_S| <= 0.033048875000 < 0.034
+sup |y-y_S| <= 0.010930389088 < 0.011
+central |x-x_S| <= 0.026936986464 < 0.027
+central |H-H_S| <= 0.031876099456 < 0.032
+PASS componentwise strict upper solution
+PASS central Lipschitz bounds 2.566 and 3.036

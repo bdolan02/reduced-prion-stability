@@ -1,0 +1,17 @@
+PASS public dependency pins 33
+PASS all tubes 0 - leaves 38 steps 6772 depth 6 70856a33823b601f61c372592599df13b95ff1f2204fd7693b0fd3951e53ecae
+PASS all tubes 1 - leaves 34 steps 5800 depth 6 27bba8459f1cce2cd2be2d4dbeafe5c22b7870c66f1c9cbc572bb6b011cd6519
+PASS tighter negative-strip bounds
+PASS tighter chart bounds
+margin 0 panel pairs 1701 offsets 1662 1664 max log W [0.003991878672, 0.003991878673] max excess [0.00399985683, 0.00399985684]
+margin 8 panel pairs 5091 offsets 1656 1666 max log W [0.005058035751, 0.005058035752] max excess [0.00507084920, 0.00507084921]
+margin 12 panel pairs 6780 offsets 1652 1666 max log W [0.005589936848, 0.005589936849] max excess [0.00560558969, 0.00560558970]
+margin 16 panel pairs 8465 offsets 1650 1668 max log W [0.006120382044, 0.006120382045] max excess [0.00613914985, 0.00613914986]
+margin 20 panel pairs 10146 offsets 1646 1668 max log W [0.006649588813, 0.006649588814] max excess [0.00667174641, 0.00667174642]
+margin 22 panel pairs 10985 offsets 1646 1670 max log W [0.006913467021, 0.006913467022] max excess [0.00693742020, 0.00693742021]
+margin 32 panel pairs 15165 offsets 1640 1674 max log W [0.008227573668, 0.008227573669] max excess [0.00826151316, 0.00826151317]
+margin 42 panel pairs 19320 offsets 1632 1676 max log W [0.009530014133, 0.009530014134] max excess [0.00957556931, 0.00957556932]
+PASS rectangle .069 by .0013, tiles 12 time panels 851 through 1702 offset 42
+PASS derivative bound at 3 under 709650 units 1e-8
+PASS derivative bound at 67 under 940568 units 1e-8
+PASS sampled Q suffices at ratio 1.01, channel bounds and mark clocks

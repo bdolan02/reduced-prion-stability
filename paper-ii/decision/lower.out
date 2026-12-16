@@ -1,0 +1,8 @@
+alternative 1 factor 1/2 mark [6348.7197811, 6348.7197812] wrong sign margin [0.000000533872971, 0.000000540809523]
+PASS lower 1 factor 1/2 through 9152 samples 144 max upper at 1472 remaining slack at least [0.00000456245987, 0.00000456245988]
+alternative -1 factor 1/2 mark [6349.2377750, 6349.2377751] wrong sign margin [0.000000452215896, 0.000000458044123]
+PASS lower -1 factor 1/2 through 9152 samples 144 max upper at 9152 remaining slack at least [0.00001424684415, 0.00001424684416]
+alternative 1 factor 1/1 mark [6348.5170751, 6348.5170752] wrong sign margin [0.000000167466905, 0.000000169742012]
+PASS lower 1 factor 1/1 through 10816 samples 170 max upper at 10816 remaining slack at least [0.00009080620175, 0.00009080620176]
+alternative -1 factor 1/1 mark [6349.4409667, 6349.4409668] wrong sign margin [0.000000167466954, 0.000000169742062]
+PASS lower -1 factor 1/1 through 10816 samples 170 max upper at 10816 remaining slack at least [0.00013741387529, 0.00013741387530]

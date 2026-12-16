@@ -1,0 +1,13 @@
+PASS B0 >= 810 d^2 + 1.4 d r. Transition arcs allow 840 d r.
+PASS small cone ratio .0025 factors 1.692 1.716
+PASS full cone ratio .018 factors 1.61 1.79
+PASS narrow cone ratio .00025 factors 1.702 1.706
+PASS drift < 8, two visible 600-unit windows, pulse and grid inequalities
+PASS all real sampling spacings through 1280 provided the two sample.cpp windows hold
+PASS expanded arcs, fast pulse at the first, monotonicity signs at the second
+decade N step<=56 step<=600 step=1024 step<=1280 K time-slab
+6 30 50689 52384 53972 58841 27 [44199, 44201]
+7 39 64974 66670 68257 73127 35 [57043, 57045]
+8 47 77672 79368 80955 85824 44 [71240, 71242]
+9 56 91957 93653 95240 100110 53 [85452, 85454]
+PASS all four late-phase reductions. The eight edge times are separate integration checks.

@@ -1,0 +1,9 @@
+PASS tail, factors after summing both sides of both edges 0.007008905588416477 0.010686838740884606
+PASS 513 independent nodes with distinct seam values
+PASS 10672 cells covering 262144 units. Every fraction and sampling time agrees for 512 rows
+d=1e-6 centered, turn 6 then turn 7 (0.508544921875, 0.90478515625) (0.296142578125, 0.4720458984375)
+d=1e-6 centered, mean enclosure before decimal rounding 6.202195695471129 8.001545745746801
+PASS all 8 mean bounds and 48 turn brackets
+d=1e-6 centered direct mean 6.6739467 7.4451897 10593.187 11817.339
+d=1e-6 centered direct median 6.0084984 6.7923089 9536.957 10781.057
+PASS direct clipping and reverse quantiles for all 48 statistics

@@ -1,0 +1,20 @@
+PASS rotation denominator at least 15059932522361993226399 if rational
+level -1 fraction [0.835032411262901248627911, 0.835032411262901248627912]
+level 1 fraction [0.836276779390602497969279, 0.836276779390602497969280]
+mean under uniform initial phase [1.671309190653503746597190, 1.671309190653503746597191]
+all limiting rates per S turn [1.671309190653503746597, 1.671309190653503746598]
+all limiting rates per original unit [0.001052962490589919069178, 0.001052962490589919069179]
+all limiting rates per log10(1+d/r) [7.22071184214011364, 7.22071184214011366]
+all limiting rates per natural logarithm [3.13591530845491575, 3.13591530845491576]
+block 1 minimum 0 maximum 2 endpoint clearance > 0.0004967086
+block 2 minimum 0 maximum 4 endpoint clearance > 0.0004967086
+block 3 minimum 2 maximum 6 endpoint clearance > 0.0004967086
+block 7 minimum 10 maximum 14 endpoint clearance > 0.0004967086
+block 22 minimum 36 maximum 38 endpoint clearance > 0.0004967086
+block 51 minimum 84 maximum 86 endpoint clearance > 0.0004967086
+block 73 minimum 120 maximum 124 endpoint clearance > 0.0004967086
+block 100 minimum 164 maximum 172 endpoint clearance > 0.0004967086
+block 365 minimum 606 maximum 612 endpoint clearance > 0.0000273158
+block 1000 minimum 1665 maximum 1678 endpoint clearance > 0.0000273158
+block 4096 minimum 6836 maximum 6853 endpoint clearance > 0.0000023057
+PASS exact block counts and rate bounds

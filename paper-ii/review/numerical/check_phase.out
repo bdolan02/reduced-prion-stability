@@ -1,0 +1,25 @@
+input results/seed.out 3e3417598c57b7f4a9edc13a4b5f8da2584727837fcdc1c9e41b371c601d8f37
+input decision/fractions.out 78ae41d3879051d6abcf818ff50f15ea5cd374c647077d1b395c2ba1e3b257ee
+input results/bends.out 34da889c217c55c679f1a180f956e3e8cdb5b89be732cfc664156121553de346
+PASS two-sided late coefficients [0.0070089054, 0.0106868390]
+PASS late after 20 turns, full guarantee, d=1e-6, percent [0.0560247003, 0.0856377564]
+PASS signed response cells 18784 weights 262144
+all residues, grid 2048 cap 26 offset interval [-6.3615482523, -5.4183971566]
+fixed d=1e-6 m=1 mean [6.6756259663, 7.4436041842]
+fixed d=1e-6 m=2 mean [7.9523658936, 8.7768430966]
+fixed d=1e-7 m=1 mean [10.9666917802, 11.8017610545]
+fixed d=1e-7 m=2 mean [12.2214085749, 13.0934460061]
+fixed d=1e-8 m=1 mean [15.2431177922, 16.1098837871]
+fixed d=1e-8 m=2 mean [16.6026837536, 17.3734247509]
+fixed d=1e-9 m=1 mean [19.6249629880, 20.3955934023]
+fixed d=1e-9 m=2 mean [20.9258066747, 21.7340416917]
+PASS all-gap mean offset and all eight rounded fixed-gap intervals
+PASS all distance constants 383, 4359 and 192 using signed-root derivative hulls
+input tables/late_fraction.csv c6a155177f67a9445105894af9be825de82ac174886f75f021bda2d72a7b80bd
+Figure 4B 8 [0.3529052734, 0.5667114258]
+Figure 4B 10 [0.1163330078, 0.1768188477]
+Figure 4B 15 [0.0079803466, 0.0123214722]
+Figure 4B 20 [0.0005602470, 0.0008563776]
+Figure 4B 25 [0.0000390011, 0.0000596161]
+Figure 4B 30 [0.0000027150, 0.0000041502]
+PASS 512 displayed late-fraction bounds from the alternate cover
