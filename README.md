@@ -19,7 +19,7 @@ The key step is to control complete trajectories that may leave a local return s
 
 [Brandon R. Dolan](https://github.com/bdolan02) · Research draft · 16 December 2026 · **[Download Paper II (PDF, 43 pages)](https://github.com/bdolan02/reduced-prion-stability/raw/refs/heads/main/Paper-II.pdf)**
 
-**[Paper II computational supplement](paper-ii/README.md)** · [Proof map](paper-ii/GUIDE.md) · [Verification](paper-ii/VERIFICATION.md)
+**[Paper II computational supplement](paper-ii/README.md)** · [Proof map](paper-ii/GUIDE.md) · [Verification](paper-ii/VERIFICATION.md) · [Download code and data with dependencies (ZIP)](https://github.com/bdolan02/reduced-prion-stability/archive/013b4dfffd1594a58de5eaf13988afade8dbca2e.zip)
 
 ### Abstract
 
